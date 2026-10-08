@@ -1,0 +1,1350 @@
+/* =========================================================
+   GALLERY PAGE
+   ========================================================= */
+
+.page {
+  position: relative;
+
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  background-color: #f8f6f2;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    );
+
+  background-size: 120px 120px;
+
+  color: #19154f;
+}
+
+/* =========================================================
+   PAGE SIGNATURE PATTERN
+   ========================================================= */
+
+.page::before {
+  content: "";
+
+  position: absolute;
+
+  z-index: 0;
+
+  width: 900px;
+  height: 900px;
+
+  top: 500px;
+  right: -470px;
+
+  border: 1px solid rgba(25, 21, 79, 0.09);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 80px rgba(25, 21, 79, 0.035),
+    0 0 0 160px rgba(25, 21, 79, 0.025),
+    0 0 0 240px rgba(25, 21, 79, 0.018),
+    0 0 0 320px rgba(25, 21, 79, 0.012);
+
+  pointer-events: none;
+}
+
+.page::after {
+  content: "";
+
+  position: absolute;
+
+  z-index: 0;
+
+  width: 650px;
+  height: 650px;
+
+  left: -430px;
+  top: 58%;
+
+  border: 1px solid rgba(238, 108, 77, 0.1);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 70px rgba(238, 108, 77, 0.035),
+    0 0 0 140px rgba(238, 108, 77, 0.022),
+    0 0 0 210px rgba(238, 108, 77, 0.014);
+
+  pointer-events: none;
+}
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.pageHeader {
+  position: relative;
+
+  z-index: 2;
+
+  min-height: 390px;
+
+  display: flex;
+  align-items: flex-end;
+
+  overflow: hidden;
+
+  background: #19154f;
+}
+
+
+/* =========================================================
+   HEADER PATTERN
+   ========================================================= */
+
+.headerPattern {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.7%,
+      rgba(255, 255, 255, 0.032) 50%,
+      transparent 50.3%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.7%,
+      rgba(255, 255, 255, 0.032) 50%,
+      transparent 50.3%
+    );
+
+  background-size: 75px 75px;
+}
+
+.headerPattern::before {
+  content: "";
+
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  right: -310px;
+  top: -260px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 65px rgba(255, 255, 255, 0.025),
+    0 0 0 130px rgba(255, 255, 255, 0.018),
+    0 0 0 195px rgba(255, 255, 255, 0.012);
+}
+
+.headerPattern::after {
+  content: "";
+
+  position: absolute;
+
+  width: 330px;
+  height: 330px;
+
+  left: 8%;
+  bottom: -240px;
+
+  border: 1px solid rgba(238, 108, 77, 0.18);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 55px rgba(238, 108, 77, 0.045),
+    0 0 0 110px rgba(238, 108, 77, 0.025);
+}
+
+
+/* =========================================================
+   HEADER CONTENT
+   ========================================================= */
+
+.headerInner {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(1380px, calc(100% - 100px));
+
+  margin: 0 auto;
+
+  padding: 150px 0 65px;
+}
+
+.headerContent {
+  max-width: 800px;
+}
+
+.eyebrow {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  margin-bottom: 24px;
+
+  color: #ee6c4d;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+}
+
+.eyebrowLine {
+  width: 32px;
+  height: 1px;
+
+  flex-shrink: 0;
+
+  background: #ee6c4d;
+}
+
+.headerContent h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(48px, 6vw, 88px);
+
+  line-height: 0.9;
+
+  font-weight: 600;
+
+  letter-spacing: -0.06em;
+}
+
+.breadcrumb {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  margin-top: 30px;
+
+  color: rgba(255, 255, 255, 0.35);
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.14em;
+
+  text-transform: uppercase;
+}
+
+.breadcrumb a {
+  color: rgba(255, 255, 255, 0.8);
+
+  transition: color 0.25s ease;
+}
+
+.breadcrumb a:hover {
+  color: #ee6c4d;
+}
+
+/* =========================================================
+   VIEWER
+   ========================================================= */
+
+.viewer {
+  position: relative;
+
+  z-index: 1;
+
+  width: min(1380px, calc(100% - 100px));
+
+  margin: 0 auto;
+
+  padding: 100px 0;
+}
+
+/* =========================================================
+   VIEWER HEADING
+   ========================================================= */
+
+.viewerHeading {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  width: min(1050px, 100%);
+
+  margin: 0 auto 28px;
+}
+
+.viewerHeadingLeft {
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+}
+
+.viewerEyebrow {
+  color: #19154f;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+}
+
+.viewerAccent {
+  width: 42px;
+  height: 1px;
+
+  background: #ee6c4d;
+}
+
+.viewerCounter {
+  display: flex;
+
+  align-items: baseline;
+
+  gap: 8px;
+
+  color: rgba(25, 21, 79, 0.3);
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.14em;
+}
+
+.currentNumber {
+  color: #19154f;
+
+  font-size: 18px;
+
+  letter-spacing: 0.04em;
+}
+
+.counterDivider {
+  color: #ee6c4d;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   PHOTO PRESENTATION
+   ========================================================= */
+
+.photoPresentation {
+  position: relative;
+
+  width: min(900px, 100%);
+
+  margin: 0 auto;
+}
+
+/* =========================================================
+   PHOTO NUMBER
+   ========================================================= */
+
+.photoNumber {
+  position: absolute;
+
+  left: -58px;
+  top: 32px;
+
+  z-index: 5;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.photoNumber span {
+  color: #8f8d96;
+
+  font-size: 7px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+
+  writing-mode: vertical-rl;
+
+  transform: rotate(180deg);
+}
+
+.photoNumber strong {
+  color: #19154f;
+
+  font-size: 22px;
+
+  font-weight: 500;
+
+  letter-spacing: -0.04em;
+}
+
+/* =========================================================
+   MAIN IMAGE
+   ========================================================= */
+
+.mainImageFrame {
+  position: relative;
+
+  width: 100%;
+
+  padding: 9px;
+
+  background: rgba(255, 255, 255, 0.55);
+
+  border: 1px solid rgba(25, 21, 79, 0.1);
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 25px 65px rgba(25, 21, 79, 0.075),
+    0 10px 25px rgba(8, 8, 12, 0.03);
+}
+
+.mainImageWrapper {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 8.6;
+
+  overflow: hidden;
+
+  background: #19154f;
+
+  border-radius: 20px;
+
+  animation:
+    imageReveal 1100ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+.mainImageWrapper img {
+  object-fit: cover;
+
+  transition:
+    transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mainImageWrapper:hover img {
+  transform: scale(1.015);
+}
+
+/* =========================================================
+   IMAGE SHADE
+   ========================================================= */
+
+.imageShade {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 8, 12, 0) 55%,
+      rgba(8, 8, 12, 0.25) 100%
+    );
+}
+
+/* =========================================================
+   VIEWER FOOTER
+   ========================================================= */
+
+.viewerFooter {
+  width: min(1050px, 100%);
+
+  margin: 18px auto 0;
+}
+
+.viewerFooterLine {
+  width: 100%;
+  height: 1px;
+
+  background: rgba(25, 21, 79, 0.1);
+}
+
+.viewerFooterContent {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-top: 12px;
+
+  color: #8f8d96;
+
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+}
+
+.viewerFooterContent span:last-child {
+  color: #19154f;
+}
+
+/* =========================================================
+   FILM SECTION
+   ========================================================= */
+
+.filmSection {
+  position: relative;
+
+  z-index: 1;
+
+  width: 100%;
+
+  padding: 0 0 100px;
+
+  background: transparent;
+}
+
+/* =========================================================
+   FILM STRIP
+   ========================================================= */
+
+.filmStrip {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background: #08080c;
+
+  box-shadow:
+    0 20px 55px rgba(8, 8, 12, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+/* =========================================================
+   FILM PERFORATIONS
+   ========================================================= */
+
+.perforations {
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+
+  gap: 13px;
+
+  padding: 13px 14px;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+}
+
+.perforations span {
+  flex: 1 0 25px;
+
+  min-width: 25px;
+
+  height: 9px;
+
+  border-radius: 1px;
+
+  background: #f8f6f2;
+}
+
+/* =========================================================
+   THUMBNAIL VIEWPORT
+   ========================================================= */
+
+.thumbnailViewport {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+}
+
+.thumbnailViewport::before,
+.thumbnailViewport::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  z-index: 5;
+
+  width: 90px;
+
+  pointer-events: none;
+}
+
+.thumbnailViewport::before {
+  left: 0;
+
+  background: linear-gradient(
+    90deg,
+    #08080c 0%,
+    rgba(8, 8, 12, 0.45) 35%,
+    transparent 100%
+  );
+}
+
+.thumbnailViewport::after {
+  right: 0;
+
+  background: linear-gradient(
+    270deg,
+    #08080c 0%,
+    rgba(8, 8, 12, 0.45) 35%,
+    transparent 100%
+  );
+}
+
+/* =========================================================
+   INFINITE THUMBNAIL TRACK
+   ========================================================= */
+
+.thumbnailTrack {
+  --film-step: 124px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  width: max-content;
+
+  padding: 15px 0;
+
+  will-change: transform;
+
+  transform: translate3d(
+    calc(
+      -1 * (
+        var(--track-index) * var(--film-step)
+        + (var(--film-step) - 8px) / 2
+      )
+    ),
+    0,
+    0
+  );
+}
+
+.trackTransition {
+  transition:
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   THUMBNAILS
+   ========================================================= */
+
+.thumbnail {
+  position: relative;
+
+  flex: 0 0 116px;
+
+  width: 116px;
+  height: 78px;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 0;
+
+  background: #191919;
+
+  cursor: pointer;
+
+  opacity: 0.34;
+
+  transform: scale(0.91);
+
+  transition:
+    opacity 700ms ease,
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.thumbnail img {
+  object-fit: cover;
+
+  transition:
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.thumbnail:hover {
+  opacity: 0.72;
+}
+
+.thumbnail:hover img {
+  transform: scale(1.035);
+}
+
+.thumbnail.active {
+  z-index: 3;
+
+  opacity: 1;
+
+  transform: scale(1.08);
+}
+
+.thumbnail::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  pointer-events: none;
+
+  transition:
+    border-color 500ms ease,
+    box-shadow 500ms ease;
+}
+
+.thumbnail.active::before {
+  border: 1px solid #ee6c4d;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 0 0 1px rgba(238, 108, 77, 0.1);
+}
+
+.thumbnailNumber {
+  position: absolute;
+
+  right: 7px;
+  bottom: 5px;
+
+  z-index: 3;
+
+  color: #ffffff;
+
+  font-size: 8px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+
+  opacity: 0;
+
+  transition: opacity 350ms ease;
+}
+
+.thumbnail:hover .thumbnailNumber,
+.thumbnail.active .thumbnailNumber {
+  opacity: 1;
+}
+
+/* =========================================================
+   IMAGE REVEAL
+   ========================================================= */
+
+@keyframes imageReveal {
+  from {
+    opacity: 0;
+
+    transform: scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .viewer {
+    width: calc(100% - 70px);
+  }
+
+  .headerInner {
+    width: calc(100% - 70px);
+  }
+
+  .pageHeader {
+    min-height: 410px;
+  }
+
+  .thumbnailTrack {
+    --film-step: 112px;
+
+    gap: 7px;
+  }
+
+  .thumbnail {
+    flex-basis: 105px;
+
+    width: 105px;
+
+    height: 72px;
+  }
+
+  .photoNumber {
+    left: -38px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .page {
+    background-size: 100px 100px;
+  }
+
+  .page::before {
+    width: 520px;
+    height: 520px;
+
+    top: 80px;
+    right: -300px;
+  }
+
+  .page::after {
+    width: 420px;
+    height: 420px;
+
+    left: -280px;
+    top: 55%;
+  }
+
+  /* -----------------------------------------
+     HEADER
+     ----------------------------------------- */
+
+  .pageHeader {
+    min-height: 340px;
+  }
+
+  .headerPattern::before {
+    width: 440px;
+    height: 440px;
+    right: -260px;
+    top: -200px;
+  }
+
+  .headerPattern::after {
+    width: 260px;
+    height: 260px;
+    left: -90px;
+    bottom: -190px;
+  }
+
+  .headerInner {
+    width: calc(100% - 40px);
+    padding: 120px 0 50px;
+  }
+
+  .eyebrow {
+    gap: 10px;
+    margin-bottom: 19px;
+    font-size: 8px;
+    letter-spacing: 0.17em;
+  }
+
+  .eyebrowLine {
+    width: 24px;
+  }
+
+  .headerContent h1 {
+    font-size: clamp(52px, 15vw, 80px);
+  }
+
+  .breadcrumb {
+    margin-top: 24px;
+    font-size: 8px;
+  }
+
+  /* -----------------------------------------
+     VIEWER
+     ----------------------------------------- */
+
+  .viewer {
+    padding: 55px 0 45px;
+  }
+
+  .viewerHeading {
+    width: 100%;
+
+    margin-bottom: 18px;
+  }
+
+  .viewerHeadingLeft {
+    gap: 10px;
+  }
+
+  .viewerEyebrow {
+    font-size: 8px;
+
+    letter-spacing: 0.15em;
+  }
+
+  .viewerAccent {
+    width: 24px;
+  }
+
+  .viewerCounter {
+    gap: 5px;
+
+    font-size: 8px;
+  }
+
+  .currentNumber {
+    font-size: 14px;
+  }
+
+  .photoPresentation {
+    width: 100%;
+  }
+
+  .photoNumber {
+    position: absolute;
+
+    left: 12px;
+    top: 12px;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    gap: 7px;
+
+    z-index: 7;
+
+    padding: 7px 9px;
+
+    background: rgba(8, 8, 12, 0.55);
+
+    backdrop-filter: blur(8px);
+  }
+
+  .photoNumber span {
+    writing-mode: horizontal-tb;
+
+    transform: none;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    font-size: 6px;
+  }
+
+  .photoNumber strong {
+    color: #ffffff;
+
+    font-size: 14px;
+  }
+
+  .mainImageFrame {
+    padding: 7px;
+
+    border-radius: 20px;
+  }
+
+  .mainImageWrapper {
+    aspect-ratio: 4 / 3;
+
+    border-radius: 16px;
+  }
+
+  .viewerFooter {
+    margin-top: 14px;
+  }
+
+  .viewerFooterContent {
+    margin-top: 10px;
+
+    font-size: 6px;
+
+    letter-spacing: 0.13em;
+  }
+
+  /* -----------------------------------------
+     FILM STRIP
+     ----------------------------------------- */
+
+  .filmSection {
+    padding: 0 0 80px;
+  }
+
+  .perforations {
+    gap: 9px;
+
+    padding: 10px;
+  }
+
+  .perforations span {
+    flex-basis: 20px;
+
+    min-width: 20px;
+
+    height: 7px;
+  }
+
+  .thumbnailTrack {
+    --film-step: 94px;
+
+    gap: 6px;
+
+    padding: 12px 0;
+  }
+
+  .thumbnail {
+    flex-basis: 88px;
+
+    width: 88px;
+
+    height: 62px;
+  }
+
+  .thumbnail.active {
+    transform: scale(1.06);
+  }
+
+  .thumbnailViewport::before,
+  .thumbnailViewport::after {
+    width: 65px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .page {
+    background-size: 90px 90px;
+  }
+
+  .page::before {
+    width: 420px;
+    height: 420px;
+
+    top: 70px;
+    right: -280px;
+  }
+
+  .page::after {
+    width: 320px;
+    height: 320px;
+
+    left: -220px;
+    top: 58%;
+  }
+
+  .pageHeader {
+    min-height: 250px;
+  }
+
+  .headerInner {
+    padding-top: 105px;
+  }
+
+  .headerContent h1 {
+    font-size: 48px;
+  }
+
+  .viewer {
+    padding-top: 48px;
+  }
+
+  .viewerHeading {
+    align-items: center;
+  }
+
+  .viewerEyebrow {
+    font-size: 7px;
+  }
+
+  .viewerCounter {
+    font-size: 7px;
+  }
+
+  .currentNumber {
+    font-size: 13px;
+  }
+
+  .mainImageFrame {
+    padding: 6px;
+  }
+
+  .mainImageWrapper {
+    aspect-ratio: 4 / 3;
+  }
+
+  .photoNumber {
+    left: 10px;
+    top: 10px;
+
+    padding: 6px 8px;
+  }
+
+  .viewerFooterContent span:last-child {
+    font-size: 6px;
+  }
+
+  .thumbnailTrack {
+    --film-step: 81px;
+
+    gap: 5px;
+  }
+
+  .thumbnail {
+    flex-basis: 76px;
+
+    width: 76px;
+
+    height: 54px;
+  }
+
+  .thumbnailViewport::before,
+  .thumbnailViewport::after {
+    width: 45px;
+  }
+
+  .filmSection {
+    padding-bottom: 65px;
+  }
+}
+
+
+/* =========================================================
+   SKELETON
+   ========================================================= */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(25, 21, 79, 0.08) 50%,
+    transparent 100%
+  );
+  animation: photoGallerySkeletonShimmer 1.6s
+    ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------
+   HEADER
+   --------------------------------------------------------- */
+
+.skeletonHeaderEyebrow {
+  width: 150px;
+  height: 10px;
+  margin-bottom: 22px;
+  border-radius: 999px;
+}
+
+.skeletonHeaderTitle {
+  width: min(520px, 80%);
+  height: clamp(52px, 5vw, 82px);
+  border-radius: 8px;
+}
+
+.skeletonBreadcrumb {
+  width: 230px;
+  height: 11px;
+  margin-top: 22px;
+  border-radius: 999px;
+}
+
+/* ---------------------------------------------------------
+   VIEWER
+   --------------------------------------------------------- */
+
+.skeletonViewerEyebrow {
+  width: 145px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.skeletonViewerAccent {
+  width: 42px;
+  height: 1px;
+  margin-left: 12px;
+}
+
+.skeletonCounter {
+  width: 65px;
+  height: 14px;
+  border-radius: 999px;
+}
+
+.photoNumberSkeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.skeletonFrameLabel {
+  width: 42px;
+  height: 9px;
+  border-radius: 999px;
+}
+
+.skeletonFrameNumber {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+}
+
+.skeletonMainImage {
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  border-radius: inherit;
+}
+
+.skeletonFooterLine {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 16px;
+}
+
+.skeletonFooterText {
+  width: 220px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+/* ---------------------------------------------------------
+   FILM STRIP
+   --------------------------------------------------------- */
+
+.skeletonFilmStrip {
+  width: 100%;
+  height: 150px;
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------
+   ANIMATION
+   --------------------------------------------------------- */
+
+@keyframes photoGallerySkeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+[dir="rtl"] .skeleton::after {
+  animation-name: photoGallerySkeletonShimmerRtl;
+}
+
+@keyframes photoGallerySkeletonShimmerRtl {
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .skeletonMainImage {
+    min-height: 500px;
+  }
+
+  .skeletonFilmStrip {
+    height: 130px;
+  }
+}
+
+@media (max-width: 640px) {
+  .skeletonHeaderEyebrow {
+    width: 110px;
+    height: 9px;
+    margin-bottom: 16px;
+  }
+
+  .skeletonHeaderTitle {
+    width: 85%;
+    height: 48px;
+  }
+
+  .skeletonBreadcrumb {
+    width: 180px;
+    height: 9px;
+    margin-top: 16px;
+  }
+
+  .skeletonMainImage {
+    min-height: 360px;
+  }
+
+  .skeletonViewerEyebrow {
+    width: 110px;
+    height: 9px;
+  }
+
+  .skeletonCounter {
+    width: 55px;
+    height: 12px;
+  }
+
+  .skeletonFilmStrip {
+    height: 110px;
+  }
+
+  .skeletonFooterText {
+    width: 160px;
+    height: 9px;
+  }
+}

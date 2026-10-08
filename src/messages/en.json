@@ -1,0 +1,81 @@
+{
+  "common": {
+    "language": "Language",
+    "english": "English",
+    "arabic": "Arabic"
+  },
+  "navbar": {
+    "home": "Home",
+    "about": "About",
+    "aboutUs": "About Us",
+    "chairmanMessage": "Chairman's Message",
+    "executiveDirectorMessage": "Executive Director's Message",
+    "theAward": "The Award",
+    "awardTimeline": "Award Timeline",
+    "awardCategories": "Award Categories",
+    "jury": "Jury",
+    "events": "Events",
+    "workshops": "Workshops",
+    "rounds": "Rounds",
+    "media": "Media",
+    "news": "News",
+    "photoGallery": "Photo Gallery",
+    "videoGallery": "Video Gallery",
+    "sponsors": "Sponsors",
+    "contactUs": "Contact Us",
+    "login": "Login"
+  },
+  "footer": {
+    "explore": "Explore",
+    "quickContact": "Quick Contact",
+    "phone": "Phone",
+    "phone2": "Phone 2",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "workingHours": "Working Hours",
+    "location": "Location",
+    "fax": "Fax",
+    "followAward": "Follow the Award",
+    "rating": "Rating",
+    "raters": "Raters",
+    "visitors": "Visitors",
+    "findUs": "Find Us",
+    "allRightsReserved": "All Rights Reserved",
+    "error": "Failed to load footer.",
+    "links": {
+      "home": "Home",
+      "aboutUs": "About Us",
+      "chairmanMessage": "Chairman's Message",
+      "executiveDirectorMessage": "Executive Director's Message",
+      "awardTimeline": "Award Timeline",
+      "awardCategories": "Award Categories",
+      "jury": "Jury",
+      "workshops": "Workshops",
+      "rounds": "Rounds",
+      "news": "News",
+      "photoGallery": "Photo Gallery",
+      "videoGallery": "Video Gallery",
+      "sponsors": "Sponsors",
+      "contactUs": "Contact Us"
+    }
+  },
+  "about": {
+    "eyebrow": "THE STORY BEHIND THE AWARD",
+    "title": "About Us",
+    "loading": "Loading content...",
+    "error": "Unable to load the page content."
+  },
+  "chairmanMessage": {
+    "eyebrow": "A MESSAGE FROM THE CHAIRMAN",
+    "title": "Chairman’s Message",
+    "chairman": "CHAIRMAN",
+    "messageLabel": "CHAIRMAN’S MESSAGE",
+    "error": "Failed to load Chairman’s Message."
+  },
+  "executiveDirectorMessage": {
+    "eyebrow": "A VISION FOR THE FUTURE",
+    "ceo": "EXECUTIVE DIRECTOR",
+    "messageLabel": "EXECUTIVE DIRECTOR’S MESSAGE",
+    "error": "Failed to load Executive Director’s Message."
+  }
+}

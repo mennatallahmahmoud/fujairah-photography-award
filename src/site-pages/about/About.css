@@ -1,0 +1,1343 @@
+/* =========================================================
+   SHARED INNER PAGES STYLES
+   About / Chairman Message / Executive Director Message
+   ========================================================= */
+
+.about-page,
+.message-page {
+  position: relative;
+
+  min-height: 100vh;
+  overflow: hidden;
+
+  background-color: #f8f6f2;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    );
+
+  background-size: 120px 120px;
+
+  color: #19154f;
+}
+
+
+/* =========================================================
+   INNER PAGE SIGNATURE PATTERN
+   ========================================================= */
+
+.about-page::before {
+  content: "";
+
+  position: absolute;
+  z-index: 0;
+
+  width: 900px;
+  height: 900px;
+
+  top: 40px;
+  right: -470px;
+
+  border: 1px solid rgba(25, 21, 79, 0.09);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 80px rgba(25, 21, 79, 0.035),
+    0 0 0 160px rgba(25, 21, 79, 0.025),
+    0 0 0 240px rgba(25, 21, 79, 0.018),
+    0 0 0 320px rgba(25, 21, 79, 0.012);
+
+  pointer-events: none;
+}
+
+.about-page::after {
+  content: "";
+
+  position: absolute;
+  z-index: 0;
+
+  width: 650px;
+  height: 650px;
+
+  left: -430px;
+  top: 48%;
+
+  border: 1px solid rgba(238, 108, 77, 0.1);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 70px rgba(238, 108, 77, 0.035),
+    0 0 0 140px rgba(238, 108, 77, 0.022),
+    0 0 0 210px rgba(238, 108, 77, 0.014);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   PAGE CONTENT LAYER
+   ========================================================= */
+
+.about-page__header,
+.about-section {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.about-page__header,
+.message-page__header {
+  padding: 150px 0 40px;
+
+  background: transparent;
+}
+
+.about-page__header-inner {
+  width: min(1380px, calc(100% - 100px));
+  margin: 0 auto;
+}
+
+.about-page__header-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 18px;
+
+  color: #ee6c4d;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.about-page__header-eyebrow-line {
+  width: 32px;
+  height: 1px;
+
+  flex-shrink: 0;
+
+  background: #ee6c4d;
+}
+
+.about-page__header h1 {
+  margin: 0;
+
+  color: #19154f;
+
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
+
+
+/* =========================================================
+   ABOUT SECTION
+   ========================================================= */
+
+.about-section {
+  padding: 0 0 130px;
+}
+
+.about-container {
+  position: relative;
+
+  width: min(1380px, calc(100% - 100px));
+  height: 680px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+
+  overflow: hidden;
+
+  background: #19154f;
+  color: #ffffff;
+
+  border-radius: 18px;
+}
+
+.about-display {
+  position: relative;
+  z-index: 2;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 55px 55px 55px 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 24px;
+
+  animation: aboutContentIn 0.5s ease both;
+}
+
+.about-display__content {
+  display: block;
+  min-height: 0;
+}
+
+
+/* =========================================================
+   CONTAINER BACKGROUND PATTERN
+   ========================================================= */
+
+.about-container__pattern {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0.45;
+}
+
+.about-container__pattern::before {
+  content: "";
+
+  position: absolute;
+
+  width: 720px;
+  height: 720px;
+
+  left: -330px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  border: 1px solid #ffffff1c;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 70px rgba(255, 255, 255, 0.018),
+    0 0 0 140px rgba(255, 255, 255, 0.012),
+    0 0 0 210px rgba(255, 255, 255, 0.008);
+}
+
+.about-container__pattern::after {
+  content: "";
+
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  right: -250px;
+  bottom: -260px;
+
+  border: 1px solid #ee6c4d33;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 65px rgba(238, 108, 77, 0.025),
+    0 0 0 130px rgba(238, 108, 77, 0.015);
+}
+
+
+/* =========================================================
+   LEFT SIDE
+   ========================================================= */
+
+.about-tabs {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 70px 55px 65px;
+}
+
+.about-tabs__items {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+/* =========================================================
+   TABS
+   ========================================================= */
+
+.about-tab {
+  position: relative;
+
+  width: 100%;
+  padding: 20px 0;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  align-items: center;
+
+  border: 0;
+
+  background: transparent;
+  color: rgba(255, 255, 255, 0.075);
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    color 0.45s ease,
+    padding-left 0.45s ease,
+    padding-right 0.45s ease;
+}
+
+.about-tab__title {
+  min-width: 0;
+
+  font-size: clamp(46px, 4.4vw, 70px);
+  line-height: 0.82;
+  font-weight: 300;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.about-tab__mark {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  margin-top: 18px;
+
+  transition:
+    padding-left 0.45s ease,
+    padding-right 0.45s ease;
+}
+
+
+/* =========================================================
+   RTL TABS
+   ========================================================= */
+
+[dir="rtl"] .about-tab {
+  grid-template-columns: minmax(0, 1fr) 120px;
+
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .about-tab__title {
+  grid-column: 1;
+  grid-row: 1;
+
+  text-align: right;
+}
+
+[dir="rtl"] .about-tab__mark {
+  grid-column: 2;
+  grid-row: 1;
+
+  justify-content: flex-start;
+
+  margin-top: 18px;
+}
+
+[dir="rtl"] .about-tab:hover {
+  padding-left: 0;
+  padding-right: 8px;
+}
+
+[dir="rtl"] .about-tab:hover .about-tab__mark {
+  padding-left: 8px;
+  padding-right: 0;
+}
+
+[dir="rtl"] .about-tab--active {
+  padding-left: 0;
+  padding-right: 10px;
+}
+
+[dir="rtl"] .about-tab--active .about-tab__mark {
+  padding-left: 10px;
+  padding-right: 0;
+}
+
+
+/* =========================================================
+   HOVER
+   ========================================================= */
+
+.about-tab:hover {
+  color: rgba(255, 255, 255, 0.16);
+  padding-left: 8px;
+}
+
+.about-tab:hover .about-tab__mark {
+  padding-left: 8px;
+}
+
+
+/* =========================================================
+   ACTIVE
+   ========================================================= */
+
+.about-tab--active {
+  color: rgba(255, 255, 255, 0.32);
+  padding-left: 10px;
+}
+
+.about-tab--active .about-tab__title {
+  font-weight: 500;
+}
+
+.about-tab--active .about-tab__mark {
+  padding-left: 10px;
+}
+
+
+/* =========================================================
+   RIGHT SIDE
+   ========================================================= */
+
+.about-display {
+  position: relative;
+  z-index: 2;
+
+  min-width: 0;
+
+  padding: 55px 55px 55px 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 24px;
+
+  animation: aboutContentIn 0.5s ease both;
+}
+
+@keyframes aboutContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   IMAGE
+   ========================================================= */
+
+.about-display__image {
+  position: relative;
+
+  width: 400px;
+  height: 300px;
+  margin: 0 auto;
+
+  overflow: hidden;
+
+  background: #111033;
+}
+
+.about-display__image img {
+  object-fit: cover;
+}
+
+.about-display__image-element {
+  object-fit: cover;
+
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-display__image:hover .about-display__image-element {
+  transform: scale(1.025);
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.about-display__content {
+  display: block;
+}
+
+.about-display__content p {
+  max-width: 620px;
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.7);
+
+  font-size: 15px;
+  line-height: 1.9;
+  padding: 0 22px;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .about-page__header-inner,
+  .about-container {
+    width: calc(100% - 70px);
+  }
+
+  .about-page__header {
+    padding: 140px 0 75px;
+  }
+
+  .about-container {
+    grid-template-columns: 1fr 1fr;
+    min-height: 620px;
+  }
+
+  .about-tabs {
+    padding: 55px 40px;
+  }
+
+  .about-display {
+    padding: 40px 40px 40px 0;
+  }
+
+  .about-display__image {
+    width: 100%;
+    max-width: 360px;
+    height: 360px;
+  }
+
+  .about-tab__title {
+    font-size: clamp(65px, 8vw, 100px);
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .about-page__header {
+    padding: 120px 0 60px;
+  }
+
+  .about-page__header-inner,
+  .about-container {
+    width: calc(100% - 40px);
+  }
+
+  .about-page__header-eyebrow {
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+    font-size: 8px;
+    letter-spacing: 0.18em;
+  }
+
+  .about-page__header-eyebrow-line {
+    width: 24px;
+  }
+
+  .about-page__header h1 {
+    font-size: clamp(50px, 15vw, 80px);
+  }
+
+  .about-page__header-description {
+    margin-top: 24px;
+
+    font-size: 12px;
+  }
+
+  .about-section {
+    padding-bottom: 80px;
+  }
+
+  .about-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-container__pattern::before {
+    width: 420px;
+    height: 420px;
+
+    left: -250px;
+  }
+
+  .about-container__pattern::after {
+    width: 300px;
+    height: 300px;
+
+    right: -180px;
+    bottom: -180px;
+  }
+
+  .about-tabs {
+    padding: 28px 25px 0;
+  }
+
+  .about-tabs__items {
+    gap: 2px;
+  }
+
+  .about-tab {
+    padding: 4px 0;
+
+    grid-template-columns: minmax(0, 1fr) 30px;
+  }
+
+  .about-tab__mark {
+    margin-top: 3px;
+  }
+
+  .about-tab__title {
+    font-size: clamp(27px, 8vw, 40px);
+  }
+
+  .about-display {
+    padding: 30px 25px 35px;
+  }
+
+  .about-display__image {
+    width: 100%;
+    height: 300px;
+  }
+
+  .about-display__content {
+    display: block;
+
+    padding-top: 28px;
+  }
+
+  .about-display__kicker {
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  .about-display__content p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* Inner-page signature pattern */
+
+  .about-page::before {
+    width: 520px;
+    height: 520px;
+
+    top: 80px;
+    right: -300px;
+  }
+
+  .about-page::after {
+    width: 420px;
+    height: 420px;
+
+    left: -280px;
+    top: 55%;
+  }
+
+  /* =================================================
+     RTL MOBILE TABS
+     ================================================= */
+
+  [dir="rtl"] .about-tab {
+    grid-template-columns: minmax(0, 1fr) 30px;
+
+    direction: rtl;
+    text-align: right;
+  }
+
+  [dir="rtl"] .about-tab__title {
+    grid-column: 1;
+    grid-row: 1;
+
+    text-align: right;
+  }
+
+  [dir="rtl"] .about-tab__mark {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-content: flex-start;
+
+    margin-top: 4px;
+  }
+
+  [dir="rtl"] .about-tab:hover {
+    padding-left: 0;
+    padding-right: 6px;
+  }
+
+  [dir="rtl"] .about-tab:hover .about-tab__mark {
+    padding-left: 6px;
+    padding-right: 0;
+  }
+
+  [dir="rtl"] .about-tab--active {
+    padding-left: 0;
+    padding-right: 8px;
+  }
+
+  [dir="rtl"] .about-tab--active .about-tab__mark {
+    padding-left: 6px;
+    padding-right: 0;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .about-page {
+    background-size: 90px 90px;
+  }
+
+  .about-page__header {
+    padding-top: 105px;
+  }
+
+  .about-page__header-eyebrow {
+    align-items: flex-start;
+  }
+
+  .about-page__header h1 {
+    font-size: 48px;
+  }
+
+  .about-page__header-description {
+    max-width: 330px;
+  }
+
+  .about-tabs {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .about-display {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .about-display__image {
+    height: 250px;
+  }
+
+  .about-tab {
+    grid-template-columns: minmax(0, 1fr) 25px;
+  }
+
+  .about-tab__title {
+    font-size: 29px;
+  }
+
+  .about-tab__arrow {
+    font-size: 15px;
+  }
+
+  /* =================================================
+     RTL SMALL MOBILE
+     ================================================= */
+
+  [dir="rtl"] .about-tab {
+    grid-template-columns: minmax(0, 1fr) 25px;
+
+    direction: rtl;
+    text-align: right;
+  }
+
+  [dir="rtl"] .about-tab__title {
+    grid-column: 1;
+    grid-row: 1;
+
+    text-align: right;
+  }
+
+  [dir="rtl"] .about-tab__mark {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-content: flex-start;
+
+    margin-top: 6px;
+  }
+
+  /* Smaller signature pattern */
+
+  .about-page::before {
+    width: 420px;
+    height: 420px;
+
+    top: 70px;
+    right: -280px;
+  }
+
+  .about-page::after {
+    width: 320px;
+    height: 320px;
+
+    left: -220px;
+    top: 58%;
+  }
+}
+
+
+/* =========================================================
+   MESSAGE PAGES
+   Chairman Message / Executive Director Message
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   Message Section
+   --------------------------------------------------------- */
+
+.message-section {
+  position: relative;
+  z-index: 1;
+
+  padding: 0 0 130px;
+}
+
+.message-container {
+  position: relative;
+
+  width: min(1380px, calc(100% - 100px));
+  min-height: 720px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+
+  overflow: hidden;
+
+  background: #19154f;
+  color: #ffffff;
+
+  border-radius: 18px;
+}
+
+
+/* ---------------------------------------------------------
+   Decorative Pattern
+   --------------------------------------------------------- */
+
+.message-container__pattern {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.message-container__pattern::before {
+  content: "";
+
+  position: absolute;
+
+  width: 760px;
+  height: 760px;
+
+  left: -390px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 75px rgba(255, 255, 255, 0.018),
+    0 0 0 150px rgba(255, 255, 255, 0.012),
+    0 0 0 225px rgba(255, 255, 255, 0.008);
+}
+
+.message-container__pattern::after {
+  content: "";
+
+  position: absolute;
+
+  width: 520px;
+  height: 520px;
+
+  right: -270px;
+  bottom: -280px;
+
+  border: 1px solid rgba(238, 108, 77, 0.22);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 70px rgba(238, 108, 77, 0.025),
+    0 0 0 140px rgba(238, 108, 77, 0.015);
+}
+
+
+/* ---------------------------------------------------------
+   Portrait
+   --------------------------------------------------------- */
+
+.message-portrait {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 70px 55px;
+}
+
+.message-portrait__frame {
+  position: relative;
+
+  width: 400px;
+  max-width: 400px;
+  height: 500px;
+
+  margin: 0 auto;
+
+  overflow: hidden;
+
+  background: #111033;
+}
+
+.message-portrait__frame::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  pointer-events: none;
+}
+
+.message-portrait__image {
+  object-fit: cover;
+
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.message-portrait__frame:hover .message-portrait__image {
+  transform: scale(1.025);
+}
+
+
+/* ---------------------------------------------------------
+   Portrait Meta
+   --------------------------------------------------------- */
+
+.message-portrait__meta {
+  width: 100%;
+  max-width: 390px;
+
+  margin: 28px auto 0;
+}
+
+.message-portrait__eyebrow {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #ee6c4d;
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.message-portrait__meta h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(18px, 1.5vw, 24px);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.message-portrait__meta p {
+  margin: 10px 0 0;
+
+  color: rgba(255, 255, 255, 0.42);
+
+  font-size: 10px;
+  line-height: 1.6;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+
+/* ---------------------------------------------------------
+   Message Content
+   --------------------------------------------------------- */
+
+.message-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 80px 90px 80px 45px;
+}
+
+.message-content__quote-icon {
+  margin-bottom: 30px;
+
+  color: #ee6c4d;
+
+  opacity: 0.9;
+}
+
+.message-content__label {
+  color: #ee6c4d;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.message-content__line {
+  width: 45px;
+  height: 1px;
+
+  margin: 20px 0 30px;
+
+  background: rgba(238, 108, 77, 0.65);
+}
+
+.message-content__text {
+  max-width: 690px;
+
+  margin: 0 0 20px;
+
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 16px;
+  line-height: 2.5;
+  font-weight: 500;
+}
+
+.message-content__closing {
+  max-width: 680px;
+
+  margin: 15px 0 0;
+
+  color: #ffffff;
+
+  font-size: clamp(21px, 2vw, 30px);
+  line-height: 1.35;
+  font-weight: 400;
+
+  letter-spacing: -0.025em;
+}
+
+.message-content__signature {
+  margin-top: 35px;
+
+  color: rgba(255, 255, 255, 0.35);
+
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+
+/* ---------------------------------------------------------
+   Tablet
+   --------------------------------------------------------- */
+
+@media (max-width: 1050px) {
+  .message-container {
+    width: calc(100% - 70px);
+
+    grid-template-columns: 1fr 1fr;
+
+    min-height: 680px;
+  }
+
+  .message-portrait {
+    padding: 55px 40px;
+  }
+
+  .message-portrait__frame {
+    max-width: 330px;
+    height: 440px;
+  }
+
+  .message-portrait__meta {
+    max-width: 330px;
+  }
+
+  .message-content {
+    padding: 60px 45px 60px 20px;
+  }
+
+  .message-content__text {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Mobile
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .message-page__header {
+    padding-bottom: 55px;
+  }
+
+  .message-section {
+    padding-bottom: 80px;
+  }
+
+  .message-container {
+    width: calc(100% - 40px);
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: auto;
+  }
+
+  .message-portrait {
+    padding: 35px 25px 0;
+  }
+
+  .message-portrait__frame {
+    width: 100%;
+    max-width: none;
+    height: 420px;
+  }
+
+  .message-portrait__meta {
+    max-width: none;
+
+    margin-top: 22px;
+  }
+
+  .message-portrait__meta h2 {
+    font-size: 19px;
+  }
+
+  .message-content {
+    padding: 50px 25px 45px;
+  }
+
+  .message-content__quote-icon {
+    width: 34px;
+    height: 34px;
+
+    margin-bottom: 22px;
+  }
+
+  .message-content__line {
+    margin: 16px 0 25px;
+  }
+
+  .message-content__text {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .message-content__closing {
+    margin-top: 10px;
+
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .message-content__signature {
+    margin-top: 28px;
+  }
+
+  .message-container__pattern::before {
+    width: 500px;
+    height: 500px;
+
+    left: -300px;
+  }
+
+  .message-container__pattern::after {
+    width: 330px;
+    height: 330px;
+
+    right: -190px;
+    bottom: -180px;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Small Mobile
+   --------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .message-portrait {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .message-portrait__frame {
+    height: 360px;
+  }
+
+  .message-content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .message-content__text {
+    font-size: 13.5px;
+  }
+
+  .message-content__closing {
+    font-size: 20px;
+  }
+
+  .message-portrait__meta h2 {
+    font-size: 18px;
+  }
+}
+
+
+/* =========================================
+   ABOUT SKELETON
+========================================= */
+
+.about-skeleton {
+  display: block;
+  position: relative;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.about-skeleton::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  transform: translateX(-100%);
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+
+  animation: aboutSkeletonShimmer 1.6s ease-in-out infinite;
+}
+
+
+/* =========================================
+   TAB TITLE
+========================================= */
+
+.about-skeleton--tab {
+  width: 72%;
+  height: clamp(42px, 4vw, 70px);
+
+  border-radius: 6px;
+}
+
+
+/* =========================================
+   MAIN IMAGE
+========================================= */
+
+.about-skeleton--image {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+
+  border-radius: inherit;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.about-skeleton-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  width: 100%;
+}
+
+.about-skeleton--line {
+  height: 14px;
+
+  border-radius: 999px;
+}
+
+.about-skeleton--line-long {
+  width: 92%;
+}
+
+.about-skeleton--line-medium {
+  width: 78%;
+}
+
+.about-skeleton--line-short {
+  width: 48%;
+}
+
+
+/* =========================================
+   RTL SKELETON
+========================================= */
+
+[dir="rtl"] .about-skeleton::after {
+  animation-name: aboutSkeletonShimmerRtl;
+}
+
+
+/* =========================================
+   SKELETON ANIMATION
+========================================= */
+
+@keyframes aboutSkeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes aboutSkeletonShimmerRtl {
+  100% {
+    transform: translateX(-100%);
+  }
+}

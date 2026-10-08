@@ -1,0 +1,513 @@
+.section {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #0b0b10;
+  color: #f4f1ec;
+  padding: 95px 40px 40px;
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.5) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      rgba(255, 255, 255, 0.5) 1px,
+      transparent 1px
+    );
+  background-size: 120px 120px;
+}
+
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 72vw;
+  height: 72vw;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(25, 21, 79, 0.48) 0%,
+    rgba(25, 21, 79, 0.15) 42%,
+    transparent 72%
+  );
+}
+
+.backgroundText {
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  z-index: 0;
+
+  transform: translateY(-50%);
+
+  color: rgba(255, 255, 255, 0.018);
+  font-size: clamp(180px, 22vw, 360px);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+  white-space: nowrap;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.juryLayout {
+  position: absolute;
+  top: 50%;
+  right: 6vw;
+  left: 6vw;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.7fr) minmax(960px, 1.8fr);
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+.header {
+  position: relative;
+  width: 100%;
+  padding-right: 50px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.eyebrowLine {
+  width: 28px;
+  height: 1px;
+  flex-shrink: 0;
+  background: #ee6c4d;
+}
+
+.header h2 {
+  margin: 10px auto;
+  color: #f4f1ec;
+  font-size: clamp(42px, 4.4vw, 64px);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+
+.juryComposition {
+  display: flex;
+  flex-direction: column;
+  justify-self: flex-end;
+  width: 960px;
+  align-items: center;
+}
+
+.chairman {
+  display: grid;
+  grid-template-columns: 240px 240px;
+  width: 480px;
+  height: 240px;
+}
+
+.juryRow {
+  display: flex;
+  width: 960px;
+  height: 240px;
+  flex-shrink: 0;
+}
+
+.memberPair {
+  display: grid;
+  grid-template-columns: 240px 240px;
+  width: 480px;
+  height: 240px;
+}
+
+.memberPhoto {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #0b0a20;
+}
+
+.photo {
+  object-fit: cover;
+  transition: filter 0.5s ease;
+}
+
+.memberPhoto:hover .photo {
+  filter: brightness(0.82);
+}
+
+.memberData {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 240px;
+  height: 240px;
+  flex-shrink: 0;
+  padding: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(36, 34, 76, 0.98),
+      rgba(24, 22, 57, 0.98)
+    );
+  border: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.dataHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.role {
+  color: #ee6c4d;
+  font-size: 7px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.season {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.28);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.dataBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: 15px;
+}
+
+.dataBody h3 {
+  margin: 0;
+  color: #f4f1ec;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.country {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.flag {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.dataBody p {
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.dataAccent {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  height: 2px;
+  background: #ee6c4d;
+}
+
+/* Page slider parallax */
+
+:global([data-slide-position="next"]) .memberPhoto,
+:global([data-slide-position="next"]) .memberData {
+  transform: translate3d(0, 5%, 0);
+}
+
+:global([data-slide-position="previous"]) .memberPhoto,
+:global([data-slide-position="previous"]) .memberData {
+  transform: translate3d(0, -5%, 0);
+}
+
+:global([data-slide-position="current"]) .memberPhoto,
+:global([data-slide-position="current"]) .memberData {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Bottom meta */
+
+.bottomMeta {
+  position: absolute;
+  right: 6vw;
+  bottom: 2.5%;
+  left: 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.22);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bottomCenter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bottomCenter span:first-child,
+.bottomCenter span:last-child {
+  width: 22px;
+  height: 1px;
+  background: rgba(238, 108, 77, 0.55);
+}
+
+/* Tablet */
+
+@media (max-width: 1200px) {
+  .juryLayout {
+    grid-template-columns:
+      minmax(170px, 0.4fr)
+      minmax(560px, 800px);
+    width: min(1000px, 92vw);
+  }
+
+  .juryComposition {
+    width: 800px;
+  }
+
+  .chairman {
+    grid-template-columns: 200px 200px;
+    width: 400px;
+    height: 200px;
+  }
+
+  .juryRow {
+    width: 800px;
+    height: 200px;
+  }
+
+  .memberPair {
+    grid-template-columns: 200px 200px;
+    width: 400px;
+    height: 200px;
+  }
+
+  .memberPhoto,
+  .memberData {
+    width: 200px;
+    height: 200px;
+  }
+
+  .memberData {
+    padding: 16px;
+  }
+
+  .dataBody h3 {
+    font-size: 16px;
+  }
+
+  .dataBody p {
+    font-size: 7.5px;
+    line-height: 1.5;
+  }
+
+  .country {
+    font-size: 7.5px;
+  }
+}
+
+/* Mobile */
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .section {
+    min-height: auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  .content {
+    height: auto;
+    padding:
+      110px
+      20px
+      70px;
+  }
+
+  .juryLayout {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    transform: none;
+  }
+
+  .header {
+    padding-right: 0;
+    margin-bottom: 35px;
+  }
+
+  .headerDescription {
+    max-width: 240px;
+  }
+
+  .juryComposition {
+    width: 100%;
+  }
+
+  /* Chairman */
+  .chairman {
+    grid-template-columns: 1fr 1fr;
+    width: min(100%, 520px);
+    height: auto;
+    aspect-ratio: 2 / 1;
+    align-self: center;
+    direction: rtl;
+  }
+
+  /* Stack jury members vertically */
+  .juryRow {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+  }
+
+  .memberPair {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+  }
+
+  .memberPhoto,
+  .memberData {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .memberData {
+    padding: 11px;
+  }
+
+  .role {
+    font-size: 5px;
+    letter-spacing: 0.1em;
+  }
+
+  .season {
+    font-size: 5px;
+    letter-spacing: 0.08em;
+  }
+
+  .dataBody {
+    padding-top: 10px;
+  }
+
+  .dataBody h3 {
+    font-size: 10px;
+    line-height: 1.05;
+  }
+
+  .country {
+    gap: 5px;
+    margin-top: 6px;
+    font-size: 4px;
+  }
+
+  .flag {
+    font-size: 7px;
+  }
+
+  .dataBody p {
+    margin-top: 7px;
+    font-size: 4px;
+    line-height: 1.4;
+  }
+
+  .dataAccent {
+    width: 26px;
+    height: 2px;
+  }
+
+  .bottomMeta {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    margin-top: 35px;
+  }
+
+  .bottomMeta > span:last-child {
+    display: none;
+  }
+
+  .bottomCenter {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .memberPhoto,
+  .memberData {
+    transition: none;
+  }
+}

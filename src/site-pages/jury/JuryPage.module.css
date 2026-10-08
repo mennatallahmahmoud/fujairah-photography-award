@@ -1,0 +1,789 @@
+/* =========================================================
+   JURY PAGE
+   ========================================================= */
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #f8f6f2;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    );
+  background-size: 120px 120px;
+  color: #19154f;
+}
+
+/* =========================================================
+   PAGE SIGNATURE PATTERN
+   ========================================================= */
+
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 900px;
+  height: 900px;
+  top: 400px;
+  right: -470px;
+  border: 1px solid rgba(25, 21, 79, 0.09);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 80px rgba(25, 21, 79, 0.035),
+    0 0 0 160px rgba(25, 21, 79, 0.025),
+    0 0 0 240px rgba(25, 21, 79, 0.018),
+    0 0 0 320px rgba(25, 21, 79, 0.012);
+  pointer-events: none;
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 650px;
+  height: 650px;
+  left: -430px;
+  top: 50%;
+  border: 1px solid rgba(238, 108, 77, 0.1);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 70px rgba(238, 108, 77, 0.035),
+    0 0 0 140px rgba(238, 108, 77, 0.022),
+    0 0 0 210px rgba(238, 108, 77, 0.014);
+  pointer-events: none;
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.pageHeader {
+  position: relative;
+
+  z-index: 2;
+
+  min-height: 390px;
+
+  display: flex;
+  align-items: flex-end;
+
+  overflow: hidden;
+
+  background: #19154f;
+}
+
+
+/* =========================================================
+   HEADER PATTERN
+   ========================================================= */
+
+.headerPattern {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.7%,
+      rgba(255, 255, 255, 0.032) 50%,
+      transparent 50.3%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.7%,
+      rgba(255, 255, 255, 0.032) 50%,
+      transparent 50.3%
+    );
+
+  background-size: 75px 75px;
+}
+
+.headerPattern::before {
+  content: "";
+
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  right: -310px;
+  top: -260px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 65px rgba(255, 255, 255, 0.025),
+    0 0 0 130px rgba(255, 255, 255, 0.018),
+    0 0 0 195px rgba(255, 255, 255, 0.012);
+}
+
+.headerPattern::after {
+  content: "";
+
+  position: absolute;
+
+  width: 330px;
+  height: 330px;
+
+  left: 8%;
+  bottom: -240px;
+
+  border: 1px solid rgba(238, 108, 77, 0.18);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 55px rgba(238, 108, 77, 0.045),
+    0 0 0 110px rgba(238, 108, 77, 0.025);
+}
+
+
+/* =========================================================
+   HEADER CONTENT
+   ========================================================= */
+
+.headerInner {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(1380px, calc(100% - 100px));
+
+  margin: 0 auto;
+
+  padding: 150px 0 65px;
+}
+
+.headerContent {
+  max-width: 800px;
+}
+
+.eyebrow {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  margin-bottom: 24px;
+
+  color: #ee6c4d;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+}
+
+.eyebrowLine {
+  width: 32px;
+  height: 1px;
+
+  flex-shrink: 0;
+
+  background: #ee6c4d;
+}
+
+.headerContent h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(48px, 6vw, 88px);
+
+  line-height: 0.9;
+
+  font-weight: 600;
+
+  letter-spacing: -0.06em;
+}
+
+.breadcrumb {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  margin-top: 30px;
+
+  color: rgba(255, 255, 255, 0.35);
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.14em;
+
+  text-transform: uppercase;
+}
+
+.breadcrumb a {
+  color: rgba(255, 255, 255, 0.8);
+
+  transition: color 0.25s ease;
+}
+
+.breadcrumb a:hover {
+  color: #ee6c4d;
+}
+
+
+
+/* =========================================================
+   INTRO
+   ========================================================= */
+
+.intro {
+  padding: 100px 0 55px;
+}
+
+.introInner {
+  width: calc(100% - 100px);
+  max-width: 1240px;
+
+  margin: 0 auto;
+}
+
+/* =========================================================
+   SECTION HEADING
+   ========================================================= */
+
+.sectionHeading {
+  margin-bottom: 0;
+}
+
+.sectionHeading span {
+  display: block;
+
+  margin-bottom: -5px;
+
+  color: rgba(25, 21, 79, 0.17);
+
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: 0.84;
+  font-weight: 300;
+  letter-spacing: -0.06em;
+}
+
+.sectionHeading h2 {
+  margin: 0;
+
+  color: #19154f;
+
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+
+
+/* =========================================================
+   JURY SECTION
+   ========================================================= */
+
+.jurySection {
+  padding: 0 0 100px;
+}
+
+.juryInner {
+  width: calc(100% - 100px);
+  max-width: 1380px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   MEMBER
+   ========================================================= */
+
+.member {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 0.95fr);
+
+  gap: clamp(60px, 8vw, 130px);
+
+  align-items: center;
+
+  padding: 60px 0;
+
+  border-top: 1px solid #e2dfe1;
+}
+
+.member.reverse {
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1fr);
+}
+
+.member.reverse .memberImageWrap {
+  order: 2;
+}
+
+.member.reverse .memberContent {
+  order: 1;
+}
+
+
+/* =========================================================
+   FEATURED MEMBER
+   ========================================================= */
+
+.featuredMember {
+  padding-top: 55px;
+  padding-bottom: 125px;
+
+  border-top: none;
+}
+
+.featuredMember .memberImageWrap {
+  transform: translateY(-5px);
+}
+
+.featuredMember .memberContent h3 {
+  font-size: clamp(52px, 6.5vw, 88px);
+}
+
+
+/* =========================================================
+   IMAGE
+   ========================================================= */
+
+.memberImageWrap {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 380px;
+}
+
+.memberNumber {
+  position: absolute;
+  z-index: 2;
+
+  top: 5px;
+  left: 5%;
+
+  color: rgba(25, 21, 79, 0.1);
+
+  font-size: clamp(70px, 9vw, 125px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.memberImage {
+  position: relative;
+
+  width: clamp(240px, 29vw, 420px);
+  height: clamp(240px, 29vw, 420px);
+
+
+  overflow: hidden;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #e9e6df;
+
+  box-shadow:
+    0 0 0 1px rgba(25, 21, 79, 0.08),
+    0 18px 50px rgba(25, 21, 79, 0.08);
+}
+
+.memberImageElement {
+  object-fit: cover;
+
+  border-radius: 50%;
+
+  filter: grayscale(8%);
+
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s ease;
+}
+
+.member:hover .memberImageElement {
+  transform: scale(1.02);
+
+  filter: grayscale(0%);
+}
+
+
+/* =========================================================
+   FEATURED IMAGE
+   ========================================================= */
+
+.featuredMember .memberImage {
+  width: clamp(260px, 31vw, 440px);
+  height: clamp(260px, 31vw, 440px);
+}
+
+
+/* =========================================================
+   MEMBER CONTENT
+   ========================================================= */
+
+.memberContent {
+  max-width: 590px;
+}
+
+.memberSeason {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 20px;
+
+  color: var(--accent);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.memberSeason .eyebrowLine {
+  width: 34px;
+  height: 1px;
+
+}
+
+.memberContent h3 {
+  margin: 0;
+
+  color: var(--primary);
+
+  font-size: clamp(46px, 5.5vw, 76px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.memberRole {
+  margin-top: 14px;
+
+  color: rgba(25, 21, 79, 0.48);
+
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.metaDot {
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: var(--accent);
+}
+
+.memberContent h3 {
+  margin: 0;
+
+  color: var(--primary);
+
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+
+/* =========================================================
+   COUNTRY
+   ========================================================= */
+
+.country {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 24px;
+
+  color: rgba(25, 21, 79, 0.65);
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.countryFlag {
+  width: 24px;
+  height: 16px;
+
+  display: block;
+
+  object-fit: cover;
+
+  border-radius: 1px;
+
+  box-shadow: 0 0 0 1px rgba(25, 21, 79, 0.08);
+}
+
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.memberDivider {
+  width: 100%;
+  height: 1px;
+
+  margin: 34px 0 30px;
+
+  background: #e2dfe1;
+}
+
+
+/* =========================================================
+   BIO
+   ========================================================= */
+
+.memberBio {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.memberBio p {
+  margin: 0;
+
+  color: #65636c;
+
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   MEMBER FOOTER
+   ========================================================= */
+
+.memberFooter {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: 48px;
+
+  color: rgba(25, 21, 79, 0.42);
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.footerLine {
+  width: 48px;
+  height: 1px;
+
+  background: rgba(25, 21, 79, 0.2);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+  .headerInner {
+    width: calc(100% - 70px);
+  }
+
+  .pageHeader {
+    min-height: 410px;
+  }
+  .introInner {
+    gap: 30px;
+  }
+
+  .introLabel {
+    padding-top: 0;
+  }
+
+  .member,
+  .member.reverse {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .member.reverse .memberImageWrap,
+  .member.reverse .memberContent {
+    order: initial;
+  }
+
+  .memberContent {
+    max-width: 700px;
+  }
+
+  .memberImageWrap {
+    min-height: 340px;
+  }
+
+  .memberImage {
+    width: clamp(220px, 38vw, 340px);
+    height: clamp(220px, 38vw, 340px);
+  }
+
+  .featuredMember .memberImage {
+    width: clamp(230px, 42vw, 360px);
+    height: clamp(230px, 42vw, 360px);
+  }
+}
+
+
+@media (max-width: 768px) {
+  .pageHeader {
+    min-height: 340px;
+  }
+
+  .headerPattern::before {
+    width: 440px;
+    height: 440px;
+    right: -260px;
+    top: -200px;
+  }
+
+  .headerPattern::after {
+    width: 260px;
+    height: 260px;
+    left: -90px;
+    bottom: -190px;
+  }
+
+  .headerInner {
+    width: calc(100% - 40px);
+    padding: 120px 0 50px;
+  }
+
+  .eyebrow {
+    gap: 10px;
+    margin-bottom: 19px;
+    font-size: 8px;
+    letter-spacing: 0.17em;
+  }
+
+  .eyebrowLine {
+    width: 24px;
+  }
+
+  .headerContent h1 {
+    font-size: clamp(52px, 15vw, 80px);
+  }
+
+  .breadcrumb {
+    margin-top: 24px;
+    font-size: 8px;
+  }
+
+  .intro {
+    padding: 70px 0 60px;
+  }
+
+  .introInner {
+    width: calc(100% - 36px);
+  }
+
+  .introContent h2 {
+    font-size: 38px;
+  }
+
+  .juryInner {
+    width: calc(100% - 36px);
+  }
+
+  .member,
+  .featuredMember {
+    padding: 60px 0;
+  }
+
+  .memberImageWrap {
+    min-height: 240px;
+  }
+
+  .memberImage {
+    width: 210px;
+    height: 210px;
+  }
+
+  .featuredMember .memberImage {
+    width: 225px;
+    height: 225px;
+  }
+
+
+  .memberContent h3,
+  .featuredMember .memberContent h3 {
+    font-size: 38px;
+  }
+
+  .memberDivider {
+    margin: 26px 0 24px;
+  }
+
+  .country {
+    margin-top: 20px;
+
+    font-size: 9px;
+  }
+
+  .countryFlag {
+    width: 22px;
+    height: 15px;
+  }
+
+  .memberFooter {
+    margin-top: 36px;
+
+    font-size: 8px;
+    gap: 10px;
+  }
+
+  .footerLine {
+    width: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageHeader {
+    min-height: 250px;
+  }
+
+  .headerInner {
+    padding-top: 105px;
+  }
+
+  .headerContent h1 {
+    font-size: 48px;
+  }
+}

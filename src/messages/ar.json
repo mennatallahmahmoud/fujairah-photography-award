@@ -1,0 +1,81 @@
+{
+  "common": {
+    "language": "اللغة",
+    "english": "الإنجليزية",
+    "arabic": "العربية"
+  },
+  "navbar": {
+    "home": "الرئيسية",
+    "about": "عن الجائزة",
+    "aboutUs": "عن الجائزة",
+    "chairmanMessage": "رسالة رئيس مجلس الإدارة",
+    "executiveDirectorMessage": "رسالة المدير التنفيذي",
+    "theAward": "الجائزة",
+    "awardTimeline": "مراحل الجائزة",
+    "awardCategories": "محاور الجائزة",
+    "jury": "لجنة التحكيم",
+    "events": "الفعاليات",
+    "workshops": "ورش العمل",
+    "rounds": "الجولات",
+    "media": "الإعلام",
+    "news": "الأخبار",
+    "photoGallery": "معرض الصور",
+    "videoGallery": "معرض الفيديو",
+    "sponsors": "الرعاة",
+    "contactUs": "تواصل معنا",
+    "login": "تسجيل الدخول"
+  },
+  "footer": {
+    "explore": "استكشف",
+    "quickContact": "تواصل معنا",
+    "phone": "الهاتف",
+    "phone2": "الهاتف 2",
+    "whatsapp": "واتساب",
+    "email": "البريد الإلكتروني",
+    "workingHours": "ساعات العمل",
+    "location": "الموقع",
+    "fax": "الفاكس",
+    "followAward": "تابع الجائزة",
+    "rating": "التقييم",
+    "raters": "المقيّمون",
+    "visitors": "الزوار",
+    "findUs": "موقعنا",
+    "allRightsReserved": "جميع الحقوق محفوظة",
+    "error": "تعذر تحميل بيانات الفوتر.",
+    "links": {
+      "home": "الرئيسية",
+      "aboutUs": "من نحن",
+      "chairmanMessage": "كلمة رئيس مجلس الإدارة",
+      "executiveDirectorMessage": "كلمة المدير التنفيذي",
+      "awardTimeline": "المراحل الزمنية للجائزة",
+      "awardCategories": "محاور الجائزة",
+      "jury": "لجنة التحكيم",
+      "workshops": "ورش العمل",
+      "rounds": "الجولات",
+      "news": "الأخبار",
+      "photoGallery": "معرض الصور",
+      "videoGallery": "معرض الفيديو",
+      "sponsors": "الرعاة",
+      "contactUs": "اتصل بنا"
+    }
+  },
+  "about": {
+    "eyebrow": "القصة وراء الجائزة",
+    "title": "عن الجائزة",
+    "loading": "جاري تحميل المحتوى...",
+    "error": "تعذر تحميل محتوى الصفحة."
+  },
+  "chairmanMessage": {
+    "eyebrow": "كلمة رئيس مجلس الإدارة",
+    "title": "كلمة رئيس مجلس الإدارة",
+    "chairman": "رئيس مجلس الإدارة",
+    "messageLabel": "كلمة رئيس مجلس الإدارة",
+    "error": "تعذر تحميل كلمة رئيس مجلس الإدارة."
+  },
+  "executiveDirectorMessage": {
+    "eyebrow": "رؤية للمستقبل",
+    "ceo": "المدير التنفيذي",
+    "messageLabel": "كلمة المدير التنفيذي",
+    "error": "تعذر تحميل كلمة المدير التنفيذي."
+  }
+}

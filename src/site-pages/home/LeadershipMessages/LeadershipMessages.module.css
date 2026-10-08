@@ -1,0 +1,787 @@
+.section {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #0b0b10;
+  color: #f4f1ec;
+  padding: 95px 40px 40px;
+}
+
+/* ========================================================= */
+/* BACKGROUND */
+/* ========================================================= */
+
+.noise {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.5) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      rgba(255, 255, 255, 0.5) 1px,
+      transparent 1px
+    );
+  background-size: 120px 120px;
+}
+
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 72vw;
+  height: 72vw;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(25, 21, 79, 0.48) 0%,
+    rgba(25, 21, 79, 0.15) 42%,
+    transparent 72%
+  );
+}
+
+.backgroundText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+
+  transform: translate(-50%, -50%);
+
+  color: rgba(255, 255, 255, 0.018);
+  font-size: clamp(180px, 22vw, 360px);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+  white-space: nowrap;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ========================================================= */
+/* CONTENT */
+/* ========================================================= */
+
+.content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+}
+
+/* ========================================================= */
+/* HEADER */
+/* ========================================================= */
+
+.header {
+  text-align: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  color: rgba(244, 241, 236, 0.36);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.23em;
+}
+
+.eyebrowLine {
+  width: 32px;
+  height: 1px;
+
+  background: #ee6c4d;
+}
+
+.header h2 {
+  max-width: 470px;
+
+  margin: 10px auto;
+
+}
+
+/* ========================================================= */
+/* EDITORIAL */
+/* ========================================================= */
+
+.editorial {
+  position: absolute;
+
+  top: 26%;
+  right: 6vw;
+  bottom: 8%;
+  left: 6vw;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    70px
+    minmax(0, 1fr);
+
+  column-gap: clamp(30px, 4vw, 70px);
+
+  align-items: center;
+}
+
+/* ========================================================= */
+/* LEADER */
+/* ========================================================= */
+
+.leader {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+  min-height: 430px;
+}
+
+.chairman {
+  align-self: center;
+}
+
+.director {
+  align-self: center;
+}
+
+/* ========================================================= */
+/* PHOTO */
+/* ========================================================= */
+
+.photoArea {
+  position: relative;
+
+  width: min(100%, 285px);
+
+  aspect-ratio: 0.68;
+
+  flex-shrink: 0;
+}
+
+.chairman .photoArea {
+  margin-left: 0;
+  order: 1;
+}
+
+.director .photoArea {
+  margin-right: 0;
+  margin-left: auto;
+  order: 2;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  background: #19154f;
+}
+
+.photo img {
+  object-fit: cover;
+
+  filter: saturate(0.84) contrast(1.03);
+
+  transition:
+    transform 1.3s cubic-bezier(0.76, 0, 0.24, 1),
+    filter 1.3s ease;
+}
+
+.photoArea:hover .photo img {
+  transform: scale(1.045);
+
+  filter: saturate(0.96) contrast(1.03);
+}
+
+.photoShade {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.03),
+      transparent 48%,
+      rgba(0, 0, 0, 0.3)
+    );
+
+  pointer-events: none;
+}
+
+/* ========================================================= */
+/* CORNERS */
+/* ========================================================= */
+
+.corner {
+  position: absolute;
+
+  z-index: 12;
+
+  width: 22px;
+  height: 22px;
+
+  pointer-events: none;
+}
+
+.topLeft {
+  top: 12px;
+  left: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  border-left: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.topRight {
+  top: 12px;
+  right: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  border-right: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.bottomLeft {
+  bottom: 12px;
+  left: 12px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  border-left: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.bottomRight {
+  right: 12px;
+  bottom: 12px;
+
+  border-right: 1px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* ========================================================= */
+/* QUOTE */
+/* ========================================================= */
+
+.quote {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  width: auto;
+  min-width: 0;
+
+  flex: 1;
+
+  gap: 13px;
+
+  transform: none;
+}
+
+.chairman .quote {
+  order: 2;
+
+  margin-left: clamp(25px, 3vw, 55px);
+}
+
+.director .quote {
+  order: 1;
+
+  margin-right: clamp(25px, 3vw, 55px);
+
+  flex-direction: row-reverse;
+
+  text-align: right;
+}
+
+.quoteContent {
+  min-width: 0;
+  width: 100%;
+}
+
+.quoteHeader {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 15px;
+  margin-bottom: 13px;
+
+  color: rgba(244, 241, 236, 0.28);
+
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.chairman .quoteHeader span:first-child,
+.director .quoteHeader span:last-child {
+  color: #ee6c4d;
+}
+
+.quote p {
+  margin: 0;
+
+  color: #f4f1ec;
+
+  font-size: clamp(19px, 1.55vw, 26px);
+  font-weight: 300;
+  line-height: 1.38;
+  letter-spacing: -0.025em;
+}
+
+.quoteFooter {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+  margin-top: 18px;
+
+  color: rgba(244, 241, 236, 0.3);
+
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.director .quoteFooter, .director .quoteHeader {
+  justify-content: flex-end;
+}
+
+.quoteLine {
+  width: 28px;
+  height: 1px;
+
+  background: rgba(238, 108, 77, 0.65);
+}
+
+/* ========================================================= */
+/* IDENTITY */
+/* ========================================================= */
+
+.identity {
+  position: absolute;
+
+  bottom: -38px;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 11px;
+}
+
+.chairman .identity {
+  left: 0;
+}
+
+.director .identity {
+  right: 0;
+
+  justify-content: flex-end;
+
+  text-align: right;
+}
+
+.identityAccent {
+  width: 25px;
+  height: 1px;
+
+  margin-top: 5px;
+
+  flex-shrink: 0;
+
+  background: #ee6c4d;
+}
+
+.identity div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.identity strong {
+  color: #f4f1ec;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.identity div span {
+  color: rgba(244, 241, 236, 0.34);
+
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+/* ========================================================= */
+/* CENTER AXIS */
+/* ========================================================= */
+
+.centerAxis {
+  position: relative;
+
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  height: 75%;
+}
+
+.axisLabel {
+  margin-top: 14px;
+
+  color: rgba(238, 108, 77, 0.6);
+
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+
+  white-space: nowrap;
+
+  writing-mode: vertical-rl;
+
+  transform: rotate(180deg);
+}
+
+.axisLine {
+  width: 1px;
+
+  flex: 1;
+
+  max-height: 125px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+}
+
+.axisDot {
+  width: 5px;
+  height: 5px;
+
+  margin: 10px 0;
+
+  border-radius: 50%;
+
+  background: #ee6c4d;
+
+  box-shadow:
+    0 0 0 5px rgba(238, 108, 77, 0.07);
+}
+
+/* ========================================================= */
+/* PAGE SLIDER PARALLAX */
+/* ========================================================= */
+
+:global([data-slide-position="next"]) .chairman {
+  transform: translate3d(-3%, -4%, 0);
+}
+
+:global([data-slide-position="next"]) .director {
+  transform: translate3d(3%, 5%, 0);
+}
+
+:global([data-slide-position="previous"]) .chairman {
+  transform: translate3d(3%, 4%, 0);
+}
+
+:global([data-slide-position="previous"]) .director {
+  transform: translate3d(-3%, -5%, 0);
+}
+
+.chairman,
+.director {
+  will-change: transform;
+
+  transition:
+    transform 1000ms cubic-bezier(
+      0.76,
+      0,
+      0.24,
+      1
+    );
+}
+
+/* ========================================================= */
+/* TABLET */
+/* ========================================================= */
+
+@media (max-width: 1100px) {
+  .editorial {
+    right: 4vw;
+    left: 4vw;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      50px
+      minmax(0, 1fr);
+
+    column-gap: 20px;
+  }
+
+  .leader {
+    min-height: 390px;
+  }
+
+  .photoArea {
+    width: min(100%, 235px);
+  }
+
+  .quote {
+    min-width: 0;
+  }
+
+  .quote p {
+    font-size: 17px;
+  }
+
+  .chairman .quote {
+    margin-left: 20px;
+  }
+
+  .director .quote {
+    margin-right: 20px;
+  }
+
+  .topMeta,
+  .bottomMeta {
+    right: 4vw;
+    left: 4vw;
+  }
+
+  .header {
+    left: 4vw;
+  }
+}
+
+/* ========================================================= */
+/* MOBILE */
+/* ========================================================= */
+
+@media (max-width: 768px) {
+  .section {
+    height: auto;
+    min-height: auto;
+    overflow: hidden;
+  }
+
+  .content {
+    height: auto;
+    min-height: auto;
+
+    padding: 120px 22px 70px;
+  }
+
+  .topMeta {
+    top: 22px;
+    right: 22px;
+    left: 22px;
+
+    font-size: 6px;
+  }
+
+  .topMeta span:last-child {
+    display: none;
+  }
+
+  .bottomMeta {
+    position: relative;
+
+    right: auto;
+    bottom: auto;
+    left: auto;
+
+    margin-top: 70px;
+
+    padding: 0;
+  }
+
+  .bottomCenter {
+    display: none;
+  }
+
+  .backgroundNumber {
+    top: 15%;
+    right: -6%;
+    left: auto;
+
+    transform: none;
+
+    font-size: 48vw;
+  }
+
+  .glow {
+    width: 120vw;
+    height: 120vw;
+  }
+
+  .header {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    margin-bottom: 75px;
+  }
+
+  .header h2 {
+    max-width: 330px;
+
+  }
+
+  .editorial {
+    position: relative;
+
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 100px;
+  }
+
+  .centerAxis {
+    display: none;
+  }
+
+  .leader {
+    width: 100%;
+
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .photoArea,
+  .chairman .photoArea,
+  .director .photoArea {
+    width: 80%;
+
+    margin: 0;
+  }
+
+  .director .photoArea {
+    margin-left: auto;
+  }
+
+  .chairman .photoArea {
+    order: 1;
+  }
+
+  .director .photoArea {
+    order: 2;
+  }
+
+  .quote,
+  .chairman .quote,
+  .director .quote {
+    position: relative;
+
+    width: 88%;
+    min-width: 0;
+
+    margin: 30px 0 0;
+
+    transform: none;
+
+    flex-direction: row;
+  }
+
+  .director .quote {
+    order: 1;
+
+    margin: 0 0 30px;
+
+    flex-direction: row-reverse;
+
+    text-align: right;
+  }
+
+  .chairman .quote {
+    order: 2;
+  }
+
+  .quote p {
+    font-size: 19px;
+    line-height: 1.4;
+  }
+
+  .quoteHeader {
+    flex-wrap: wrap;
+  }
+
+  .chairman .identity,
+  .director .identity {
+    position: relative;
+
+    right: auto;
+    bottom: auto;
+    left: auto;
+
+    margin-top: 20px;
+  }
+
+  .director .identity {
+    align-self: flex-end;
+  }
+
+  .chairman,
+  .director {
+    transform: none !important;
+
+    transition: none;
+  }
+}
+
+/* ========================================================= */
+/* REDUCED MOTION */
+/* ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .chairman,
+  .director,
+  .photo img {
+    transition: none;
+  }
+}

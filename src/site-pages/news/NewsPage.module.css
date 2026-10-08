@@ -1,0 +1,1569 @@
+/* =========================================================
+   NEWS PAGE
+   ========================================================= */
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #f8f6f2;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    );
+  background-size: 120px 120px;
+  color: #19154f;
+}
+
+/* =========================================================
+   PAGE SIGNATURE PATTERN
+   ========================================================= */
+
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 900px;
+  height: 900px;
+  top: 400px;
+  right: -470px;
+  border: 1px solid rgba(25, 21, 79, 0.09);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 80px rgba(25, 21, 79, 0.035),
+    0 0 0 160px rgba(25, 21, 79, 0.025),
+    0 0 0 240px rgba(25, 21, 79, 0.018),
+    0 0 0 320px rgba(25, 21, 79, 0.012);
+  pointer-events: none;
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 650px;
+  height: 650px;
+  left: -430px;
+  top: 50%;
+  border: 1px solid rgba(238, 108, 77, 0.1);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 70px rgba(238, 108, 77, 0.035),
+    0 0 0 140px rgba(238, 108, 77, 0.022),
+    0 0 0 210px rgba(238, 108, 77, 0.014);
+  pointer-events: none;
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.pageHeader {
+  position: relative;
+
+  z-index: 2;
+
+  min-height: 390px;
+
+  display: flex;
+  align-items: flex-end;
+
+  overflow: hidden;
+
+  background: #19154f;
+}
+
+
+/* =========================================================
+   HEADER PATTERN
+   ========================================================= */
+
+.headerPattern {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.7%,
+      rgba(255, 255, 255, 0.032) 50%,
+      transparent 50.3%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.7%,
+      rgba(255, 255, 255, 0.032) 50%,
+      transparent 50.3%
+    );
+
+  background-size: 75px 75px;
+}
+
+.headerPattern::before {
+  content: "";
+
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  right: -310px;
+  top: -260px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 65px rgba(255, 255, 255, 0.025),
+    0 0 0 130px rgba(255, 255, 255, 0.018),
+    0 0 0 195px rgba(255, 255, 255, 0.012);
+}
+
+.headerPattern::after {
+  content: "";
+
+  position: absolute;
+
+  width: 330px;
+  height: 330px;
+
+  left: 8%;
+  bottom: -240px;
+
+  border: 1px solid rgba(238, 108, 77, 0.18);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 55px rgba(238, 108, 77, 0.045),
+    0 0 0 110px rgba(238, 108, 77, 0.025);
+}
+
+
+/* =========================================================
+   HEADER CONTENT
+   ========================================================= */
+
+.headerInner {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(1380px, calc(100% - 100px));
+
+  margin: 0 auto;
+
+  padding: 150px 0 65px;
+}
+
+.headerContent {
+  max-width: 800px;
+}
+
+.eyebrow {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  margin-bottom: 24px;
+
+  color: #ee6c4d;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+}
+
+.eyebrowLine {
+  width: 32px;
+  height: 1px;
+
+  flex-shrink: 0;
+
+  background: #ee6c4d;
+}
+
+.headerContent h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(48px, 6vw, 88px);
+
+  line-height: 0.9;
+
+  font-weight: 600;
+
+  letter-spacing: -0.06em;
+}
+
+.breadcrumb {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  margin-top: 30px;
+
+  color: rgba(255, 255, 255, 0.35);
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.14em;
+
+  text-transform: uppercase;
+}
+
+.breadcrumb a {
+  color: rgba(255, 255, 255, 0.8);
+
+  transition: color 0.25s ease;
+}
+
+.breadcrumb a:hover {
+  color: #ee6c4d;
+}
+
+/* =========================================================
+   NEWS SECTION
+   ========================================================= */
+
+.newsSection {
+  position: relative;
+  z-index: 1;
+  width: min(1380px, calc(100% - 100px));
+  margin: 0 auto;
+  padding: 60px 0 100px;
+}
+
+/* =========================================================
+   FILTERS
+   ========================================================= */
+
+.filters {
+  width: min(700px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px auto;
+  gap: 14px;
+  align-items: center;
+  margin-left: auto;
+  margin-bottom: 24px;
+}
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+.filterField {
+  position: relative;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(25, 21, 79, 0.14);
+  border-radius: 12px;
+  background: #ffffff;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.filterField:focus-within {
+  border-color: rgba(238, 108, 77, 0.65);
+  box-shadow: 0 8px 24px rgba(25, 21, 79, 0.05);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 18px;
+  color: #8f8d96;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.filterField:focus-within .searchIcon {
+  color: #ee6c4d;
+}
+
+.filterField input {
+  width: 100%;
+  height: 100%;
+  padding: 0 18px 0 48px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #19154f;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.filterField input::placeholder {
+  color: #8f8d96;
+}
+
+/* =========================================================
+   CUSTOM YEAR DROPDOWN
+   ========================================================= */
+
+.customSelect {
+  position: relative;
+}
+
+.selectTrigger {
+  width: 100%;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 16px;
+  border: 1px solid rgba(25, 21, 79, 0.14);
+  border-radius: 12px;
+  background: #ffffff;
+  color: #19154f;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-align: left;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.selectTrigger:hover,
+.selectTrigger:focus-visible {
+  border-color: rgba(238, 108, 77, 0.55);
+  box-shadow: 0 8px 24px rgba(25, 21, 79, 0.05);
+  outline: none;
+}
+
+.calendarIcon {
+  color: #ee6c4d;
+  flex-shrink: 0;
+}
+
+.selectTrigger span {
+  flex: 1;
+}
+
+.selectArrow {
+  color: #19154f;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.selectArrowOpen {
+  transform: rotate(180deg);
+  color: #ee6c4d;
+}
+
+.selectMenu {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 7px);
+  left: 0;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid rgba(25, 21, 79, 0.12);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(8, 8, 12, 0.09);
+  animation: filterMenuIn 0.22s ease both;
+}
+
+.selectOption {
+  width: 100%;
+  padding: 12px 13px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #19154f;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-align: left;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.selectOption:hover,
+.selectOptionActive {
+  background: #f8f6f2;
+  color: #ee6c4d;
+}
+
+/* =========================================================
+   SEARCH BUTTON
+   ========================================================= */
+
+.searchButton {
+  height: 52px;
+  min-width: 138px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 8px 0 18px;
+  border: 1px solid #ee6c4d;
+  border-radius: 12px;
+  background: #ee6c4d;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.searchButton:hover {
+  background: #19154f;
+  border-color: #19154f;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(238, 108, 77, 0.18);
+}
+
+.searchButton:focus-visible {
+  outline: 2px solid rgba(238, 108, 77, 0.45);
+  outline-offset: 3px;
+}
+
+.searchButtonIcon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.searchButton:hover .searchButtonIcon {
+  transform: translateX(-4px);
+}
+
+/* =========================================================
+   FILTER MENU ANIMATION
+   ========================================================= */
+
+@keyframes filterMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .filters {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) 200px auto;
+  }
+
+  .searchButton {
+    min-width: 128px;
+  }
+}
+
+@media (max-width: 720px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filterField {
+    grid-column: 1 / -1;
+  }
+
+  .searchButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .filters {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .filterField {
+    grid-column: auto;
+  }
+
+  .selectTrigger,
+  .filterField,
+  .searchButton {
+    height: 50px;
+  }
+
+  .searchButton {
+    justify-content: center;
+    gap: 14px;
+  }
+}
+
+
+/* =========================================================
+   SECTION HEADING
+   ========================================================= */
+
+.sectionHeading {
+  margin-bottom: 42px;
+}
+
+.sectionHeading span {
+  display: block;
+  margin-bottom: -5px;
+  color: rgba(25, 21, 79, 0.17);
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: 0.84;
+  font-weight: 300;
+  letter-spacing: -0.06em;
+}
+
+.sectionHeading h2 {
+  margin: 0;
+  color: #19154f;
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+
+/* =========================================================
+   NEWS LIST
+   ========================================================= */
+
+.newsList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 46px 30px;
+}
+
+/* =========================================================
+   NEWS CARD — EDITORIAL
+   ========================================================= */
+
+.newsCard {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  overflow: visible;
+  animation: newsCardIn 0.65s ease both;
+}
+
+.newsCard::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 1px;
+  background: #ee6c4d;
+  transition:
+    width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.newsCard:hover::after {
+  width: 100%;
+}
+
+@keyframes newsCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   NEWS IMAGE
+   ========================================================= */
+
+.newsImage {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.42 / 1;
+  overflow: hidden;
+  background: #19154f;
+  border-radius: 24px;
+}
+
+.newsImage img {
+  object-fit: cover;
+  transition:
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s ease;
+}
+
+.newsCard:hover .newsImage img {
+  transform: scale(1.055);
+  filter: saturate(1.03);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 8, 12, 0.02) 25%,
+      rgba(8, 8, 12, 0.04) 50%,
+      rgba(8, 8, 12, 0.52) 100%
+    );
+  pointer-events: none;
+}
+
+/* =========================================================
+   IMAGE META
+   ========================================================= */
+
+.imageMeta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px;
+  pointer-events: none;
+}
+
+.newsCategory {
+  max-width: calc(100% - 55px);
+  padding: 8px 10px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(8, 8, 12, 0.14);
+  backdrop-filter: blur(10px);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition:
+    color 0.35s ease,
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.newsCard:hover .newsCategory {
+  color: #19154f;
+  border-color: #ffffff;
+  background: #ffffff;
+}
+
+.imageIndex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 8px;
+  background: rgba(8, 8, 12, 0.16);
+  backdrop-filter: blur(8px);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 20px;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.newsCard:hover .imageIndex {
+  border-color: #ee6c4d;
+  background: #ee6c4d;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   NEWS CONTENT
+   ========================================================= */
+
+.newsContent {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 25px 2px 5px;
+  background: transparent;
+}
+
+.newsContent::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  width: 20%;
+  height: 4px;
+  border-radius: 20px;
+  background: #ee6c4d;
+  transition: 0.25s ease;
+}
+
+.newsCard:hover .newsContent::before {
+  width: 88%;
+}
+
+/* =========================================================
+   NEWS META
+   ========================================================= */
+
+.newsMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.newsDate {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ee6c4d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+
+.metaLine {
+  width: 32px;
+  height: 1px;
+  background: #ee6c4d;
+}
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.newsContent h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: calc(3 * 1.08em);
+  margin: 0;
+  color: #19154f;
+  font-size: clamp(19px, 1.72vw, 24px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.newsContent h3 a {
+  color: inherit;
+  transition: color 0.25s ease;
+}
+
+.newsContent h3 a:hover {
+  color: #ee6c4d;
+}
+
+/* =========================================================
+   READ STORY
+   ========================================================= */
+
+.readMore {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  margin-top: 20px;
+  padding: 14px 0 0;
+
+  color: #19154f;
+
+  border-top: 1px solid rgba(25, 21, 79, 0.12);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+
+  transition:
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.readMore::before {
+  content: "";
+
+  position: absolute;
+  top: -1px;
+  left: 0;
+
+  width: 0;
+  height: 1px;
+
+  background: #ee6c4d;
+
+  transition:
+    width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.readMoreLabel {
+  position: relative;
+  display: inline-block;
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease;
+}
+
+.readMoreArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  border: 1px solid rgba(25, 21, 79, 0.16);
+  border-radius: 50%;
+
+  color: #19154f;
+  background: transparent;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+
+  transition:
+    color 0.4s ease,
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.readMoreArrow svg {
+  transition: transform 0.3s ease;
+}
+
+.readMore:hover .readMoreArrow svg {
+  transform: translate(1px, -1px);
+}
+
+.readMore:hover {
+  color: #ee6c4d;
+  border-color: rgba(25, 21, 79, 0.18);
+}
+
+.readMore:hover::before {
+  width: 100%;
+}
+
+.readMore:hover .readMoreLabel {
+  transform: translateX(3px);
+  color: #ee6c4d;
+}
+
+.readMore:hover .readMoreArrow {
+  color: #ffffff;
+  background: #ee6c4d;
+  border-color: #ee6c4d;
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.emptyState {
+  padding: 100px 30px;
+  border-top: 1px solid rgba(25, 21, 79, 0.1);
+  border-bottom: 1px solid rgba(25, 21, 79, 0.1);
+  text-align: center;
+}
+
+.emptyState span {
+  color: #19154f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.emptyState p {
+  margin: 14px 0 0;
+  color: #8f8d96;
+  font-size: 12px;
+}
+
+/* =========================================================
+   PAGINATION
+   ========================================================= */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 100px;
+}
+
+.paginationArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  color: #19154f;
+  background: #ffffff;
+  border: 1px solid rgba(25, 21, 79, 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 8px 24px rgba(25, 21, 79, 0.08),
+    0 2px 6px rgba(25, 21, 79, 0.05);
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    transform 300ms ease,
+    box-shadow 300ms ease,
+    opacity 300ms ease;
+}
+
+.paginationArrow:hover:not(:disabled) {
+  color: #ffffff;
+  background: #ee6c4d;
+  border-color: #ee6c4d;
+  box-shadow:
+    0 12px 28px rgba(238, 108, 77, 0.2),
+    0 4px 10px rgba(25, 21, 79, 0.08);
+  transform: translateY(-2px);
+}
+
+.paginationArrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.25;
+}
+
+.paginationPages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.paginationPage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: rgba(25, 21, 79, 0.42);
+  background: #ffffff;
+  border: 1px solid rgba(25, 21, 79, 0.08);
+  border-radius: 50%;
+  box-shadow:
+    0 6px 18px rgba(25, 21, 79, 0.07),
+    0 2px 5px rgba(25, 21, 79, 0.04);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition:
+    color 300ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms ease;
+}
+
+.paginationPage:hover {
+  color: #19154f;
+  border-color: rgba(25, 21, 79, 0.12);
+  box-shadow:
+    0 9px 22px rgba(25, 21, 79, 0.1),
+    0 3px 7px rgba(25, 21, 79, 0.05);
+  transform: translateY(-2px);
+}
+
+.paginationPageActive {
+  color: #ffffff;
+  background: #19154f;
+  border-color: #19154f;
+  box-shadow:
+    0 9px 24px rgba(25, 21, 79, 0.18),
+    0 3px 8px rgba(25, 21, 79, 0.1);
+}
+
+.paginationPageActive:hover {
+  color: #ffffff;
+  background: #19154f;
+  border-color: #19154f;
+  transform: none;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+  .headerInner {
+    width: calc(100% - 70px);
+  }
+
+  .pageHeader {
+    min-height: 410px;
+  }
+
+  .newsSection {
+    width: calc(100% - 70px);
+  }
+
+
+  .newsList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 24px;
+  }
+
+  .newsContent {
+    padding-top: 23px;
+  }
+
+  .newsContent h3 {
+    font-size: 22px;
+    min-height: calc(3 * 1.08em);
+  }
+
+  /* -----------------------------------------
+     READ STORY
+     ----------------------------------------- */
+
+  .readMore {
+    margin-top: 25px;
+    padding-top: 14px;
+  }
+
+  .readMoreArrow {
+    width: 29px;
+    height: 29px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .page {
+    background-size: 100px 100px;
+  }
+
+  .page::before {
+    width: 520px;
+    height: 520px;
+    top: 80px;
+    right: -300px;
+  }
+
+  .page::after {
+    width: 420px;
+    height: 420px;
+    left: -280px;
+    top: 55%;
+  }
+
+  .pageHeader {
+    min-height: 340px;
+  }
+
+  .headerPattern::before {
+    width: 440px;
+    height: 440px;
+    right: -260px;
+    top: -200px;
+  }
+
+  .headerPattern::after {
+    width: 260px;
+    height: 260px;
+    left: -90px;
+    bottom: -190px;
+  }
+
+  .headerInner {
+    width: calc(100% - 40px);
+    padding: 120px 0 50px;
+  }
+
+  .eyebrow {
+    gap: 10px;
+    margin-bottom: 19px;
+    font-size: 8px;
+    letter-spacing: 0.17em;
+  }
+
+  .eyebrowLine {
+    width: 24px;
+  }
+
+  .headerContent h1 {
+    font-size: clamp(52px, 15vw, 80px);
+  }
+
+  .breadcrumb {
+    margin-top: 24px;
+    font-size: 8px;
+  }
+
+  .newsSection {
+    padding: 45px 0 90px;
+    width: calc(100% - 40px);
+
+  }
+
+  /* -----------------------------------------
+     FILTERS
+     ----------------------------------------- */
+
+  .filters {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    max-width: none;
+    margin-bottom: 70px;
+  }
+
+  .filterField,
+  .selectTrigger {
+    height: 52px;
+  }
+
+  /* -----------------------------------------
+     SECTION HEADING
+     ----------------------------------------- */
+
+  .sectionHeading {
+    margin-bottom: 30px;
+  }
+
+  .sectionHeading span {
+    font-size: 43px;
+  }
+
+  .sectionHeading h2 {
+    font-size: 39px;
+  }
+
+  /* -----------------------------------------
+     NEWS CARDS
+     ----------------------------------------- */
+
+  .newsList {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .newsImage {
+    aspect-ratio: 1.42 / 1;
+  }
+
+  .imageMeta {
+    padding: 16px;
+  }
+
+  .newsCategory {
+    padding: 7px 9px;
+    font-size: 7px;
+  }
+
+  .newsContent {
+    padding: 23px 2px 5px;
+  }
+
+  .newsContent h3 {
+    min-height: calc(3 * 1.06em);
+    font-size: 27px;
+    line-height: 1.06;
+  }
+
+  /* -----------------------------------------
+     READ STORY
+     ----------------------------------------- */
+
+  .readMore {
+    margin-top: 25px;
+    padding-top: 15px;
+    font-size: 8px;
+  }
+
+  .readMoreArrow {
+    width: 29px;
+    height: 29px;
+    font-size: 13px;
+  }
+
+  /* -----------------------------------------
+     PAGINATION
+     ----------------------------------------- */
+
+  .pagination {
+    gap: 18px;
+    margin-top: 70px;
+  }
+
+  .paginationArrow {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .paginationPages {
+    gap: 5px;
+  }
+
+  .paginationPage {
+    width: 38px;
+    height: 38px;
+    font-size: 8px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .page {
+    background-size: 90px 90px;
+  }
+
+  .page::before {
+    width: 420px;
+    height: 420px;
+    top: 70px;
+    right: -280px;
+  }
+
+  .page::after {
+    width: 320px;
+    height: 320px;
+    left: -220px;
+    top: 58%;
+  }
+
+  .pageHeader {
+    min-height: 250px;
+  }
+
+  .headerInner {
+    padding-top: 105px;
+  }
+
+  .headerContent h1 {
+    font-size: 48px;
+  }
+
+  .filters {
+    margin-bottom: 60px;
+  }
+
+  .sectionHeading span {
+    font-size: 37px;
+  }
+
+  .sectionHeading h2 {
+    font-size: 35px;
+  }
+
+  .newsImage {
+    aspect-ratio: 1.3 / 1;
+  }
+
+  .imageMeta {
+    padding: 14px;
+  }
+
+  .newsCategory {
+    max-width: calc(100% - 50px);
+    padding: 6px 8px;
+    font-size: 6.5px;
+  }
+
+  .imageIndex {
+    width: 29px;
+    height: 29px;
+    font-size: 7px;
+  }
+
+  .newsContent {
+    padding-top: 22px;
+  }
+
+  .newsContent h3 {
+    min-height: calc(3 * 1.07em);
+    font-size: 25px;
+    line-height: 1.07;
+  }
+
+  /* -----------------------------------------
+     READ STORY
+     ----------------------------------------- */
+
+  .readMore {
+    margin-top: 23px;
+    padding-top: 14px;
+    font-size: 7.5px;
+    letter-spacing: 0.18em;
+  }
+
+  .readMoreArrow {
+    width: 27px;
+    height: 27px;
+    font-size: 12px;
+  }
+
+  /* -----------------------------------------
+     PAGINATION
+     ----------------------------------------- */
+
+  .pagination {
+    gap: 12px;
+    margin-top: 55px;
+  }
+
+  .paginationPages {
+    gap: 3px;
+  }
+
+  .paginationPage {
+    width: 34px;
+    height: 34px;
+    font-size: 7px;
+  }
+
+  .paginationArrow {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   NEWS SKELETON
+========================================= */
+
+.aboutSkeleton {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: rgba(168, 167, 167, 0.92);
+}
+
+.aboutSkeleton::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  transform: translateX(-100%);
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(151, 151, 151, 0.45) 50%,
+    transparent 100%
+  );
+
+  animation: aboutSkeletonShimmer 1.6s ease-in-out infinite;
+}
+
+
+/* =========================================
+   NEWS IMAGE
+========================================= */
+
+.aboutSkeletonNewsImage {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: rgba(255, 255, 255, 0.92);
+}
+
+
+/* =========================================
+   NEWS META
+========================================= */
+
+.aboutSkeletonNewsDate {
+  width: 90px;
+  height: 14px;
+
+  flex-shrink: 0;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.aboutSkeletonNewsMetaLine {
+  width: 32px;
+  height: 1px;
+
+  flex-shrink: 0;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.92);
+}
+
+
+/* =========================================
+   NEWS CONTENT
+========================================= */
+
+.aboutSkeletonContent {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  width: 100%;
+}
+
+
+/* =========================================
+   NEWS TITLE
+========================================= */
+
+.aboutSkeletonNewsTitle {
+  width: 92%;
+  height: 14px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.aboutSkeletonNewsTitleMedium {
+  width: 78%;
+  height: 14px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.aboutSkeletonNewsTitleShort {
+  width: 48%;
+  height: 14px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.92);
+}
+
+
+/* =========================================
+   NEWS READ MORE
+========================================= */
+
+.aboutSkeletonNewsReadMore {
+  width: 85px;
+  height: 14px;
+
+  margin-top: 24px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.92);
+}
+
+
+/* =========================================
+   RTL SKELETON
+========================================= */
+
+[dir="rtl"] .aboutSkeleton::after {
+  animation-name: aboutSkeletonShimmerRtl;
+}
+
+
+/* =========================================
+   SKELETON ANIMATION
+========================================= */
+
+@keyframes aboutSkeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes aboutSkeletonShimmerRtl {
+  100% {
+    transform: translateX(-100%);
+  }
+}

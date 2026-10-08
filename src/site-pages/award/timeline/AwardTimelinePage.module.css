@@ -1,0 +1,686 @@
+/* =========================================================
+   AWARD TIMELINE PAGE
+   ========================================================= */
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #f8f6f2;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    );
+  background-size: 120px 120px;
+  color: #19154f;
+}
+
+/* =========================================================
+   PAGE SIGNATURE PATTERN
+   ========================================================= */
+
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 900px;
+  height: 900px;
+  top: 400px;
+  right: -470px;
+  border: 1px solid rgba(25, 21, 79, 0.09);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 80px rgba(25, 21, 79, 0.035),
+    0 0 0 160px rgba(25, 21, 79, 0.025),
+    0 0 0 240px rgba(25, 21, 79, 0.018),
+    0 0 0 320px rgba(25, 21, 79, 0.012);
+  pointer-events: none;
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 650px;
+  height: 650px;
+  left: -430px;
+  top: 50%;
+  border: 1px solid rgba(238, 108, 77, 0.1);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 70px rgba(238, 108, 77, 0.035),
+    0 0 0 140px rgba(238, 108, 77, 0.022),
+    0 0 0 210px rgba(238, 108, 77, 0.014);
+  pointer-events: none;
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.pageHeader {
+  position: relative;
+
+  z-index: 2;
+
+  min-height: 390px;
+
+  display: flex;
+  align-items: flex-end;
+
+  overflow: hidden;
+
+  background: #19154f;
+}
+
+
+/* =========================================================
+   HEADER PATTERN
+   ========================================================= */
+
+.headerPattern {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.7%,
+      rgba(255, 255, 255, 0.032) 50%,
+      transparent 50.3%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.7%,
+      rgba(255, 255, 255, 0.032) 50%,
+      transparent 50.3%
+    );
+
+  background-size: 75px 75px;
+}
+
+.headerPattern::before {
+  content: "";
+
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  right: -310px;
+  top: -260px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 65px rgba(255, 255, 255, 0.025),
+    0 0 0 130px rgba(255, 255, 255, 0.018),
+    0 0 0 195px rgba(255, 255, 255, 0.012);
+}
+
+.headerPattern::after {
+  content: "";
+
+  position: absolute;
+
+  width: 330px;
+  height: 330px;
+
+  left: 8%;
+  bottom: -240px;
+
+  border: 1px solid rgba(238, 108, 77, 0.18);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 55px rgba(238, 108, 77, 0.045),
+    0 0 0 110px rgba(238, 108, 77, 0.025);
+}
+
+
+/* =========================================================
+   HEADER CONTENT
+   ========================================================= */
+
+.headerInner {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(1380px, calc(100% - 100px));
+
+  margin: 0 auto;
+
+  padding: 150px 0 65px;
+}
+
+.headerContent {
+  max-width: 800px;
+}
+
+.eyebrow {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  margin-bottom: 24px;
+
+  color: #ee6c4d;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+}
+
+.eyebrowLine {
+  width: 32px;
+  height: 1px;
+
+  flex-shrink: 0;
+
+  background: #ee6c4d;
+}
+
+.headerContent h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(48px, 6vw, 88px);
+
+  line-height: 0.9;
+
+  font-weight: 600;
+
+  letter-spacing: -0.06em;
+}
+
+.breadcrumb {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  margin-top: 30px;
+
+  color: rgba(255, 255, 255, 0.35);
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.14em;
+
+  text-transform: uppercase;
+}
+
+.breadcrumb a {
+  color: rgba(255, 255, 255, 0.8);
+
+  transition: color 0.25s ease;
+}
+
+.breadcrumb a:hover {
+  color: #ee6c4d;
+}
+
+/* =========================================================
+   INTRO
+   ========================================================= */
+
+.intro {
+  padding: 100px 0 60px;
+
+  background: #f8f6f2;
+}
+
+.introInner {
+  width: min(1320px, calc(100% - 80px));
+
+  margin: 0 auto;
+
+
+}
+
+
+.introStatement {
+  max-width: 1000px;
+}
+
+.introStatement p {
+  margin: 0;
+
+  color: #19154f;
+
+  font-size: clamp(30px, 3.4vw, 52px);
+  font-weight: 400;
+
+  letter-spacing: -0.045em;
+  line-height: 1.03;
+}
+
+.introStatement p + p {
+  margin-top: 5px;
+}
+
+.introStatement span {
+  color: rgba(25, 21, 79, 0.34);
+}
+
+
+/* =========================================================
+   MILESTONES
+   ========================================================= */
+
+.timelineSection {
+  padding: 0 0 100px;
+
+  background: #f8f6f2;
+}
+
+.timelineInner {
+  width: min(1320px, calc(100% - 80px));
+
+  margin: 0 auto;
+}
+
+.milestone {
+  position: relative;
+
+  min-height: 250px;
+
+  display: grid;
+  grid-template-columns: 100px 270px minmax(0, 1fr);
+
+  align-items: center;
+
+  border-top: 1px solid rgba(25, 21, 79, 0.13);
+}
+
+.milestone:last-child {
+  border-bottom: 1px solid rgba(25, 21, 79, 0.13);
+}
+
+.milestoneReverse {
+  grid-template-columns:
+    minmax(0, 1fr)
+    270px
+    100px;
+}
+
+.milestoneReverse .milestoneNumber {
+  grid-column: 3;
+  grid-row: 1;
+
+  text-align: right;
+}
+
+.milestoneReverse .milestoneDate {
+  grid-column: 2;
+  grid-row: 1;
+
+  border-left: 1px solid rgba(25, 21, 79, 0.13);
+  border-right: 0;
+
+  padding-left: 70px;
+  padding-right: 0;
+}
+
+.milestoneReverse .milestoneContent {
+  grid-column: 1;
+  grid-row: 1;
+
+  padding-left: 0;
+  padding-right: 100px;
+}
+
+.milestoneNumber {
+  align-self: stretch;
+
+  display: flex;
+  align-items: center;
+
+  color: rgba(25, 21, 79, 0.23);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+}
+
+.milestoneDate {
+  align-self: stretch;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding-right: 70px;
+
+  border-right: 1px solid rgba(25, 21, 79, 0.13);
+}
+
+.month {
+  color: #ee6c4d;
+
+  font-size: clamp(68px, 7vw, 108px);
+  font-weight: 300;
+
+  letter-spacing: -0.07em;
+  line-height: 0.88;
+}
+
+.day {
+  order: -1;
+
+  margin-bottom: 8px;
+
+  color: #19154f;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+}
+
+.year {
+  margin-top: 14px;
+
+  color: rgba(25, 21, 79, 0.42);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  letter-spacing: 0.14em;
+}
+
+.milestoneContent {
+  padding-left: 100px;
+}
+
+.milestoneLabel {
+  display: inline-block;
+
+  margin-bottom: 22px;
+
+  color: #ee6c4d;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+}
+
+.milestoneContent h2 {
+  max-width: 620px;
+
+  margin: 0;
+
+  color: #19154f;
+
+  font-size: clamp(42px, 5vw, 74px);
+  font-weight: 400;
+
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.milestoneLine {
+  width: 58px;
+  height: 1px;
+
+  margin-top: 34px;
+
+  background: #19154f;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .headerInner {
+    width: calc(100% - 70px);
+  }
+
+  .pageHeader {
+    min-height: 410px;
+  }
+
+  .introInner,
+  .timelineInner {
+    width: min(100% - 48px, 900px);
+  }
+
+  .introInner {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+  }
+
+  .introLabel {
+    padding-top: 0;
+  }
+
+  .milestone {
+    min-height: 350px;
+
+    grid-template-columns: 75px 220px minmax(0, 1fr);
+  }
+
+  .milestoneReverse {
+    grid-template-columns:
+      minmax(0, 1fr)
+      220px
+      75px;
+  }
+
+  .milestoneDate {
+    padding-right: 45px;
+  }
+
+  .milestoneReverse .milestoneDate {
+    padding-left: 45px;
+  }
+
+  .milestoneContent {
+    padding-left: 55px;
+  }
+
+  .milestoneReverse .milestoneContent {
+    padding-right: 55px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .pageHeader {
+    min-height: 340px;
+  }
+
+  .headerPattern::before {
+    width: 440px;
+    height: 440px;
+    right: -260px;
+    top: -200px;
+  }
+
+  .headerPattern::after {
+    width: 260px;
+    height: 260px;
+    left: -90px;
+    bottom: -190px;
+  }
+
+  .headerInner {
+    width: calc(100% - 40px);
+    padding: 120px 0 50px;
+  }
+
+  .eyebrow {
+    gap: 10px;
+    margin-bottom: 19px;
+    font-size: 8px;
+    letter-spacing: 0.17em;
+  }
+
+  .eyebrowLine {
+    width: 24px;
+  }
+
+  .headerContent h1 {
+    font-size: clamp(52px, 15vw, 80px);
+  }
+
+  .breadcrumb {
+    margin-top: 24px;
+    font-size: 8px;
+  }
+  
+  .intro {
+    padding: 90px 0 75px;
+  }
+
+  .introInner,
+  .timelineInner {
+    width: calc(100% - 40px);
+  }
+
+  .introInner {
+    gap: 32px;
+  }
+
+  .introStatement p {
+    font-size: clamp(35px, 10vw, 52px);
+  }
+
+  .timelineSection {
+    padding: 0 0 90px;
+  }
+
+  .milestone,
+  .milestoneReverse {
+    min-height: auto;
+
+    display: grid;
+
+    grid-template-columns: 52px 1fr;
+
+    padding: 55px 0;
+  }
+
+  .milestoneReverse .milestoneNumber {
+    grid-column: 1;
+    grid-row: 1;
+
+    text-align: left;
+  }
+
+  .milestoneReverse .milestoneDate {
+    grid-column: 2;
+    grid-row: 1;
+
+    border-left: 0;
+    border-right: 0;
+
+    padding-left: 0;
+  }
+
+  .milestoneReverse .milestoneContent {
+    grid-column: 2;
+    grid-row: 2;
+
+    padding-right: 0;
+  }
+
+  .milestoneNumber {
+    align-items: flex-start;
+    padding-top: 6px;
+
+    font-size: 10px;
+  }
+
+  .milestoneDate {
+    min-height: 125px;
+
+    padding-right: 0;
+
+    border-right: 0;
+  }
+
+  .month {
+    font-size: 78px;
+  }
+
+  .day {
+    font-size: 11px;
+  }
+
+  .year {
+    margin-top: 8px;
+
+    font-size: 10px;
+  }
+
+  .milestoneContent {
+    grid-column: 2;
+
+    padding-left: 0;
+    padding-top: 35px;
+  }
+
+  .milestoneLabel {
+    margin-bottom: 15px;
+
+    font-size: 9px;
+  }
+
+  .milestoneContent h2 {
+    font-size: clamp(38px, 11vw, 56px);
+  }
+
+  .milestoneLine {
+    margin-top: 25px;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .pageHeader {
+    min-height: 250px;
+  }
+
+  .headerInner {
+    padding-top: 105px;
+  }
+
+  .headerContent h1 {
+    font-size: 48px;
+  }
+
+}
