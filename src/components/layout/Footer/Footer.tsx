@@ -815,7 +815,7 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
             >
-              <Image src="/images/sv-logo.png" alt="Smart Vision Logo" width={80} height={40}/>
+              <Image src="/Menna/fujairah-photography-award/images/sv-logo.png" alt="Smart Vision Logo" width={80} height={40}/>
             </Link>
           </span>
         </div>

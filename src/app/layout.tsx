@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Fujairah Photography Award",
   description: "Fujairah International Photography Award",
   icons: {
-    icon: "/images/FPA icon.png",
+    icon: "/Menna/fujairah-photography-award/images/FPA icon.png",
   },
 };
 

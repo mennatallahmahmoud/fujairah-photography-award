@@ -511,3 +511,145 @@
     transition: none;
   }
 }
+
+
+/* API content states */
+
+.juryContent {
+  min-width: 0;
+  width: 100%;
+}
+
+.stateMessage {
+  display: flex;
+  min-height: 180px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.stateMessage p {
+  margin: 0;
+}
+
+.retryButton {
+  border: 1px solid rgba(238, 108, 77, 0.65);
+  padding: 9px 18px;
+  background: transparent;
+  color: #ee6c4d;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.retryButton:hover {
+  background: #ee6c4d;
+  color: #0b0b10;
+}
+
+.noImage {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 10px;
+  text-align: center;
+}
+
+/* Skeleton uses the same original card dimensions and colors */
+
+.skeletonPhoto {
+  background: linear-gradient(
+    100deg,
+    #0b0a20 25%,
+    #19154f 45%,
+    #0b0a20 65%
+  );
+  background-size: 200% 100%;
+  animation: jurySkeletonShimmer 1.5s ease-in-out infinite;
+}
+
+.skeletonData {
+  background: linear-gradient(
+    135deg,
+    rgba(36, 34, 76, 0.98),
+    rgba(24, 22, 57, 0.98)
+  );
+}
+
+.skeletonLine {
+  display: block;
+  width: 72%;
+  height: 7px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  animation: jurySkeletonPulse 1.4s ease-in-out infinite;
+}
+
+.dataHeader .skeletonLine {
+  width: 42%;
+}
+
+.dataBody .skeletonLine {
+  margin-bottom: 12px;
+}
+
+.dataBody .skeletonLine:nth-child(2) {
+  width: 85%;
+}
+
+.dataBody .skeletonLine:nth-child(3) {
+  width: 60%;
+}
+
+@keyframes jurySkeletonShimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes jurySkeletonPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 768px) {
+  .skeletonLine {
+    height: 5px;
+    margin-bottom: 7px;
+  }
+
+  .stateMessage {
+    min-height: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonPhoto,
+  .skeletonLine,
+  .retryButton {
+    animation: none;
+    transition: none;
+  }
+}

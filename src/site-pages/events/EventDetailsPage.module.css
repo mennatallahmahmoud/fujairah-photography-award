@@ -522,6 +522,10 @@
     gap 0.3s ease;
 }
 
+[dir= "rtl"] .detailsButton svg {
+  transform: scaleX(-1);
+}
+
 .detailsButton:hover:not(:disabled) {
   gap: 14px;
   border-color: #19154f;

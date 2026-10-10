@@ -1,9 +1,12 @@
+
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import enMessages from "@/messages/en.json";
+import arMessages from "@/messages/ar.json";
 import {
   getGalleryAlbums,
   type GalleryAlbum,
@@ -12,6 +15,11 @@ import styles from "./PhotoAlbumsPage.module.css";
 
 export default function PhotoAlbumsPage() {
   const { locale } = useLanguage();
+
+  const t =
+    locale === "ar"
+      ? arMessages.photoAlbums
+      : enMessages.photoAlbums;
 
   const [albums, setAlbums] = useState<GalleryAlbum[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -37,10 +45,7 @@ export default function PhotoAlbumsPage() {
           return;
         }
 
-        console.error(
-          "Failed to load photo albums:",
-          err,
-        );
+        console.error("Failed to load photo albums:", err);
 
         setError("Unable to load photo albums.");
         setAlbums([]);
@@ -62,7 +67,10 @@ export default function PhotoAlbumsPage() {
   const remainingAlbums = albums.slice(1);
 
   return (
-    <main className={styles.page}>
+    <main
+      className={styles.page}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+    >
       {/* =====================================================
           PAGE HEADER
           ===================================================== */}
@@ -75,17 +83,17 @@ export default function PhotoAlbumsPage() {
             <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
 
-              <span>THROUGH THE LENS</span>
+              <span>{t.eyebrow}</span>
             </div>
 
-            <h1>Photo Albums</h1>
+            <h1>{t.title}</h1>
 
             <div className={styles.breadcrumb}>
-              <Link href="/">Home</Link>
+              <Link href="/">{t.home}</Link>
 
               <span>/</span>
 
-              <span>Photo Albums</span>
+              <span>{t.title}</span>
             </div>
           </div>
         </div>
@@ -206,248 +214,179 @@ export default function PhotoAlbumsPage() {
               EMPTY
               ================================================= */}
 
-          {!isLoading &&
-            !error &&
-            albums.length === 0 && (
-              <div className={styles.emptyState}>
-                <span className={styles.emptyEyebrow}>
-                  PHOTO ARCHIVE
-                </span>
+          {!isLoading && !error && albums.length === 0 && (
+            <div className={styles.emptyState}>
+              <span className={styles.emptyEyebrow}>
+                PHOTO ARCHIVE
+              </span>
 
-                <h2>No albums available.</h2>
+              <h2>No albums available.</h2>
 
-                <p>
-                  There are currently no photo albums
-                  available in the gallery.
-                </p>
-              </div>
-            )}
+              <p>
+                There are currently no photo albums
+                available in the gallery.
+              </p>
+            </div>
+          )}
 
           {/* =================================================
               CONTENT
               ================================================= */}
 
-          {!isLoading &&
-            !error &&
-            albums.length > 0 && (
-              <>
-                {/* ---------------------------------------------
-                    FEATURED ALBUM
-                    --------------------------------------------- */}
+          {!isLoading && !error && albums.length > 0 && (
+            <>
+              {/* FEATURED ALBUM */}
 
-                {featuredAlbum && (
-                  <Link
-                    href={`/media/photo-gallery/${featuredAlbum.id}`}
-                    className={styles.featuredAlbum}
-                  >
-                    <div className={styles.featuredImage}>
-                      <Image
-                        src={featuredAlbum.cover}
-                        alt={featuredAlbum.title}
-                        fill
-                        priority
-                        sizes="(max-width: 768px) 100vw, 68vw"
-                      />
+              {featuredAlbum && (
+                <Link
+                  href={`/media/photo-gallery/${featuredAlbum.id}`}
+                  className={styles.featuredAlbum}
+                >
+                  <div className={styles.featuredImage}>
+                    <Image
+                      src={featuredAlbum.cover}
+                      alt={featuredAlbum.title}
+                      fill
+                      priority
+                      sizes="(max-width: 768px) 100vw, 68vw"
+                    />
 
-                      <div className={styles.featuredOverlay} />
+                    <div className={styles.featuredOverlay} />
 
-                      <div className={styles.featuredTop}>
-                        <span>01</span>
+                    <div className={styles.featuredTop}>
+                      <span>01</span>
 
-                        <span
-                          className={styles.featuredTopLine}
-                        />
+                      <span className={styles.featuredTopLine} />
 
-                        <span>FEATURED ALBUM</span>
-                      </div>
-
-                      <div className={styles.featuredView}>
-                        <span>VIEW ALBUM</span>
-
-                        <span
-                          className={styles.featuredArrow}
-                        >
-                          ↗
-                        </span>
-                      </div>
+                      <span>FEATURED ALBUM</span>
                     </div>
 
-                    <div className={styles.featuredInfo}>
-                      <div className={styles.albumMeta}>
-                        <span>
-                          SEASON {featuredAlbum.SEASON}
-                        </span>
+                    <div className={styles.featuredView}>
+                      <span>VIEW ALBUM</span>
 
-                        <span
-                          className={styles.metaDivider}
-                        />
-
-                        <span>
-                          {String(
-                            featuredAlbum.photos_count,
-                          ).padStart(2, "0")}{" "}
-                          PHOTOS
-                        </span>
-                      </div>
-
-                      <h3>{featuredAlbum.title}</h3>
-
-                      <span
-                        className={styles.featuredNumber}
-                      >
-                        01
+                      <span className={styles.featuredArrow}>
+                        ↗
                       </span>
                     </div>
-                  </Link>
-                )}
-
-                {/* ---------------------------------------------
-                    ALBUM GRID
-                    --------------------------------------------- */}
-
-                {remainingAlbums.length > 0 && (
-                  <div className={styles.albumGrid}>
-                    {remainingAlbums.map(
-                      (album, index) => (
-                        <Link
-                          key={album.id}
-                          href={`/media/photo-gallery/${album.id}`}
-                          className={styles.albumItem}
-                        >
-                          <div
-                            className={
-                              styles.albumImage
-                            }
-                          >
-                            <Image
-                              src={album.cover}
-                              alt={album.title}
-                              fill
-                              sizes="(max-width: 768px) 100vw, 50vw"
-                            />
-
-                            <div
-                              className={
-                                styles.albumImageOverlay
-                              }
-                            />
-
-                            <span
-                              className={
-                                styles.albumIndex
-                              }
-                            >
-                              {String(index + 2).padStart(
-                                2,
-                                "0",
-                              )}
-                            </span>
-
-                            <span
-                              className={
-                                styles.albumView
-                              }
-                            >
-                              VIEW
-                              <span>↗</span>
-                            </span>
-                          </div>
-
-                          <div
-                            className={
-                              styles.albumInfo
-                            }
-                          >
-                            <div
-                              className={
-                                styles.albumMeta
-                              }
-                            >
-                              <span>
-                                SEASON {album.SEASON}
-                              </span>
-
-                              <span
-                                className={
-                                  styles.metaDivider
-                                }
-                              />
-
-                              <span>
-                                {String(
-                                  album.photos_count,
-                                ).padStart(2, "0")}{" "}
-                                PHOTOS
-                              </span>
-                            </div>
-
-                            <div
-                              className={
-                                styles.albumTitleRow
-                              }
-                            >
-                              <h3>
-                                {album.title}
-                              </h3>
-
-                              <span
-                                className={
-                                  styles.albumArrow
-                                }
-                              >
-                                ↗
-                              </span>
-                            </div>
-                          </div>
-                        </Link>
-                      ),
-                    )}
                   </div>
-                )}
 
-                {/* ---------------------------------------------
-                    PAGINATION UI ONLY
-                    --------------------------------------------- */}
+                  <div className={styles.featuredInfo}>
+                    <div className={styles.albumMeta}>
+                      <span>
+                        SEASON {featuredAlbum.SEASON}
+                      </span>
 
-                <div className={styles.pagination}>
-                  <button
-                    type="button"
-                    className={
-                      styles.paginationArrow
-                    }
-                    disabled
-                    aria-label="Previous page"
-                  >
-                    ←
-                  </button>
+                      <span className={styles.metaDivider} />
 
-                  <div
-                    className={
-                      styles.paginationPages
-                    }
-                  >
-                    <button
-                      type="button"
-                      className={`${styles.paginationPage} ${styles.paginationPageActive}`}
-                      aria-current="page"
-                    >
+                      <span>
+                        {String(
+                          featuredAlbum.photos_count,
+                        ).padStart(2, "0")}{" "}
+                        PHOTOS
+                      </span>
+                    </div>
+
+                    <h3>{featuredAlbum.title}</h3>
+
+                    <span className={styles.featuredNumber}>
                       01
-                    </button>
+                    </span>
                   </div>
+                </Link>
+              )}
 
+              {/* ALBUM GRID */}
+
+              {remainingAlbums.length > 0 && (
+                <div className={styles.albumGrid}>
+                  {remainingAlbums.map((album, index) => (
+                    <Link
+                      key={album.id}
+                      href={`/media/photo-gallery/${album.id}`}
+                      className={styles.albumItem}
+                    >
+                      <div className={styles.albumImage}>
+                        <Image
+                          src={album.cover}
+                          alt={album.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+
+                        <div className={styles.albumImageOverlay} />
+
+                        <span className={styles.albumIndex}>
+                          {String(index + 2).padStart(2, "0")}
+                        </span>
+
+                        <span className={styles.albumView}>
+                          VIEW
+                          <span>↗</span>
+                        </span>
+                      </div>
+
+                      <div className={styles.albumInfo}>
+                        <div className={styles.albumMeta}>
+                          <span>
+                            SEASON {album.SEASON}
+                          </span>
+
+                          <span className={styles.metaDivider} />
+
+                          <span>
+                            {String(
+                              album.photos_count,
+                            ).padStart(2, "0")}{" "}
+                            PHOTOS
+                          </span>
+                        </div>
+
+                        <div className={styles.albumTitleRow}>
+                          <h3>{album.title}</h3>
+
+                          <span className={styles.albumArrow}>
+                            ↗
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {/* PAGINATION UI ONLY */}
+
+              <div className={styles.pagination}>
+                <button
+                  type="button"
+                  className={styles.paginationArrow}
+                  disabled
+                  aria-label="Previous page"
+                >
+                  ←
+                </button>
+
+                <div className={styles.paginationPages}>
                   <button
                     type="button"
-                    className={
-                      styles.paginationArrow
-                    }
-                    disabled
-                    aria-label="Next page"
+                    className={`${styles.paginationPage} ${styles.paginationPageActive}`}
+                    aria-current="page"
                   >
-                    →
+                    01
                   </button>
                 </div>
-              </>
-            )}
+
+                <button
+                  type="button"
+                  className={styles.paginationArrow}
+                  disabled
+                  aria-label="Next page"
+                >
+                  →
+                </button>
+              </div>
+            </>
+          )}
         </div>
       </section>
     </main>

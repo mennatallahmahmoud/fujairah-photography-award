@@ -13,6 +13,9 @@ import {
 import styles from "./NewsPage.module.css";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import enMessages from "@/messages/en.json";
+import arMessages from "@/messages/ar.json";
+
 import {
   getNews,
   type NewsItem,
@@ -21,6 +24,9 @@ import {
 
 export default function NewsPage() {
   const { locale } = useLanguage();
+
+  const messages = locale === "ar" ? arMessages : enMessages;
+  const t = messages.news;
 
   /* =====================================================
      SEARCH / FILTER UI STATE
@@ -43,8 +49,7 @@ export default function NewsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const filterRef =
-    useRef<HTMLDivElement>(null);
+  const filterRef = useRef<HTMLDivElement>(null);
 
   /* =====================================================
      LOAD NEWS
@@ -58,10 +63,7 @@ export default function NewsPage() {
         setIsLoading(true);
         setError(null);
 
-        const result = await getNews(
-          locale,
-          currentPage,
-        );
+        const result = await getNews(locale, currentPage);
 
         if (!isMounted) return;
 
@@ -70,10 +72,7 @@ export default function NewsPage() {
       } catch (err) {
         if (!isMounted) return;
 
-        console.error(
-          "Failed to load news:",
-          err,
-        );
+        console.error("Failed to load news:", err);
 
         setError("Failed to load news.");
         setNews([]);
@@ -97,23 +96,16 @@ export default function NewsPage() {
      ===================================================== */
 
   useEffect(() => {
-    const handleClickOutside = (
-      event: MouseEvent,
-    ) => {
+    const handleClickOutside = (event: MouseEvent) => {
       if (
         filterRef.current &&
-        !filterRef.current.contains(
-          event.target as Node,
-        )
+        !filterRef.current.contains(event.target as Node)
       ) {
         setIsYearOpen(false);
       }
     };
 
-    document.addEventListener(
-      "mousedown",
-      handleClickOutside,
-    );
+    document.addEventListener("mousedown", handleClickOutside);
 
     return () => {
       document.removeEventListener(
@@ -127,8 +119,7 @@ export default function NewsPage() {
      PAGINATION
      ===================================================== */
 
-  const totalPages =
-    pagination?.last_page ?? 1;
+  const totalPages = pagination?.last_page ?? 1;
 
   const goToPage = (page: number) => {
     if (
@@ -149,21 +140,13 @@ export default function NewsPage() {
 
   /* =====================================================
      SEARCH / FILTER UI HANDLERS
-     
-     NOTE:
-     These currently only control the UI state.
-     They do NOT filter the API results.
      ===================================================== */
 
-  const handleSearchChange = (
-    value: string,
-  ) => {
+  const handleSearchChange = (value: string) => {
     setSearch(value);
   };
 
-  const handleFilterChange = (
-    value: string,
-  ) => {
+  const handleFilterChange = (value: string) => {
     setFilter(value);
     setIsYearOpen(false);
   };
@@ -180,23 +163,19 @@ export default function NewsPage() {
         <div className={styles.headerInner}>
           <div className={styles.headerContent}>
             <div className={styles.eyebrow}>
-              <span
-                className={styles.eyebrowLine}
-              />
+              <span className={styles.eyebrowLine} />
 
-              <span>
-                STORIES BEYOND THE FRAME
-              </span>
+              <span>{t.eyebrow}</span>
             </div>
 
-            <h1>News</h1>
+            <h1>{t.title}</h1>
 
             <div className={styles.breadcrumb}>
-              <Link href="/">Home</Link>
+              <Link href="/">{t.home}</Link>
 
               <span>/</span>
 
-              <span>News</span>
+              <span>{t.title}</span>
             </div>
           </div>
         </div>
@@ -223,12 +202,10 @@ export default function NewsPage() {
               type="search"
               value={search}
               onChange={(event) =>
-                handleSearchChange(
-                  event.target.value,
-                )
+                handleSearchChange(event.target.value)
               }
-              placeholder="Search news"
-              aria-label="Search news"
+              placeholder={t.searchPlaceholder}
+              aria-label={t.searchPlaceholder}
             />
           </div>
 
@@ -240,13 +217,11 @@ export default function NewsPage() {
               type="button"
               className={styles.selectTrigger}
               onClick={() =>
-                setIsYearOpen(
-                  (open) => !open,
-                )
+                setIsYearOpen((open) => !open)
               }
               aria-haspopup="listbox"
               aria-expanded={isYearOpen}
-              aria-label="Filter news by year"
+              aria-label={t.filterByYear}
             >
               <CalendarDays
                 className={styles.calendarIcon}
@@ -258,9 +233,7 @@ export default function NewsPage() {
 
               <ChevronDown
                 className={`${styles.selectArrow} ${
-                  isYearOpen
-                    ? styles.selectArrowOpen
-                    : ""
+                  isYearOpen ? styles.selectArrowOpen : ""
                 }`}
                 size={16}
                 strokeWidth={1.4}
@@ -271,7 +244,7 @@ export default function NewsPage() {
               <div
                 className={styles.selectMenu}
                 role="listbox"
-                aria-label="News year"
+                aria-label={t.newsYear}
               >
                 <button
                   type="button"
@@ -281,14 +254,10 @@ export default function NewsPage() {
                       : ""
                   }`}
                   onClick={() =>
-                    handleFilterChange(
-                      "2026 / 2027",
-                    )
+                    handleFilterChange("2026 / 2027")
                   }
                   role="option"
-                  aria-selected={
-                    filter === "2026 / 2027"
-                  }
+                  aria-selected={filter === "2026 / 2027"}
                 >
                   2026 / 2027
                 </button>
@@ -306,15 +275,10 @@ export default function NewsPage() {
               });
             }}
           >
-            <span>SEARCH</span>
+            <span>{t.searchButton}</span>
 
-            <span
-              className={styles.searchButtonIcon}
-            >
-              <Search
-                size={16}
-                strokeWidth={1.5}
-              />
+            <span className={styles.searchButtonIcon}>
+              <Search size={16} strokeWidth={1.5} />
             </span>
           </button>
         </div>
@@ -323,15 +287,13 @@ export default function NewsPage() {
             SECTION HEADING
             =================================================== */}
 
-        {!isLoading &&
-          !error &&
-          news.length > 0 && (
-            <div className={styles.sectionHeading}>
-              <span>LATEST</span>
+        {!isLoading && !error && news.length > 0 && (
+          <div className={styles.sectionHeading}>
+            <span>{t.latest}</span>
 
-              <h2>NEWS</h2>
-            </div>
-          )}
+            <h2>{t.sectionTitle}</h2>
+          </div>
+        )}
 
         {/* ===================================================
             NEWS LIST
@@ -389,139 +351,87 @@ export default function NewsPage() {
           </div>
         ) : error ? (
           <div className={styles.emptyState}>
-            <span>
-              UNABLE TO LOAD NEWS
-            </span>
+            <span>{t.loadErrorTitle}</span>
 
-            <p>{error}</p>
+            <p>{t.loadErrorDescription}</p>
           </div>
         ) : news.length > 0 ? (
           <div className={styles.newsList}>
-            {news.map(
-              (newsItem, index) => (
-                <article
-                  key={newsItem.id}
-                  className={styles.newsCard}
-                  style={{
-                    animationDelay: `${
-                      index * 80
-                    }ms`,
-                  }}
+            {news.map((newsItem, index) => (
+              <article
+                key={newsItem.id}
+                className={styles.newsCard}
+                style={{
+                  animationDelay: `${index * 80}ms`,
+                }}
+              >
+                <Link
+                  href={`/media/news/${newsItem.id}`}
+                  className={styles.newsImage}
+                  aria-label={`${t.readMore}: ${newsItem.title}`}
                 >
+                  <Image
+                    src={newsItem.image}
+                    alt={newsItem.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  />
+
+                  <div className={styles.imageOverlay} />
+
+                  <div className={styles.imageTop}>
+                    <span className={styles.imageIndex}>
+                      {String(
+                        (pagination?.from ?? 1) + index,
+                      ).padStart(2, "0")}
+                    </span>
+                  </div>
+                </Link>
+
+                <div className={styles.newsContent}>
+                  <div className={styles.newsMeta}>
+                    <span className={styles.newsDate}>
+                      <CalendarDays
+                        size={14}
+                        strokeWidth={1.6}
+                      />
+
+                      {newsItem.date}
+                    </span>
+
+                    <span className={styles.metaLine} />
+                  </div>
+
+                  <h3>
+                    <Link href={`/media/news/${newsItem.id}`}>
+                      {newsItem.title}
+                    </Link>
+                  </h3>
+
                   <Link
                     href={`/media/news/${newsItem.id}`}
-                    className={
-                      styles.newsImage
-                    }
-                    aria-label={`Read ${newsItem.title}`}
+                    className={styles.readMore}
                   >
-                    <Image
-                      src={newsItem.image}
-                      alt={newsItem.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                    />
+                    <span className={styles.readMoreLabel}>
+                      {t.readMore}
+                    </span>
 
-                    <div
-                      className={
-                        styles.imageOverlay
-                      }
-                    />
-
-                    <div
-                      className={
-                        styles.imageTop
-                      }
-                    >
-                      <span
-                        className={
-                          styles.imageIndex
-                        }
-                      >
-                        {String(
-                          (pagination?.from ??
-                            1) + index,
-                        ).padStart(2, "0")}
-                      </span>
-                    </div>
-                  </Link>
-
-                  <div
-                    className={
-                      styles.newsContent
-                    }
-                  >
-                    <div
-                      className={
-                        styles.newsMeta
-                      }
-                    >
-                      <span
-                        className={
-                          styles.newsDate
-                        }
-                      >
-                        <CalendarDays
-                          size={14}
-                          strokeWidth={1.6}
-                        />
-
-                        {newsItem.date}
-                      </span>
-
-                      <span
-                        className={
-                          styles.metaLine
-                        }
+                    <span className={styles.readMoreArrow}>
+                      <ArrowUpRight
+                        size={14}
+                        strokeWidth={1.4}
                       />
-                    </div>
-
-                    <h3>
-                      <Link
-                        href={`/media/news/${newsItem.id}`}
-                      >
-                        {newsItem.title}
-                      </Link>
-                    </h3>
-
-                    <Link
-                      href={`/media/news/${newsItem.id}`}
-                      className={
-                        styles.readMore
-                      }
-                    >
-                      <span
-                        className={
-                          styles.readMoreLabel
-                        }
-                      >
-                        READ MORE
-                      </span>
-
-                      <span
-                        className={
-                          styles.readMoreArrow
-                        }
-                      >
-                        <ArrowUpRight
-                          size={14}
-                          strokeWidth={1.4}
-                        />
-                      </span>
-                    </Link>
-                  </div>
-                </article>
-              ),
-            )}
+                    </span>
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         ) : (
           <div className={styles.emptyState}>
-            <span>NO NEWS FOUND</span>
+            <span>{t.emptyTitle}</span>
 
-            <p>
-              There are no news articles
-              available at the moment.
-            </p>
+            <p>{t.emptyDescription}</p>
           </div>
         )}
 
@@ -529,94 +439,63 @@ export default function NewsPage() {
             PAGINATION
             =================================================== */}
 
-        {!isLoading &&
-          !error && (
-            <div
-              className={styles.pagination}
+        {!isLoading && !error && (
+          <div className={styles.pagination}>
+            <button
+              type="button"
+              className={styles.paginationArrow}
+              onClick={() => goToPage(currentPage - 1)}
+              disabled={currentPage === 1}
+              aria-label={t.previousPage}
             >
-              <button
-                type="button"
-                className={
-                  styles.paginationArrow
-                }
-                onClick={() =>
-                  goToPage(
-                    currentPage - 1,
-                  )
-                }
-                disabled={
-                  currentPage === 1
-                }
-                aria-label="Previous page"
-              >
-                ←
-              </button>
+              ←
+            </button>
 
-              <div
-                className={
-                  styles.paginationPages
-                }
-              >
-                {Array.from(
-                  {
-                    length: totalPages,
-                  },
-                  (_, index) => {
-                    const page =
-                      index + 1;
+            <div className={styles.paginationPages}>
+              {Array.from(
+                {
+                  length: totalPages,
+                },
+                (_, index) => {
+                  const page = index + 1;
 
-                    return (
-                      <button
-                        key={page}
-                        type="button"
-                        className={`${
-                          styles.paginationPage
-                        } ${
-                          currentPage ===
-                          page
-                            ? styles.paginationPageActive
-                            : ""
-                        }`}
-                        onClick={() =>
-                          goToPage(page)
-                        }
-                        aria-label={`Go to page ${page}`}
-                        aria-current={
-                          currentPage ===
-                          page
-                            ? "page"
-                            : undefined
-                        }
-                      >
-                        {String(
-                          page,
-                        ).padStart(2, "0")}
-                      </button>
-                    );
-                  },
-                )}
-              </div>
-
-              <button
-                type="button"
-                className={
-                  styles.paginationArrow
-                }
-                onClick={() =>
-                  goToPage(
-                    currentPage + 1,
-                  )
-                }
-                disabled={
-                  currentPage ===
-                  totalPages
-                }
-                aria-label="Next page"
-              >
-                →
-              </button>
+                  return (
+                    <button
+                      key={page}
+                      type="button"
+                      className={`${
+                        styles.paginationPage
+                      } ${
+                        currentPage === page
+                          ? styles.paginationPageActive
+                          : ""
+                      }`}
+                      onClick={() => goToPage(page)}
+                      aria-label={`${t.goToPage} ${page}`}
+                      aria-current={
+                        currentPage === page
+                          ? "page"
+                          : undefined
+                      }
+                    >
+                      {String(page).padStart(2, "0")}
+                    </button>
+                  );
+                },
+              )}
             </div>
-          )}
+
+            <button
+              type="button"
+              className={styles.paginationArrow}
+              onClick={() => goToPage(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              aria-label={t.nextPage}
+            >
+              →
+            </button>
+          </div>
+        )}
       </section>
     </main>
   );

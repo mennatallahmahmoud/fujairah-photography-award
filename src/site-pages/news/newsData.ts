@@ -14,7 +14,7 @@ export const newsItems: NewsItem[] = [
     title: "Fujairah Photography Award Announces Season 07",
     excerpt:
       "The Fujairah Photography Award returns for its seventh season, celebrating powerful visual stories from photographers around the world.",
-    image: "/images/event-registration.jpg",
+    image: "/Menna/fujairah-photography-award/images/event-registration.jpg",
     category: "Award",
     date: "2026-01-15",
     content: [
@@ -28,7 +28,7 @@ export const newsItems: NewsItem[] = [
     title: "Fujairah Photography Award Opens New Season",
     excerpt:
       "Photographers are invited to participate in a new season of creativity, storytelling, and visual expression.",
-    image: "/images/1715348939.jpg",
+    image: "/Menna/fujairah-photography-award/images/1715348939.jpg",
     category: "Announcements",
     date: "2026-02-10",
     content: [
@@ -42,7 +42,7 @@ export const newsItems: NewsItem[] = [
     title: "Discover Fujairah Through the Lens",
     excerpt:
       "Explore the landscapes, culture, and identity of Fujairah through the eyes of photographers.",
-    image: "/images/1715349048.jpg",
+    image: "/Menna/fujairah-photography-award/images/1715349048.jpg",
     category: "Photography",
     date: "2026-03-05",
     content: [
@@ -56,7 +56,7 @@ export const newsItems: NewsItem[] = [
     title: "Celebrating Photography and Creative Expression",
     excerpt:
       "The Fujairah Photography Award continues to bring together photographers and creative minds through the power of imagery.",
-    image: "/images/1717513736.jpg",
+    image: "/Menna/fujairah-photography-award/images/1717513736.jpg",
     category: "Community",
     date: "2026-04-20",
     content: [

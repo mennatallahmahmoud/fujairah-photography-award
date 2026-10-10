@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import enMessages from "@/messages/en.json";
+import arMessages from "@/messages/ar.json";
 import {
   getGalleryVideos,
   type GalleryVideo,
@@ -57,6 +59,11 @@ function getVideoId(video: GalleryVideo): string | null {
 
 export default function VideoGalleryPage() {
   const { locale } = useLanguage();
+
+  const t =
+    locale === "ar"
+      ? arMessages.videoGallery
+      : enMessages.videoGallery;
 
   const [videos, setVideos] = useState<GalleryVideo[]>([]);
   const [activeVideoId, setActiveVideoId] = useState<number | null>(
@@ -135,7 +142,10 @@ export default function VideoGalleryPage() {
     : -1;
 
   return (
-    <main className={styles.page}>
+    <main
+      className={styles.page}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+    >
       {/* =====================================================
           PAGE HEADER
           ===================================================== */}
@@ -148,17 +158,17 @@ export default function VideoGalleryPage() {
             <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
 
-              <span>THROUGH THE LENS</span>
+              <span>{t.eyebrow}</span>
             </div>
 
-            <h1>Video Gallery</h1>
+            <h1>{t.title}</h1>
 
             <div className={styles.breadcrumb}>
-              <Link href="/">Home</Link>
+              <Link href="/">{t.home}</Link>
 
               <span>/</span>
 
-              <span>Video Gallery</span>
+              <span>{t.title}</span>
             </div>
           </div>
         </div>
@@ -258,12 +268,12 @@ export default function VideoGalleryPage() {
           {!isLoading && error && (
             <div className={styles.emptyState}>
               <span className={styles.emptyEyebrow}>
-                VIDEO ARCHIVE
+                {t.archive}
               </span>
 
-              <h2>Something went wrong.</h2>
+              <h2>{t.errorTitle}</h2>
 
-              <p>{error}</p>
+              <p>{t.errorMessage}</p>
             </div>
           )}
 
@@ -276,15 +286,12 @@ export default function VideoGalleryPage() {
             videos.length === 0 && (
               <div className={styles.emptyState}>
                 <span className={styles.emptyEyebrow}>
-                  VIDEO ARCHIVE
+                  {t.archive}
                 </span>
 
-                <h2>No videos available.</h2>
+                <h2>{t.emptyTitle}</h2>
 
-                <p>
-                  There are currently no videos
-                  available in the gallery.
-                </p>
+                <p>{t.emptyMessage}</p>
               </div>
             )}
 
@@ -334,7 +341,7 @@ export default function VideoGalleryPage() {
                                 styles.noPreviewEyebrow
                               }
                             >
-                              VIDEO{" "}
+                              {t.video}{" "}
                               {String(
                                 activeVideoIndex + 1,
                               ).padStart(2, "0")}
@@ -357,7 +364,7 @@ export default function VideoGalleryPage() {
                                 styles.noPreviewTitle
                               }
                             >
-                              No preview available
+                              {t.noPreview}
                             </span>
 
                             <span
@@ -365,8 +372,7 @@ export default function VideoGalleryPage() {
                                 styles.noPreviewText
                               }
                             >
-                              This video does not
-                              have a preview yet.
+                              {t.noPreviewDescription}
                             </span>
                           </div>
                         </div>
@@ -386,9 +392,7 @@ export default function VideoGalleryPage() {
                         styles.stripHeader
                       }
                     >
-                      <span>
-                        VIDEO ARCHIVE
-                      </span>
+                      <span>{t.archive}</span>
 
                       <span
                         className={
@@ -470,7 +474,7 @@ export default function VideoGalleryPage() {
                                         styles.thumbnailNoPreviewText
                                       }
                                     >
-                                      No preview
+                                      {t.noPreview}
                                     </span>
                                   </div>
                                 )}
@@ -502,7 +506,7 @@ export default function VideoGalleryPage() {
                                     styles.itemCategory
                                   }
                                 >
-                                  SEASON{" "}
+                                  {t.season}{" "}
                                   {video.season}
                                 </span>
 
@@ -536,7 +540,7 @@ export default function VideoGalleryPage() {
                       styles.videoMeta
                     }
                   >
-                    <span>VIDEO</span>
+                    <span>{t.video}</span>
 
                     <span
                       className={
@@ -545,7 +549,7 @@ export default function VideoGalleryPage() {
                     />
 
                     <span>
-                      SEASON{" "}
+                      {t.season}{" "}
                       {activeVideo.season}
                     </span>
                   </div>

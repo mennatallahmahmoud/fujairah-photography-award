@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,28 +17,30 @@ import {
 import { getTourById } from "./roundsData";
 import styles from "../EventDetailsPage.module.css";
 
-interface TourDetailsPageProps {
-  tourId: string;
+interface RoundDetailsPageProps {
+  roundId: string;
 }
 
-type TourWithDetails = NonNullable<
+type RoundWithDetails = NonNullable<
   ReturnType<typeof getTourById>
 > & {
   images?: string[];
   pdfUrl?: string;
 };
 
-export default function TourDetailsPage({
-  tourId,
-}: TourDetailsPageProps) {
-  const tour = getTourById(tourId) as TourWithDetails;
+export default function RoundDetailsPage({
+  roundId,
+}: RoundDetailsPageProps) {
+  const t = useTranslations("events.rounds.details");
+
+  const tour = getTourById(roundId) as RoundWithDetails;
 
   const [activeImage, setActiveImage] = useState(0);
   const [copied, setCopied] = useState(false);
 
   /*
-   * Use the tour gallery when available.
-   * Fall back to the main tour image for API/mock compatibility.
+   * Use the available round gallery.
+   * Keep the existing data source unchanged.
    */
   const tourImages =
     tour?.images?.filter(Boolean).length
@@ -50,16 +53,16 @@ export default function TourDetailsPage({
     return (
       <main className={styles.page}>
         <section className={styles.notFound}>
-          <span>TOUR NOT FOUND</span>
+          <span>{t("notFoundLabel")}</span>
 
           <h1>
-            This tour
+            {t("notFoundTitle")}
             <br />
-            is unavailable.
+            {t("notFoundDescription")}
           </h1>
 
           <Link href="/events/rounds">
-            <span>BACK TO rounds</span>
+            <span>{t("backToRounds")}</span>
           </Link>
         </section>
       </main>
@@ -189,10 +192,12 @@ export default function TourDetailsPage({
 
     if (!url) return;
 
-    const subject = encodeURIComponent(tour.title);
+    const subject = encodeURIComponent(
+      `${t("emailSubject")}: ${tour.title}`
+    );
 
     const body = encodeURIComponent(
-      `I thought you might be interested in this tour:\n\n${tour.title}\n${url}`
+      `${t("emailBody")}\n\n${tour.title}\n${url}`
     );
 
     window.location.href =
@@ -222,16 +227,16 @@ export default function TourDetailsPage({
           <div className={styles.headerContent}>
             <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
-              <span>EXPLORE THE EXPERIENCE</span>
+              <span>{t("eyebrow")}</span>
             </div>
 
-            <h1>Tour Details</h1>
+            <h1>{t("pageTitle")}</h1>
 
             <div className={styles.breadcrumb}>
-              <Link href="/">Home</Link>
+              <Link href="/">{t("home")}</Link>
               <span>/</span>
               <Link href="/events/rounds">
-                rounds
+                {t("rounds")}
               </Link>
               <span>/</span>
               <span>{tour.title}</span>
@@ -241,7 +246,7 @@ export default function TourDetailsPage({
       </section>
 
       {/* =====================================================
-          TOUR HERO
+          ROUND HERO
           ===================================================== */}
 
       <section className={styles.eventHero}>
@@ -290,7 +295,7 @@ export default function TourDetailsPage({
                     onClick={() =>
                       goToImage("previous")
                     }
-                    aria-label="Previous image"
+                    aria-label={t("previousImage")}
                   >
                     <ArrowLeft
                       size={18}
@@ -303,7 +308,7 @@ export default function TourDetailsPage({
                     onClick={() =>
                       goToImage("next")
                     }
-                    aria-label="Next image"
+                    aria-label={t("nextImage")}
                   >
                     <ArrowRight
                       size={18}
@@ -329,9 +334,9 @@ export default function TourDetailsPage({
                       onClick={() =>
                         setActiveImage(index)
                       }
-                      aria-label={`Go to image ${
-                        index + 1
-                      }`}
+                      aria-label={t("goToImage", {
+                        number: index + 1,
+                      })}
                       aria-current={
                         activeImage === index
                           ? "true"
@@ -345,7 +350,7 @@ export default function TourDetailsPage({
           </div>
 
           {/* =================================================
-              TOUR CONTENT
+              ROUND CONTENT
               ================================================= */}
 
           <div className={styles.heroContent}>
@@ -373,7 +378,7 @@ export default function TourDetailsPage({
                 </div>
 
                 <div>
-                  <span>DATE</span>
+                  <span>{t("date")}</span>
 
                   <strong>{tour.date}</strong>
                 </div>
@@ -390,7 +395,7 @@ export default function TourDetailsPage({
                 </div>
 
                 <div>
-                  <span>TIME</span>
+                  <span>{t("time")}</span>
 
                   <strong>{tour.time}</strong>
                 </div>
@@ -409,7 +414,7 @@ export default function TourDetailsPage({
                   rel="noopener noreferrer"
                   className={styles.detailsButton}
                 >
-                  <span>VIEW DETAILS</span>
+                  <span>{t("viewDetails")}</span>
 
                   <ArrowRight
                     size={15}
@@ -421,7 +426,7 @@ export default function TourDetailsPage({
                   type="button"
                   className={styles.detailsButton}
                 >
-                  <span>VIEW DETAILS</span>
+                  <span>{t("viewDetails")}</span>
 
                   <ArrowRight
                     size={15}
@@ -439,7 +444,7 @@ export default function TourDetailsPage({
                     <span className={styles.topKey} />
 
                     <span className={styles.text}>
-                      PARTICIPATE
+                      {t("participate")}
                     </span>
 
                     <span className={styles.bottomKey1} />
@@ -455,7 +460,7 @@ export default function TourDetailsPage({
 
             <div className={styles.share}>
               <span className={styles.shareLabel}>
-                SHARE THIS TOUR
+                {t("shareLabel")}
               </span>
 
               <div className={styles.shareActions}>
@@ -464,8 +469,8 @@ export default function TourDetailsPage({
                 <button
                   type="button"
                   onClick={shareFacebook}
-                  aria-label="Share on Facebook"
-                  title="Facebook"
+                  aria-label={t("shareFacebook")}
+                  title={t("shareFacebook")}
                   className={styles.facebookButton}
                 >
                   <svg
@@ -484,8 +489,8 @@ export default function TourDetailsPage({
                 <button
                   type="button"
                   onClick={shareInstagram}
-                  aria-label="Share on Instagram"
-                  title="Instagram"
+                  aria-label={t("shareInstagram")}
+                  title={t("shareInstagram")}
                   className={styles.instagramButton}
                 >
                   <svg
@@ -526,8 +531,8 @@ export default function TourDetailsPage({
                 <button
                   type="button"
                   onClick={shareX}
-                  aria-label="Share on X"
-                  title="X"
+                  aria-label={t("shareX")}
+                  title={t("shareX")}
                   className={styles.xButton}
                 >
                   <svg
@@ -546,8 +551,8 @@ export default function TourDetailsPage({
                 <button
                   type="button"
                   onClick={shareEmail}
-                  aria-label="Share by email"
-                  title="Email"
+                  aria-label={t("shareEmail")}
+                  title={t("shareEmail")}
                 >
                   <Mail
                     size={15}
@@ -560,8 +565,8 @@ export default function TourDetailsPage({
                 <button
                   type="button"
                   onClick={shareWhatsApp}
-                  aria-label="Share on WhatsApp"
-                  title="WhatsApp"
+                  aria-label={t("shareWhatsApp")}
+                  title={t("shareWhatsApp")}
                   className={styles.whatsappButton}
                 >
                   <svg
@@ -587,8 +592,8 @@ export default function TourDetailsPage({
                 <button
                   type="button"
                   onClick={shareTour}
-                  aria-label="Share tour"
-                  title="Share"
+                  aria-label={t("shareTour")}
+                  title={t("shareTour")}
                   className={styles.generalShare}
                 >
                   {copied ? (
@@ -609,11 +614,15 @@ export default function TourDetailsPage({
                 <button
                   type="button"
                   onClick={copyTourLink}
-                  aria-label="Copy tour link"
+                  aria-label={
+                    copied
+                      ? t("linkCopied")
+                      : t("copyLink")
+                  }
                   title={
                     copied
-                      ? "Link copied"
-                      : "Copy link"
+                      ? t("linkCopied")
+                      : t("copyLink")
                   }
                   className={styles.copyButton}
                 >

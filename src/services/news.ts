@@ -49,3 +49,45 @@ export async function getNews(
 
   return result;
 }
+
+
+export type NewsDetails = {
+  id: number;
+  title: string;
+  image: string;
+  attachment: string | null;
+  category: string | null;
+  short: string;
+  date: string;
+  details: string;
+  link: string;
+  slug: string | null;
+  views: number;
+};
+
+export type NewsDetailsResponse = {
+  data: NewsDetails;
+};
+
+export async function getNewsById(
+  newsId: string | number,
+  locale: "en" | "ar",
+): Promise<NewsDetails> {
+  const baseUrl =
+    locale === "en"
+      ? `${BASE_URL}/api/v1/news/${newsId}?lang=en`
+      : `${BASE_URL}/api/v1/news/${newsId}`;
+
+  const response = await fetch(baseUrl);
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch news details: ${response.status}`,
+    );
+  }
+
+  const result: NewsDetailsResponse =
+    await response.json();
+
+  return result.data;
+}

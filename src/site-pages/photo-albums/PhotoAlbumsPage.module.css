@@ -322,6 +322,10 @@
   border-radius: 24px 0 0 24px;
 }
 
+[dir= "rtl"] .featuredImage {
+  border-radius: 0 24px 24px 0;
+}
+
 .featuredImage img {
   object-fit: cover;
 
@@ -421,9 +425,13 @@
     transform 300ms ease;
 }
 
+[dir="rtl"] .featuredArrow {
+  transform: scaleX(-1);
+}
+
 .featuredAlbum:hover .featuredArrow {
   background: #ee6c4d;
-
+  transform: scaleX(-1);
   border-color: #ee6c4d;
 
   transform: translate(2px, -2px);
@@ -456,6 +464,10 @@
   border-bottom: 1px solid rgba(25, 21, 79, 0.1);
 
   border-radius: 0 24px 24px 0;
+}
+
+[dir= "rtl"] .featuredInfo {
+  border-radius: 24px 0 0 24px;
 }
 
 .albumMeta {
@@ -649,6 +661,9 @@
   font-size: 13px;
 }
 
+[dir="rtl"] .albumView span {
+  transform: scaleX(-1);
+}
 
 /* =========================================================
    ALBUM INFO
@@ -716,9 +731,13 @@
     transform 300ms ease;
 }
 
+[dir="rtl"] .albumArrow {
+  transform: scaleX(-1);
+}
+
 .albumItem:hover .albumArrow {
   color: #ffffff;
-
+  transform: scaleX(-1);
   background: #ee6c4d;
 
   border-color: #ee6c4d;
@@ -1477,3 +1496,4 @@
     transform: translateX(-100%);
   }
 }
+

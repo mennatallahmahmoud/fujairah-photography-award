@@ -737,11 +737,11 @@ export default function Navbar() {
 
   const logoSrc = isLightNavbar
   ? isArabic
-    ? "/images/Fujairah Photography Award-02-ar.png"
-    : "/images/Fujairah Photography Award-02.png"
+    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
+    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png"
   : isArabic
-    ? "/images/fujphotoaward-logo-white-ar.svg"
-    : "/images/fujphotoaward-logo-white.svg";
+    ? "/Menna/fujairah-photography-award/images/fujphotoaward-logo-white-ar.svg"
+    : "/Menna/fujairah-photography-award/images/fujphotoaward-logo-white.svg";
 
   /* =======================================================
      CLOSE DROPDOWN OUTSIDE / ESCAPE

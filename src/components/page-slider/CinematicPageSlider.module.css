@@ -1,3 +1,4 @@
+
 .slider {
   position: relative;
   width: 100%;
@@ -133,7 +134,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  width: 120px;
+  width: 150px;
   height: 28px;
   padding: 0;
   border: 0;
@@ -146,17 +147,21 @@
 
 .pointLine {
   display: block;
-  width: 5px;
-  height: 5px;
+  width: 7px;
+  height: 7px;
   flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.4);
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
 
   transition:
     width 0.4s ease,
     height 0.4s ease,
     border-radius 0.4s ease,
     background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
     transform 0.4s ease;
 }
 
@@ -166,12 +171,15 @@
   position: absolute;
   right: 30px;
 
-  color: #5f626b;
+  color: #ffffff;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.85),
+    0 0 10px rgba(0, 0, 0, 0.45);
 
   opacity: 0;
   transform: translateX(8px);
@@ -185,37 +193,74 @@
 .point:hover .pointTitle {
   opacity: 1;
   transform: translateX(0);
-  color: white;
+  color: #ffffff;
 }
 
 .activePoint .pointTitle {
   opacity: 1;
   transform: translateX(0);
-  color: #ee6c4d;
+  color: #ff8b70;
+  font-weight: 700;
 }
 
 /* Hover point */
 
 .point:hover .pointLine {
-  width: 7px;
-  height: 7px;
-  background: rgba(255, 255, 255, 0.85);
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
 }
 
 /* Active section */
 
-.activePoint .pointLine {
-  width: 26px;
-  height: 3px;
+.activePoint .pointLine,
+.activePoint:hover .pointLine {
+  width: 28px;
+  height: 4px;
+  border: 0;
   border-radius: 10px;
   background: #ee6c4d;
+  box-shadow: 0 0 14px rgba(238, 108, 77, 0.65);
 }
 
-.activePoint:hover .pointLine {
-  width: 26px;
-  height: 3px;
-  background: #ee6c4d;
+/* =========================
+   RTL Side Navigation
+========================= */
+
+.rtl .sideNavigation {
+  right: auto;
+  left: 34px;
 }
+
+.rtl .points {
+  align-items: flex-start;
+}
+
+.rtl .point {
+  justify-content: flex-end;
+}
+
+/* Bullet at the far left, title to its right */
+
+.rtl .pointLine {
+  order: 0;
+}
+
+.rtl .pointTitle {
+  right: auto;
+  left: 36px;
+  text-align: right;
+  direction: rtl;
+  transform: translateX(-8px);
+}
+
+.rtl .point:hover .pointTitle,
+.rtl .activePoint .pointTitle {
+  transform: translateX(0);
+}
+
 
 /* =========================
    Reduced Motion

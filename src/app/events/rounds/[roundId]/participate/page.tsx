@@ -1,26 +1,26 @@
-import TourParticipationPage from "@/site-pages/events/rounds/TourParticipationPage";
+import RoundParticipationPage from "@/site-pages/events/rounds/RoundParticipationPage";
 import { rounds } from "@/site-pages/events/rounds/roundsData";
 
 type PageProps = {
   params: Promise<{
-    tourId: string;
+    roundId: string;
   }>;
 };
 
 export function generateStaticParams() {
   return rounds.map((tour) => ({
-    tourId: tour.id,
+    roundId: tour.id,
   }));
 }
 
 export default async function Page({
   params,
 }: PageProps) {
-  const { tourId } = await params;
+  const { roundId } = await params;
 
   return (
-    <TourParticipationPage
-      tourId={tourId}
+    <RoundParticipationPage
+      roundId={roundId}
     />
   );
 }

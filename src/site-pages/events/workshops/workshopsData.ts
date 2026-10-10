@@ -33,13 +33,13 @@ export const workshops: Workshop[] = [
       "A practical photography workshop covering camera fundamentals, exposure, composition and visual awareness. Participants will explore how technical decisions can shape the way a photograph communicates an idea.",
     category: "Photography Workshop",
 
-    image: "/images/about-vision.jpg",
+    image: "/Menna/fujairah-photography-award/images/about-vision.jpg",
 
     images: [
-      "/images/about-vision.jpg",
-      "/images/events-2.jpg",
-      "/images/events-3.jpg",
-      "/images/event-registration.jpg",
+      "/Menna/fujairah-photography-award/images/about-vision.jpg",
+      "/Menna/fujairah-photography-award/images/events-2.jpg",
+      "/Menna/fujairah-photography-award/images/events-3.jpg",
+      "/Menna/fujairah-photography-award/images/event-registration.jpg",
     ],
 
     startDate: "18 APR 2026",
@@ -63,13 +63,13 @@ export const workshops: Workshop[] = [
       "This workshop explores the relationship between photography and storytelling, guiding participants through visual sequencing, narrative structure and the creative decisions behind meaningful photographic series.",
     category: "Photography Workshop",
 
-    image: "/images/events-2.jpg",
+    image: "/Menna/fujairah-photography-award/images/events-2.jpg",
 
     images: [
-      "/images/events-2.jpg",
-      "/images/about-vision.jpg",
-      "/images/event-registration.jpg",
-      "/images/events-3.jpg",
+      "/Menna/fujairah-photography-award/images/events-2.jpg",
+      "/Menna/fujairah-photography-award/images/about-vision.jpg",
+      "/Menna/fujairah-photography-award/images/event-registration.jpg",
+      "/Menna/fujairah-photography-award/images/events-3.jpg",
     ],
 
     startDate: "12 MAY 2026",
@@ -93,13 +93,13 @@ export const workshops: Workshop[] = [
       "Participants will explore practical approaches to composition, including framing, balance, visual hierarchy, perspective and the relationship between subjects and their surroundings.",
     category: "Photography Workshop",
 
-    image: "/images/events-3.jpg",
+    image: "/Menna/fujairah-photography-award/images/events-3.jpg",
 
     images: [
-      "/images/events-3.jpg",
-      "/images/about-vision.jpg",
-      "/images/events-2.jpg",
-      "/images/event-registration.jpg",
+      "/Menna/fujairah-photography-award/images/events-3.jpg",
+      "/Menna/fujairah-photography-award/images/about-vision.jpg",
+      "/Menna/fujairah-photography-award/images/events-2.jpg",
+      "/Menna/fujairah-photography-award/images/event-registration.jpg",
     ],
 
     startDate: "05 JUN 2026",
@@ -123,13 +123,13 @@ export const workshops: Workshop[] = [
       "An immersive workshop dedicated to understanding light, shadow, direction, contrast and colour. Participants will experiment with different lighting approaches and discover how light influences visual storytelling.",
     category: "Photography Workshop",
 
-    image: "/images/event-registration.jpg",
+    image: "/Menna/fujairah-photography-award/images/event-registration.jpg",
 
     images: [
-      "/images/event-registration.jpg",
-      "/images/about-vision.jpg",
-      "/images/events-3.jpg",
-      "/images/events-2.jpg",
+      "/Menna/fujairah-photography-award/images/event-registration.jpg",
+      "/Menna/fujairah-photography-award/images/about-vision.jpg",
+      "/Menna/fujairah-photography-award/images/events-3.jpg",
+      "/Menna/fujairah-photography-award/images/events-2.jpg",
     ],
 
     startDate: "15 JUN 2026",

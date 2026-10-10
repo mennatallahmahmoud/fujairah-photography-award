@@ -10,6 +10,10 @@ import {
   useState,
 } from "react";
 
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import enMessages from "@/messages/en.json";
+import arMessages from "@/messages/ar.json";
+
 import styles from "./CinematicPageSlider.module.css";
 
 type CinematicPageSliderProps = {
@@ -24,14 +28,20 @@ export default function CinematicPageSlider({
 }: CinematicPageSliderProps) {
   const slides = Children.toArray(children);
 
-  const slideTitles = [
-    "Home",
-    "Leadership",
-    "Timeline",
-    "Categories",
-    "Jury",
-    "Statistics",
-  ];
+const { locale } = useLanguage();
+const isArabic = locale === "ar";
+
+const messages = isArabic ? arMessages : enMessages;
+const content = messages.homeSlider;
+
+const slideTitles = [
+  content.sections.home,
+  content.sections.leadership,
+  content.sections.timeline,
+  content.sections.categories,
+  content.sections.jury,
+  content.sections.statistics,
+];
 
 const [currentIndex, setCurrentIndex] = useState(0);
 const [isFooterVisible, setIsFooterVisible] = useState(false);  
@@ -418,7 +428,10 @@ const [isFooterVisible, setIsFooterVisible] = useState(false);
   };
 
   return (
-    <div className={styles.slider}>
+    <div
+      className={`${styles.slider} ${isArabic ? styles.rtl : ""}`}
+      dir={isArabic ? "rtl" : "ltr"}
+    >
       <div className={styles.viewport}>
         <div
           className={`${styles.track} ${
@@ -478,13 +491,13 @@ const [isFooterVisible, setIsFooterVisible] = useState(false);
 
       <nav
         className={styles.sideNavigation}
-        aria-label="Page sections"
+        aria-label={content.navigationLabel}
       >
         <div className={styles.points}>
           {slides.map((_, index) => {
-            const title =
-              slideTitles[index] ??
-              `Section ${index + 1}`;
+          const title =
+            slideTitles[index] ??
+            `${content.sectionLabel} ${index + 1}`;
 
             const isActive =
               !isFooterVisible &&
@@ -494,7 +507,7 @@ const [isFooterVisible, setIsFooterVisible] = useState(false);
               <button
                 key={index}
                 type="button"
-                aria-label={`Go to ${title}`}
+                aria-label={`${content.goToLabel} ${title}`}
                 aria-current={
                   isActive ? "true" : undefined
                 }

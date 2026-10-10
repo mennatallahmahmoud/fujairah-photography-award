@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import enMessages from "@/messages/en.json";
+import arMessages from "@/messages/ar.json";
 import {
   getGalleryAlbum,
   type GalleryAlbum,
@@ -20,6 +22,11 @@ export default function PhotoGalleryPage({
   albumId,
 }: PhotoGalleryPageProps) {
   const { locale } = useLanguage();
+
+  const t =
+    locale === "ar"
+      ? arMessages.photoGallery
+      : enMessages.photoGallery;
 
   const [album, setAlbum] = useState<GalleryAlbum | null>(
     null,
@@ -183,7 +190,10 @@ export default function PhotoGalleryPage({
     galleryImages[activeIndex] ?? null;
 
   return (
-    <main className={styles.page}>
+    <main
+      className={styles.page}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+    >
       {/* =====================================================
           PAGE HEADER
           ===================================================== */}
@@ -208,29 +218,28 @@ export default function PhotoGalleryPage({
                     className={styles.eyebrowLine}
                   />
 
-                  <span>
-                    THROUGH THE LENS
-                  </span>
+                  <span>{t.eyebrow}</span>
                 </div>
 
+                {/* Album title comes from the API */}
                 <h1>
                   {album?.title ?? "Photo Gallery"}
                 </h1>
 
                 <div className={styles.breadcrumb}>
-                  <Link href="/">Home</Link>
+                  <Link href="/">{t.home}</Link>
 
                   <span>/</span>
 
                   <Link href="/media/photo-gallery">
-                    Photo Albums
+                    {t.albums}
                   </Link>
 
                   <span>/</span>
 
+                  {/* Album title comes from the API */}
                   <span>
-                    {album?.title ??
-                      "Photo Gallery"}
+                    {album?.title ?? "Photo Gallery"}
                   </span>
                 </div>
               </>
@@ -385,7 +394,7 @@ export default function PhotoGalleryPage({
                       styles.viewerEyebrow
                     }
                   >
-                    SELECTED PHOTOGRAPH
+                    {t.selectedPhotograph}
                   </span>
 
                   <span
@@ -453,8 +462,7 @@ export default function PhotoGalleryPage({
                     <Image
                       src={activeImage.image}
                       alt={
-                        activeImage.title !==
-                          "0"
+                        activeImage.title !== "0"
                           ? activeImage.title
                           : `${album.title} - Frame ${
                               activeIndex + 1
@@ -555,12 +563,10 @@ export default function PhotoGalleryPage({
                     {infiniteImages.map(
                       (photo, index) => {
                         const originalIndex =
-                          index %
-                          totalImages;
+                          index % totalImages;
 
                         const isActive =
-                          index ===
-                          trackIndex;
+                          index === trackIndex;
 
                         return (
                           <button
@@ -586,16 +592,12 @@ export default function PhotoGalleryPage({
                             }
                           >
                             <Image
-                              src={
-                                photo.image
-                              }
+                              src={photo.image}
                               alt={
-                                photo.title !==
-                                  "0"
+                                photo.title !== "0"
                                   ? photo.title
                                   : `${album.title} - Frame ${
-                                      originalIndex +
-                                      1
+                                      originalIndex + 1
                                     }`
                               }
                               fill
@@ -608,12 +610,8 @@ export default function PhotoGalleryPage({
                               }
                             >
                               {String(
-                                originalIndex +
-                                  1,
-                              ).padStart(
-                                2,
-                                "0",
-                              )}
+                                originalIndex + 1,
+                              ).padStart(2, "0")}
                             </span>
                           </button>
                         );

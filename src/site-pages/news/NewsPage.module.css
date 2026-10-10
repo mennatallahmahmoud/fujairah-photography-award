@@ -1567,3 +1567,203 @@
     transform: translateX(-100%);
   }
 }
+
+/* =========================================================
+   RTL — NEWS PAGE
+   Append at the end of NewsPage.module.css
+   ========================================================= */
+
+[dir="rtl"] .page::before {
+  right: auto;
+  left: -470px;
+}
+
+[dir="rtl"] .page::after {
+  left: auto;
+  right: -430px;
+}
+
+/* Header pattern */
+
+[dir="rtl"] .headerPattern::before {
+  right: auto;
+  left: -310px;
+}
+
+[dir="rtl"] .headerPattern::after {
+  left: auto;
+  right: 8%;
+}
+
+/* Header typography */
+
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .breadcrumb,
+[dir="rtl"] .sectionHeading span,
+[dir="rtl"] .sectionHeading h2 {
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .headerContent h1 {
+  letter-spacing: normal;
+}
+
+/* Filters */
+
+[dir="rtl"] .filters {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .searchIcon {
+  left: auto;
+  right: 18px;
+}
+
+[dir="rtl"] .filterField input {
+  padding: 0 48px 0 18px;
+  text-align: right;
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .selectTrigger {
+  text-align: right;
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .selectMenu {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .selectOption {
+  text-align: right;
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .searchButton {
+  padding: 0 18px 0 8px;
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .searchButton:hover .searchButtonIcon {
+  transform: translateX(4px);
+}
+
+/* News cards */
+
+[dir="rtl"] .newsCard::after {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .imageMeta {
+  direction: rtl;
+}
+
+[dir="rtl"] .imageIndex {
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .newsContent {
+  text-align: right;
+}
+
+[dir="rtl"] .newsContent::before {
+  left: auto;
+  right: 22px;
+}
+
+[dir="rtl"] .newsDate {
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .metaLine {
+  direction: rtl;
+}
+
+[dir="rtl"] .readMore {
+  flex-direction: row;
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .readMore::before {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .readMore:hover .readMoreLabel {
+  transform: translateX(-3px);
+}
+
+[dir="rtl"] .readMoreArrow svg {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .readMore:hover .readMoreArrow svg {
+  transform: scaleX(-1) translate(1px, -1px);
+}
+
+/* Empty state */
+
+[dir="rtl"] .emptyState {
+  direction: rtl;
+}
+
+[dir="rtl"] .emptyState span {
+  letter-spacing: normal;
+}
+
+/* Pagination */
+
+[dir="rtl"] .pagination {
+  direction: rtl;
+}
+
+[dir="rtl"] .pagination .paginationArrow{
+  transform: scaleX(-1);
+}
+
+/* Skeleton */
+
+[dir="rtl"] .aboutSkeleton::after {
+  animation-name: aboutSkeletonShimmerRtl;
+}
+
+/* =========================================================
+   RTL — MOBILE PATTERNS
+   ========================================================= */
+
+@media (max-width: 768px) {
+  [dir="rtl"] .page::before {
+    right: auto;
+    left: -300px;
+  }
+
+  [dir="rtl"] .page::after {
+    left: auto;
+    right: -280px;
+  }
+
+  [dir="rtl"] .headerPattern::before {
+    right: auto;
+    left: -260px;
+  }
+
+  [dir="rtl"] .headerPattern::after {
+    left: auto;
+    right: -90px;
+  }
+}
+
+@media (max-width: 480px) {
+  [dir="rtl"] .page::before {
+    right: auto;
+    left: -280px;
+  }
+
+  [dir="rtl"] .page::after {
+    left: auto;
+    right: -220px;
+  }
+}

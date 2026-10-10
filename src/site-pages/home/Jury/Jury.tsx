@@ -1,103 +1,93 @@
 
-
-
 "use client";
 
-import {
-  useEffect,
-  useRef,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import styles from "./Jury.module.css";
 
-type JuryMember = {
-  id: string;
-  name: string;
-  role: "HEAD OF THE JURY" | "JURY MEMBER";
-  country: string;
-  flag: string;
-  bio: string;
-  image: string;
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import { getJury, type JuryMember } from "@/services/jury";
+
+import enMessages from "@/messages/en.json";
+import arMessages from "@/messages/ar.json";
+
+type Messages = {
+  backgroundText: string,
+  eyebrow: string;
+  title: string;
+  description: string;
+  season: string;
+  chairman: string;
+  loading: string;
+  empty: string;
+  error: string;
+  retry: string;
+  noImage: string;
 };
 
-const juryMembers: JuryMember[] = [
-  {
-    id: "chairman",
-    name: "Jasi, Al Awadi",
-    role: "HEAD OF THE JURY",
-    country: "United Arab Emirates",
-    flag: "🇦🇪",
-    bio: "A distinguished photography professional whose vision and experience contribute to shaping the artistic direction of the award.",
-    image: "/images/42802708171.png",
-  },
-  {
-    id: "member-01",
-    name: "Ahmed Al Ansaari",
-    role: "JURY MEMBER",
-    country: "United Arab Emirates",
-    flag: "🇦🇪",
-    bio: "An accomplished visual storyteller with a distinctive perspective and extensive experience in photography.",
-    image: "/images/75795587929.png",
-  },
-  {
-    id: "member-02",
-    name: "Mubarak Mahboob",
-    role: "JURY MEMBER",
-    country: "United Kingdom",
-    flag: "🇬🇧",
-    bio: "A creative voice in contemporary photography, bringing a unique perspective to the judging process.",
-    image: "/images/91142006811.png",
-  },
-  {
-    id: "member-03",
-    name: "Mohamed Al Marzooqi",
-    role: "JURY MEMBER",
-    country: "France",
-    flag: "🇫🇷",
-    bio: "An internationally recognized photographer with a passion for visual narratives and artistic expression.",
-    image: "/images/40762575626.png",
-  },
-  {
-    id: "member-04",
-    name: "Yazzen Omar",
-    role: "JURY MEMBER",
-    country: "Italy",
-    flag: "🇮🇹",
-    bio: "A visual artist and photographer whose work explores the relationship between people, places, and stories.",
-    image: "/images/75795587929.png",
-  },
-];
+function getMessages(locale: "en" | "ar"): Messages {
+  const messages = locale === "ar" ? arMessages : enMessages;
+  return messages.homeJury as Messages;
+}
+
+function stripHtml(html: string): string {
+  return html
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p\s*>/gi, "\n")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
+}
+
 
 function MemberData({
   member,
+  messages,
+  isChairman = false,
+  dir,
 }: {
   member: JuryMember;
+  messages: Messages;
+  isChairman?: boolean;
+  dir: "ltr" | "rtl";
 }) {
+  const fullDescription = stripHtml(member.description || "").trim();
+  const description =
+    fullDescription.length > 180
+      ? `${fullDescription.slice(0, 180).trimEnd()}...`
+      : fullDescription;
+
   return (
-    <div className={styles.memberData}>
+    <div className={styles.memberData} dir={dir}>
       <div className={styles.dataHeader}>
         <span className={styles.role}>
-          {member.role}
+          {isChairman ? messages.chairman : member.title}
         </span>
 
         <span className={styles.season}>
-          SEASON 07
+          {messages.season} {member.seasonNumber}
         </span>
       </div>
 
       <div className={styles.dataBody}>
         <h3>{member.name}</h3>
 
-        <div className={styles.country}>
-          <span className={styles.flag}>
-            {member.flag}
-          </span>
+        {member.nationality && (
+          <div className={styles.country}>
+            <span>{member.nationality}</span>
+          </div>
+        )}
 
-          <span>{member.country}</span>
-        </div>
-
-        <p>{member.bio}</p>
+        {description && <p>{description}</p>}
       </div>
 
       <div className={styles.dataAccent} />
@@ -107,30 +97,50 @@ function MemberData({
 
 function MemberPhoto({
   member,
+  noImageLabel,
 }: {
   member: JuryMember;
+  noImageLabel: string;
 }) {
   return (
     <div className={styles.memberPhoto}>
-      <Image
-        src={member.image}
-        alt={member.name}
-        fill
-        sizes="210px"
-        className={styles.photo}
-      />
+      {member.image ? (
+        <Image
+          src={member.image}
+          alt={member.name}
+          fill
+          sizes="210px"
+          className={styles.photo}
+        />
+      ) : (
+        <div className={styles.noImage}>{noImageLabel}</div>
+      )}
     </div>
   );
 }
 
-function Chairman() {
-  const member = juryMembers[0];
-
+function Chairman({
+  member,
+  messages,
+  dir,
+}: {
+  member: JuryMember;
+  messages: Messages;
+  dir: "ltr" | "rtl";
+}) {
   return (
     <div className={styles.chairman}>
-      <MemberPhoto member={member} />
+      <MemberPhoto
+        member={member}
+        noImageLabel={messages.noImage}
+      />
 
-      <MemberData member={member} />
+      <MemberData
+        member={member}
+        messages={messages}
+        isChairman
+        dir={dir}
+      />
     </div>
   );
 }
@@ -138,9 +148,13 @@ function Chairman() {
 function JuryRow({
   members,
   reverse = false,
+  messages,
+  dir,
 }: {
   members: JuryMember[];
   reverse?: boolean;
+  messages: Messages;
+  dir: "ltr" | "rtl";
 }) {
   return (
     <div
@@ -149,21 +163,32 @@ function JuryRow({
       }`}
     >
       {members.map((member) => (
-        <div
-          className={styles.memberPair}
-          key={member.id}
-        >
+        <div className={styles.memberPair} key={member.id}>
           {reverse ? (
             <>
-              <MemberData member={member} />
+              <MemberData
+                member={member}
+                messages={messages}
+                dir={dir}
+              />
 
-              <MemberPhoto member={member} />
+              <MemberPhoto
+                member={member}
+                noImageLabel={messages.noImage}
+              />
             </>
           ) : (
             <>
-              <MemberPhoto member={member} />
+              <MemberPhoto
+                member={member}
+                noImageLabel={messages.noImage}
+              />
 
-              <MemberData member={member} />
+              <MemberData
+                member={member}
+                messages={messages}
+                dir={dir}
+              />
             </>
           )}
         </div>
@@ -172,28 +197,152 @@ function JuryRow({
   );
 }
 
+function SkeletonCard({ photoFirst = true }: { photoFirst?: boolean }) {
+  const photo = (
+    <div
+      className={`${styles.memberPhoto} ${styles.skeletonPhoto}`}
+    />
+  );
+
+  const data = (
+    <div
+      className={`${styles.memberData} ${styles.skeletonData}`}
+    >
+      <div className={styles.dataHeader}>
+        <span className={styles.skeletonLine} />
+        <span className={styles.skeletonLine} />
+      </div>
+
+      <div className={styles.dataBody}>
+        <span className={styles.skeletonLine} />
+        <span className={styles.skeletonLine} />
+        <span className={styles.skeletonLine} />
+      </div>
+
+      <div className={styles.dataAccent} />
+    </div>
+  );
+
+  return (
+    <div className={styles.memberPair}>
+      {photoFirst ? (
+        <>
+          {photo}
+          {data}
+        </>
+      ) : (
+        <>
+          {data}
+          {photo}
+        </>
+      )}
+    </div>
+  );
+}
+
+function JurySkeleton() {
+  return (
+    <div
+      className={styles.juryComposition}
+      aria-busy="true"
+    >
+      <div className={styles.chairman}>
+        <div
+          className={`${styles.memberPhoto} ${styles.skeletonPhoto}`}
+        />
+
+        <div
+          className={`${styles.memberData} ${styles.skeletonData}`}
+        >
+          <div className={styles.dataHeader}>
+            <span className={styles.skeletonLine} />
+            <span className={styles.skeletonLine} />
+          </div>
+
+          <div className={styles.dataBody}>
+            <span className={styles.skeletonLine} />
+            <span className={styles.skeletonLine} />
+            <span className={styles.skeletonLine} />
+          </div>
+
+          <div className={styles.dataAccent} />
+        </div>
+      </div>
+
+      <div className={styles.juryRow}>
+        <SkeletonCard />
+        <SkeletonCard />
+      </div>
+
+      <div className={styles.juryRow}>
+        <SkeletonCard photoFirst={false} />
+        <SkeletonCard photoFirst={false} />
+      </div>
+    </div>
+  );
+}
+
 export default function Jury() {
-  const sectionRef = useRef<HTMLElement | null>(
-    null
-  );
+  const { locale } = useLanguage();
 
-  const headerRef = useRef<HTMLElement | null>(
-    null
-  );
+  const currentLocale: "en" | "ar" =
+    locale === "ar" ? "ar" : "en";
 
-  const compositionRef =
-    useRef<HTMLDivElement | null>(null);
+  const dir = currentLocale === "ar" ? "rtl" : "ltr";
+  const messages = getMessages(currentLocale);
+
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
+  const compositionRef = useRef<HTMLDivElement | null>(null);
+
+  const [members, setMembers] = useState<JuryMember[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
+    let cancelled = false;
+
+    async function fetchMembers() {
+      setLoading(true);
+      setError(false);
+
+      try {
+        const data = await getJury(currentLocale);
+
+        if (!cancelled) {
+          setMembers(Array.isArray(data) ? data : []);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          console.error("Failed to fetch jury members:", err);
+          setMembers([]);
+          setError(true);
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchMembers();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [currentLocale, retryKey]);
+
+  useEffect(() => {
+    if (loading || error || members.length === 0) {
+      return;
+    }
+
     const section = sectionRef.current;
     const header = headerRef.current;
     const composition = compositionRef.current;
 
-    if (
-      !section ||
-      !header ||
-      !composition
-    ) {
+    if (!section || !header || !composition) {
       return;
     }
 
@@ -204,14 +353,12 @@ export default function Jury() {
 
     gsap.set(header, {
       opacity: 0,
-      x: -100,
+      x: dir === "rtl" ? 100 : -100,
     });
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
+        if (!entry.isIntersecting) return;
 
         const timeline = gsap.timeline();
 
@@ -230,14 +377,12 @@ export default function Jury() {
               duration: 0.9,
               ease: "power3.out",
             },
-            "-=1.1"
+            "-=1.1",
           );
 
         observer.unobserve(section);
       },
-      {
-        threshold: 0.15,
-      }
+      { threshold: 0.15 },
     );
 
     observer.observe(section);
@@ -245,22 +390,29 @@ export default function Jury() {
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [loading, error, members, dir]);
+
+  const chairman = members[0];
+  const remainingMembers = members.slice(1);
+  const rows: JuryMember[][] = [];
+
+  for (let index = 0; index < remainingMembers.length; index += 2) {
+    rows.push(remainingMembers.slice(index, index + 2));
+  }
 
   return (
     <section
       ref={sectionRef}
       className={styles.section}
       data-page-layer="background"
+      dir={dir}
     >
       <div className={styles.noise} />
-
       <div className={styles.grid} />
-
       <div className={styles.glow} />
 
-      <div className={styles.backgroundText}>
-        JURY
+      <div className={styles.backgroundText} aria-hidden="true">
+        {messages.backgroundText}
       </div>
 
       <div
@@ -271,41 +423,66 @@ export default function Jury() {
           <header
             ref={headerRef}
             className={styles.header}
+            dir={dir}
           >
             <div className={styles.eyebrow}>
-              <span
-                className={styles.eyebrowLine}
-              />
+              <span className={styles.eyebrowLine} />
 
               <span className="text-[#ee6c4d]">
-                THE EYES BEHIND THE AWARD
+                {messages.eyebrow}
               </span>
             </div>
 
             <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-white md:text-4xl lg:text-5xl">
-              Members of the Jury
+              {messages.title}
             </h2>
 
             <p className="max-w-sm text-xs leading-6 text-[#ffffff52] md:text-sm md:leading-7">
-              Five distinguished voices shaping the
-              vision behind Season 07.
+              {messages.description}
             </p>
           </header>
 
-          <div
-            ref={compositionRef}
-            className={styles.juryComposition}
-          >
-            <Chairman />
+          <div className={styles.juryContent}>
+            {loading ? (
+              <JurySkeleton />
+            ) : error ? (
+              <div className={styles.stateMessage} role="alert">
+                <p>{messages.error}</p>
 
-            <JuryRow
-              members={juryMembers.slice(1, 3)}
-            />
+                <button
+                  type="button"
+                  className={styles.retryButton}
+                  onClick={() => setRetryKey((value) => value + 1)}
+                >
+                  {messages.retry}
+                </button>
+              </div>
+            ) : members.length === 0 ? (
+              <p className={styles.stateMessage}>
+                {messages.empty}
+              </p>
+            ) : (
+              <div
+                ref={compositionRef}
+                className={styles.juryComposition}
+              >
+                <Chairman
+                  member={chairman}
+                  messages={messages}
+                  dir={dir}
+                />
 
-            <JuryRow
-              members={juryMembers.slice(3, 5)}
-              reverse
-            />
+                {rows.map((row, index) => (
+                  <JuryRow
+                    key={row.map((member) => member.id).join("-")}
+                    members={row}
+                    reverse={index % 2 === 1}
+                    messages={messages}
+                    dir={dir}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

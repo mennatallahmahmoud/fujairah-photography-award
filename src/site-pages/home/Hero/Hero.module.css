@@ -547,3 +547,156 @@
     width: 30px;
   }
 }
+
+/* ================================================
+   HERO SKELETON
+================================================ */
+
+.heroSkeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  background: #08080c;
+}
+
+/* Full image placeholder */
+
+.heroSkeletonImage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.heroSkeletonImage::after,
+.heroSkeletonBlock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 100%
+  );
+  animation: heroSkeletonShimmer 1.6s ease-in-out infinite;
+}
+
+/* Skeleton content */
+
+.heroSkeletonContent {
+  position: absolute;
+  right: 0;
+  bottom: 15%;
+  left: 0;
+  z-index: 2;
+  padding-bottom: 10px;
+}
+
+.heroSkeletonInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: min(1400px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.heroSkeletonBlock {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.heroSkeletonTitle {
+  width: min(680px, 85%);
+  height: clamp(42px, 5vw, 82px);
+  border-radius: 6px;
+}
+
+.heroSkeletonSubtitle {
+  width: min(480px, 75%);
+  height: 14px;
+  border-radius: 999px;
+}
+
+.heroSkeletonDescription {
+  width: min(360px, 65%);
+  height: 14px;
+  border-radius: 999px;
+}
+
+.heroSkeletonButton {
+  width: 150px;
+  height: 48px;
+  margin-top: 10px;
+  border-radius: 0;
+}
+
+/* Arabic shimmer direction */
+
+[dir="rtl"] .heroSkeletonImage::after,
+[dir="rtl"] .heroSkeletonBlock::after {
+  animation-name: heroSkeletonShimmerRtl;
+}
+
+@keyframes heroSkeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes heroSkeletonShimmerRtl {
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ================================================
+   ARABIC SLIDER NAVIGATION
+================================================ */
+
+.slideNavigationArabic {
+  right: auto !important;
+  left: 40px;
+  direction: ltr;
+}
+
+@media (max-width: 768px) {
+  .heroSkeletonInner {
+    width: calc(100% - 40px);
+    gap: 14px;
+  }
+
+  .heroSkeletonContent {
+    bottom: 18%;
+  }
+
+  .heroSkeletonTitle {
+    width: 90%;
+    height: clamp(36px, 8vw, 56px);
+  }
+
+  .heroSkeletonSubtitle {
+    width: 85%;
+  }
+
+  .heroSkeletonDescription {
+    width: 65%;
+  }
+
+  .heroSkeletonButton {
+    width: 130px;
+    height: 44px;
+  }
+
+  .slideNavigationArabic {
+    right: auto !important;
+    left: 20px;
+  }
+}

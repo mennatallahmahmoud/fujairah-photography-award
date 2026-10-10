@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   ArrowLeft,
   ArrowRight,
@@ -30,6 +31,8 @@ type WorkshopWithDetails = NonNullable<
 export default function WorkshopDetailsPage({
   workshopId,
 }: WorkshopDetailsPageProps) {
+  const t = useTranslations("events.workshops.details");
+
   const workshop = getWorkshopById(
     workshopId
   ) as WorkshopWithDetails;
@@ -39,7 +42,7 @@ export default function WorkshopDetailsPage({
 
   /*
    * Use the workshop gallery when available.
-   * Fall back to the main workshop image for API/mock compatibility.
+   * Keep the existing data source unchanged.
    */
   const workshopImages =
     workshop?.images?.filter(Boolean).length
@@ -52,16 +55,16 @@ export default function WorkshopDetailsPage({
     return (
       <main className={styles.page}>
         <section className={styles.notFound}>
-          <span>WORKSHOP NOT FOUND</span>
+          <span>{t("notFoundLabel")}</span>
 
           <h1>
-            This workshop
+            {t("notFoundTitle")}
             <br />
-            is unavailable.
+            {t("notFoundDescription")}
           </h1>
 
           <Link href="/events/workshops">
-            <span>BACK TO WORKSHOPS</span>
+            <span>{t("backToWorkshops")}</span>
           </Link>
         </section>
       </main>
@@ -191,10 +194,12 @@ export default function WorkshopDetailsPage({
 
     if (!url) return;
 
-    const subject = encodeURIComponent(workshop.title);
+    const subject = encodeURIComponent(
+      `${t("emailSubject")}: ${workshop.title}`
+    );
 
     const body = encodeURIComponent(
-      `I thought you might be interested in this workshop:\n\n${workshop.title}\n${url}`
+      `${t("emailBody")}\n\n${workshop.title}\n${url}`
     );
 
     window.location.href =
@@ -224,17 +229,17 @@ export default function WorkshopDetailsPage({
           <div className={styles.headerContent}>
             <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
-              <span>EXPLORE THE EXPERIENCE</span>
+              <span>{t("eyebrow")}</span>
             </div>
 
-            <h1>Workshop Details</h1>
+            <h1>{t("pageTitle")}</h1>
 
             <div className={styles.breadcrumb}>
-              <Link href="/">Home</Link>
+              <Link href="/">{t("home")}</Link>
               <span>/</span>
 
               <Link href="/events/workshops">
-                Workshops
+                {t("workshops")}
               </Link>
 
               <span>/</span>
@@ -295,7 +300,7 @@ export default function WorkshopDetailsPage({
                     onClick={() =>
                       goToImage("previous")
                     }
-                    aria-label="Previous image"
+                    aria-label={t("previousImage")}
                   >
                     <ArrowLeft
                       size={18}
@@ -308,7 +313,7 @@ export default function WorkshopDetailsPage({
                     onClick={() =>
                       goToImage("next")
                     }
-                    aria-label="Next image"
+                    aria-label={t("nextImage")}
                   >
                     <ArrowRight
                       size={18}
@@ -334,9 +339,9 @@ export default function WorkshopDetailsPage({
                       onClick={() =>
                         setActiveImage(index)
                       }
-                      aria-label={`Go to image ${
-                        index + 1
-                      }`}
+                      aria-label={t("goToImage", {
+                        number: index + 1,
+                      })}
                       aria-current={
                         activeImage === index
                           ? "true"
@@ -378,7 +383,7 @@ export default function WorkshopDetailsPage({
                 </div>
 
                 <div>
-                  <span>START DATE</span>
+                  <span>{t("startDate")}</span>
 
                   <strong>{workshop.startDate}</strong>
                 </div>
@@ -395,7 +400,7 @@ export default function WorkshopDetailsPage({
                 </div>
 
                 <div>
-                  <span>END DATE</span>
+                  <span>{t("endDate")}</span>
 
                   <strong>{workshop.endDate}</strong>
                 </div>
@@ -414,7 +419,7 @@ export default function WorkshopDetailsPage({
                   rel="noopener noreferrer"
                   className={styles.detailsButton}
                 >
-                  <span>VIEW DETAILS</span>
+                  <span>{t("viewDetails")}</span>
 
                   <ArrowRight
                     size={15}
@@ -426,7 +431,7 @@ export default function WorkshopDetailsPage({
                   type="button"
                   className={styles.detailsButton}
                 >
-                  <span>VIEW DETAILS</span>
+                  <span>{t("viewDetails")}</span>
 
                   <ArrowRight
                     size={15}
@@ -444,7 +449,7 @@ export default function WorkshopDetailsPage({
                     <span className={styles.topKey} />
 
                     <span className={styles.text}>
-                      PARTICIPATE
+                      {t("participate")}
                     </span>
 
                     <span className={styles.bottomKey1} />
@@ -460,7 +465,7 @@ export default function WorkshopDetailsPage({
 
             <div className={styles.share}>
               <span className={styles.shareLabel}>
-                SHARE THIS WORKSHOP
+                {t("shareLabel")}
               </span>
 
               <div className={styles.shareActions}>
@@ -469,8 +474,8 @@ export default function WorkshopDetailsPage({
                 <button
                   type="button"
                   onClick={shareFacebook}
-                  aria-label="Share on Facebook"
-                  title="Facebook"
+                  aria-label={t("shareFacebook")}
+                  title={t("shareFacebook")}
                   className={styles.facebookButton}
                 >
                   <svg
@@ -489,8 +494,8 @@ export default function WorkshopDetailsPage({
                 <button
                   type="button"
                   onClick={shareInstagram}
-                  aria-label="Share on Instagram"
-                  title="Instagram"
+                  aria-label={t("shareInstagram")}
+                  title={t("shareInstagram")}
                   className={styles.instagramButton}
                 >
                   <svg
@@ -531,8 +536,8 @@ export default function WorkshopDetailsPage({
                 <button
                   type="button"
                   onClick={shareX}
-                  aria-label="Share on X"
-                  title="X"
+                  aria-label={t("shareX")}
+                  title={t("shareX")}
                   className={styles.xButton}
                 >
                   <svg
@@ -551,8 +556,8 @@ export default function WorkshopDetailsPage({
                 <button
                   type="button"
                   onClick={shareEmail}
-                  aria-label="Share by email"
-                  title="Email"
+                  aria-label={t("shareEmail")}
+                  title={t("shareEmail")}
                 >
                   <Mail
                     size={15}
@@ -565,8 +570,8 @@ export default function WorkshopDetailsPage({
                 <button
                   type="button"
                   onClick={shareWhatsApp}
-                  aria-label="Share on WhatsApp"
-                  title="WhatsApp"
+                  aria-label={t("shareWhatsApp")}
+                  title={t("shareWhatsApp")}
                   className={styles.whatsappButton}
                 >
                   <svg
@@ -592,8 +597,8 @@ export default function WorkshopDetailsPage({
                 <button
                   type="button"
                   onClick={shareWorkshop}
-                  aria-label="Share workshop"
-                  title="Share"
+                  aria-label={t("shareWorkshop")}
+                  title={t("shareWorkshop")}
                   className={styles.generalShare}
                 >
                   {copied ? (
@@ -614,11 +619,15 @@ export default function WorkshopDetailsPage({
                 <button
                   type="button"
                   onClick={copyWorkshopLink}
-                  aria-label="Copy workshop link"
+                  aria-label={
+                    copied
+                      ? t("linkCopied")
+                      : t("copyLink")
+                  }
                   title={
                     copied
-                      ? "Link copied"
-                      : "Copy link"
+                      ? t("linkCopied")
+                      : t("copyLink")
                   }
                   className={styles.copyButton}
                 >

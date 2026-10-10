@@ -2,75 +2,90 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import enMessages from "@/messages/en.json";
+import arMessages from "@/messages/ar.json";
+import { getSponsors, type Sponsor } from "@/services/sponsors";
+
 import styles from "./SponsorsPage.module.css";
 
-type Sponsor = {
-  id: number;
-  name: string;
-  logo: string;
-  url: string;
-};
-
-const PAGE_SIZE = 6;
-
-const sponsors: Sponsor[] = [
-  {
-    id: 229,
-    name: "Bright مديا",
-    logo: "/images/BMTradeMarketing_2023_30grados_color.avif",
-    url: "https://www.brightmedia.com/",
-  },
-  {
-    id: 228,
-    name: "Global Solutions",
-    logo: "/images/BMTradeMarketing_2023_30grados_color.avif",
-    url: "https://globalsolutions.com/",
-  },
-  {
-    id: 227,
-    name: "TechVision",
-    logo: "/images/tvg_logo.png",
-    url: "https://techvision.com/",
-  },
-];
+const SKELETON_COUNT = 3;
 
 export default function SponsorsPage() {
+  const { locale } = useLanguage();
+  const t =
+    locale === "ar"
+      ? arMessages.sponsors
+      : enMessages.sponsors;
+
+  const [sponsors, setSponsors] = useState<Sponsor[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(sponsors.length / PAGE_SIZE)
+  useEffect(() => {
+    let active = true;
+
+    async function loadSponsors() {
+      setIsLoading(true);
+      setError(false);
+
+      try {
+        const result = await getSponsors(locale, currentPage);
+
+        if (!active) return;
+
+        setSponsors(result.data);
+        setTotalPages(Math.max(1, result.meta.last_page));
+      } catch {
+        if (!active) return;
+
+        setSponsors([]);
+        setError(true);
+      } finally {
+        if (active) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadSponsors();
+
+    return () => {
+      active = false;
+    };
+  }, [locale, currentPage, retryKey]);
+
+  const goToPage = useCallback(
+    (page: number) => {
+      if (page < 1 || page > totalPages || page === currentPage) {
+        return;
+      }
+
+      setCurrentPage(page);
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    },
+    [currentPage, totalPages]
   );
 
-  const safeCurrentPage = Math.min(
-    currentPage,
-    totalPages
-  );
-
-  const paginatedSponsors = sponsors.slice(
-    (safeCurrentPage - 1) * PAGE_SIZE,
-    safeCurrentPage * PAGE_SIZE
-  );
-
-  const goToPage = (page: number) => {
-    if (page < 1 || page > totalPages) return;
-
-    setCurrentPage(page);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+  const retryLoading = () => {
+    setRetryKey((key) => key + 1);
   };
 
-  return (
-    <main className={styles.page}>
-      {/* =====================================================
-          PAGE HEADER
-          ===================================================== */}
+  const validSponsors = sponsors;
 
+  return (
+    <main className={styles.page} dir={locale === "ar" ? "rtl" : "ltr"}>
+      {/* PAGE HEADER */}
       <section className={styles.pageHeader}>
         <div className={styles.headerPattern} />
 
@@ -78,62 +93,93 @@ export default function SponsorsPage() {
           <div className={styles.headerContent}>
             <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
-              <span>SPONSORS BEHIND THE VISION</span>
+              <span>{t.eyebrow}</span>
             </div>
 
-            <h1>Sponsors</h1>
+            <h1>{t.title}</h1>
 
             <div className={styles.breadcrumb}>
-              <Link href="/">Home</Link>
+              <Link href="/">{t.home}</Link>
               <span>/</span>
-              <span>Sponsors</span>
+              <span>{t.title}</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* =====================================================
-          SPONSORS SECTION
-          ===================================================== */}
-
+      {/* SPONSORS SECTION */}
       <section className={styles.sponsorsSection}>
-        {/* ===================================================
-            SECTION HEADING
-            =================================================== */}
-
-        {sponsors.length > 0 && (
+        {isLoading || validSponsors.length > 0 ? (
           <div className={styles.sectionHeading}>
-            <span>OUR</span>
-            <h2>SPONSORS</h2>
+            <span>{t.sectionEyebrow}</span>
+            <h2>{t.sectionTitle}</h2>
+          </div>
+        ) : null}
+
+        {/* LOADING SKELETON */}
+        {isLoading && (
+          <div className={styles.sponsorsGrid} aria-label={t.loading}>
+            {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
+              <article
+                key={index}
+                className={`${styles.sponsorCard} ${styles.skeletonCard}`}
+              >
+                <div className={styles.skeletonLogo}>
+                  <span />
+                </div>
+
+                <div className={styles.skeletonFooter}>
+                  <div className={styles.skeletonInfo}>
+                    <span className={styles.skeletonLabel} />
+                    <span className={styles.skeletonName} />
+                  </div>
+
+                  <span className={styles.skeletonArrow} />
+                </div>
+              </article>
+            ))}
           </div>
         )}
 
-        {/* ===================================================
-            SPONSORS GRID
-            =================================================== */}
+        {/* ERROR STATE */}
+        {!isLoading && error && (
+          <div className={styles.emptyState} role="alert">
+            <span>{t.errorTitle}</span>
+            <p>{t.errorDescription}</p>
 
-        {paginatedSponsors.length > 0 ? (
+            <button
+              type="button"
+              className={styles.retryButton}
+              onClick={retryLoading}
+            >
+              {t.retry}
+            </button>
+          </div>
+        )}
+
+        {/* EMPTY STATE */}
+        {!isLoading && !error && validSponsors.length === 0 && (
+          <div className={styles.emptyState}>
+            <span>{t.emptyTitle}</span>
+            <p>{t.emptyDescription}</p>
+          </div>
+        )}
+
+        {/* SPONSORS GRID */}
+        {!isLoading && !error && validSponsors.length > 0 && (
           <div className={styles.sponsorsGrid}>
-            {paginatedSponsors.map((sponsor, index) => (
-              <article
-                key={sponsor.id}
-                className={styles.sponsorCard}
-                style={{
-                  animationDelay: `${index * 80}ms`,
-                }}
-              >
-                <a
-                  href={sponsor.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.sponsorLink}
-                  aria-label={`Visit ${sponsor.name}`}
-                >
+            {validSponsors.map((sponsor, index) => {
+              const hasValidUrl =
+                Boolean(sponsor.url) && sponsor.url !== "0";
+
+              const cardContent = (
+                <>
                   <div className={styles.sponsorLogo}>
                     <Image
                       src={sponsor.logo}
                       alt={sponsor.name}
-                      fill
+                      width={500}
+                      height={300}
                       sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 33vw"
                     />
                   </div>
@@ -141,96 +187,109 @@ export default function SponsorsPage() {
                   <div className={styles.sponsorFooter}>
                     <div className={styles.sponsorInfo}>
                       <span className={styles.sponsorLabel}>
-                        Sponsor
+                        {t.sponsorLabel}
                       </span>
 
                       <h3>{sponsor.name}</h3>
                     </div>
 
-                    <span className={styles.sponsorArrow}>
-                      <ArrowUpRight
-                        size={15}
-                        strokeWidth={1.4}
-                      />
-                    </span>
+                    {hasValidUrl && (
+                      <span className={styles.sponsorArrow}>
+                        <ArrowUpRight
+                          size={15}
+                          strokeWidth={1.4}
+                        />
+                      </span>
+                    )}
                   </div>
-                </a>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className={styles.emptyState}>
-            <span>NO SPONSORS FOUND</span>
+                </>
+              );
 
-            <p>
-              There are currently no sponsors available.
-            </p>
+              return (
+                <article
+                  key={sponsor.id}
+                  className={styles.sponsorCard}
+                  style={{ animationDelay: `${index * 80}ms` }}
+                >
+                  {hasValidUrl ? (
+                    <a
+                      href={sponsor.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.sponsorLink}
+                      aria-label={t.visitSponsor.replace(
+                        "{name}",
+                        sponsor.name
+                      )}
+                    >
+                      {cardContent}
+                    </a>
+                  ) : (
+                    <div className={styles.sponsorLink}>
+                      {cardContent}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
         )}
 
-        {/* ===================================================
-            PAGINATION
-            =================================================== */}
+        {/* API PAGINATION: ALWAYS SHOW, INCLUDING PAGE 1 */}
+        {!isLoading && !error && validSponsors.length > 0 && (
+          <nav
+            className={styles.pagination}
+            aria-label={t.paginationLabel}
+          >
+            <button
+              type="button"
+              className={styles.paginationArrow}
+              onClick={() => goToPage(currentPage - 1)}
+              disabled={currentPage <= 1}
+              aria-label={t.previousPage}
+            >
+              ←
+            </button>
 
-            {sponsors.length > 0 && (
-            <div className={styles.pagination}>
-                <button
-                type="button"
-                className={styles.paginationArrow}
-                onClick={() =>
-                    setCurrentPage((page) => Math.max(page - 1, 1))
-                }
-                disabled={safeCurrentPage === 1}
-                aria-label="Previous page"
-                >
-                ←
-                </button>
+            <div className={styles.paginationPages}>
+              {Array.from({ length: totalPages }, (_, index) => {
+                const page = index + 1;
 
-                <div className={styles.paginationPages}>
-                {Array.from(
-                    { length: totalPages },
-                    (_, index) => {
-                    const page = index + 1;
-
-                    return (
-                        <button
-                        key={page}
-                        type="button"
-                        className={`${styles.paginationPage} ${
-                            safeCurrentPage === page
-                            ? styles.paginationPageActive
-                            : ""
-                        }`}
-                        onClick={() => goToPage(page)}
-                        aria-label={`Go to page ${page}`}
-                        aria-current={
-                            safeCurrentPage === page
-                            ? "page"
-                            : undefined
-                        }
-                        >
-                        {String(page).padStart(2, "0")}
-                        </button>
-                    );
+                return (
+                  <button
+                    key={page}
+                    type="button"
+                    className={`${styles.paginationPage} ${
+                      currentPage === page
+                        ? styles.paginationPageActive
+                        : ""
+                    }`}
+                    onClick={() => goToPage(page)}
+                    aria-label={t.goToPage.replace(
+                      "{page}",
+                      String(page)
+                    )}
+                    aria-current={
+                      currentPage === page ? "page" : undefined
                     }
-                )}
-                </div>
-
-                <button
-                type="button"
-                className={styles.paginationArrow}
-                onClick={() =>
-                    setCurrentPage((page) =>
-                    Math.min(page + 1, totalPages)
-                    )
-                }
-                disabled={safeCurrentPage === totalPages}
-                aria-label="Next page"
-                >
-                →
-                </button>
+                  >
+                    {String(page).padStart(2, "0")}
+                  </button>
+                );
+              })}
             </div>
-            )}
+
+            <button
+              type="button"
+              className={styles.paginationArrow}
+              onClick={() => goToPage(currentPage + 1)}
+              disabled={currentPage >= totalPages}
+              aria-label={t.nextPage}
+            >
+              →
+            </button>
+          </nav>
+        )}
       </section>
     </main>
   );

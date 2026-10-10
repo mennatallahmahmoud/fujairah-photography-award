@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -7,6 +8,10 @@ import {
 import Image from "next/image";
 import gsap from "gsap";
 import styles from "./AwardCategories.module.css";
+
+import { useLanguage } from "@/components/providers/LanguageProvider";
+import enMessages from "@/messages/en.json";
+import arMessages from "@/messages/ar.json";
 
 type AwardCategory = {
   id: string;
@@ -29,7 +34,7 @@ const categories: AwardCategory[] = [
     season: "SEASON 07",
     description:
       "A celebration of outstanding photographic vision, creativity, and storytelling from photographers around the world.",
-    image: "/images/1717513736.jpg",
+    image: "/Menna/fujairah-photography-award/images/1717513736.jpg",
     prizes: [
       { place: "GOLD", amount: "AED 25,000" },
       { place: "SILVER", amount: "AED 15,000" },
@@ -43,7 +48,7 @@ const categories: AwardCategory[] = [
     season: "SEASON 07",
     description:
       "A dedicated platform celebrating the talent, stories, and visual perspectives emerging from the United Arab Emirates.",
-    image: "/images/1715348939.jpg",
+    image: "/Menna/fujairah-photography-award/images/1715348939.jpg",
     prizes: [
       { place: "GOLD", amount: "AED 20,000" },
       { place: "SILVER", amount: "AED 12,000" },
@@ -57,7 +62,7 @@ const categories: AwardCategory[] = [
     season: "SEASON 07",
     description:
       "Bringing together photographers from across the world to share powerful perspectives and unforgettable visual stories.",
-    image: "/images/1715349048.jpg",
+    image: "/Menna/fujairah-photography-award/images/1715349048.jpg",
     prizes: [
       { place: "GOLD", amount: "AED 25,000" },
       { place: "SILVER", amount: "AED 15,000" },
@@ -67,19 +72,17 @@ const categories: AwardCategory[] = [
 ];
 
 export default function AwardCategories() {
+  const { locale } = useLanguage();
+  const isArabic = locale === "ar";
+
+  const messages = isArabic ? arMessages : enMessages;
+  const t = messages.homeCategories;
+
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  const desktopImageRefs = useRef<
-    HTMLDivElement[]
-  >([]);
-
-  const desktopInfoRefs = useRef<
-    HTMLElement[]
-  >([]);
-
-  const mobileCategoryRefs = useRef<
-    HTMLDivElement[]
-  >([]);
+  const desktopImageRefs = useRef<HTMLDivElement[]>([]);
+  const desktopInfoRefs = useRef<HTMLElement[]>([]);
+  const mobileCategoryRefs = useRef<HTMLDivElement[]>([]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -180,7 +183,7 @@ export default function AwardCategories() {
       <div className={styles.glow} />
 
       <div className={styles.backgroundText}>
-        CATEGORIES
+        {t.backgroundText}
       </div>
 
       {/* Heading */}
@@ -189,23 +192,20 @@ export default function AwardCategories() {
           <span className="mb-3 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ee6c4d] md:text-xs">
             <span className="h-px w-7 bg-[#ee6c4d]" />
 
-            Award Categories
+            {t.eyebrow}
           </span>
 
           <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-white md:text-4xl lg:text-5xl">
-            Where every image
+            {t.headingLine1}
             <br />
             <span className="text-[#ee6c4d]">
-              has a story.
+              {t.headingLine2}
             </span>
           </h2>
         </div>
 
         <p className="max-w-sm text-xs leading-6 text-[#ffffff52] md:text-sm md:leading-7">
-          Explore the award categories and discover
-          the different paths through which
-          photographers can share their vision with
-          the world.
+          {t.description}
         </p>
       </div>
 
@@ -217,8 +217,7 @@ export default function AwardCategories() {
               key={category.id}
               ref={(element) => {
                 if (element) {
-                  desktopImageRefs.current[index] =
-                    element;
+                  desktopImageRefs.current[index] = element;
                 }
               }}
               className="group relative h-[240px] overflow-hidden lg:h-[280px]"
@@ -258,8 +257,7 @@ export default function AwardCategories() {
               key={category.id}
               ref={(element) => {
                 if (element) {
-                  mobileCategoryRefs.current[index] =
-                    element;
+                  mobileCategoryRefs.current[index] = element;
                 }
               }}
               className="flex flex-col"
@@ -438,8 +436,7 @@ export default function AwardCategories() {
               key={category.id}
               ref={(element) => {
                 if (element) {
-                  desktopInfoRefs.current[index] =
-                    element;
+                  desktopInfoRefs.current[index] = element;
                 }
               }}
               className={`group relative flex min-h-[250px] w-[31%] flex-col rounded-[1.35rem] p-5 shadow-xl transition-transform duration-500 hover:-translate-y-2 sm:p-6 ${

@@ -540,7 +540,13 @@
   font-size: 18px;
   line-height: 1;
   margin-bottom: 4px;
+  display: inline-block;
+  transform: scaleX(-1);
   transition: transform 0.25s ease;
+}
+
+.backLink:hover .backArrow {
+  transform: scaleX(-1) translateX(3px);
 }
 
 .backLink:hover {
@@ -548,9 +554,6 @@
   gap: 17px;
 }
 
-.backLink:hover .backArrow {
-  transform: translateX(-3px);
-}
 
 /* =========================================================
    NOT FOUND
@@ -908,5 +911,313 @@
 
   .notFound {
     padding: 130px 20px 70px;
+  }
+}
+
+
+/* =========================================================
+   LOADING SKELETON
+   ========================================================= */
+
+.skeletonEyebrow,
+.skeletonHeaderTitle,
+.skeletonBreadcrumb,
+.skeletonImage,
+.skeletonDate,
+.skeletonTitle,
+.skeletonTitleShort,
+.skeletonDivider,
+.skeletonShare,
+.skeletonParagraph,
+.skeletonParagraphShort {
+  position: relative;
+  overflow: hidden;
+  background: rgba(143, 141, 150, 0.15);
+}
+
+.skeletonEyebrow::after,
+.skeletonHeaderTitle::after,
+.skeletonBreadcrumb::after,
+.skeletonImage::after,
+.skeletonDate::after,
+.skeletonTitle::after,
+.skeletonTitleShort::after,
+.skeletonDivider::after,
+.skeletonShare::after,
+.skeletonParagraph::after,
+.skeletonParagraphShort::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  animation: newsDetailsShimmer 1.5s infinite;
+}
+
+.skeletonEyebrow {
+  width: 190px;
+  height: 10px;
+  margin-bottom: 24px;
+}
+
+.skeletonHeaderTitle {
+  width: min(500px, 85%);
+  height: 72px;
+}
+
+.skeletonBreadcrumb {
+  width: 300px;
+  max-width: 90%;
+  height: 12px;
+  margin-top: 30px;
+}
+
+.skeletonImage {
+  width: 100%;
+  max-width: 555px;
+  aspect-ratio: 0.92 / 1;
+  border-radius: 24px;
+  background: rgba(25, 21, 79, 0.08);
+}
+
+.skeletonContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skeletonDate {
+  width: 220px;
+  height: 65px;
+}
+
+.skeletonTitle {
+  width: 100%;
+  height: 42px;
+  margin-top: 10px;
+}
+
+.skeletonTitleShort {
+  width: 72%;
+  height: 42px;
+}
+
+.skeletonDivider {
+  width: 100%;
+  height: 1px;
+  margin: 15px 0;
+}
+
+.skeletonShare {
+  width: 250px;
+  height: 35px;
+}
+
+.skeletonParagraph,
+.skeletonParagraphShort {
+  width: 100%;
+  height: 17px;
+  margin-bottom: 18px;
+}
+
+.skeletonParagraphShort {
+  width: 65%;
+}
+
+@keyframes newsDetailsShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.errorDescription {
+  max-width: 540px;
+  margin: -20px 0 30px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.8;
+}
+
+.retryButton {
+  margin-bottom: 25px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.retryButton:hover {
+  background: #ee6c4d;
+  border-color: #ee6c4d;
+  color: #19154f;
+}
+
+/* =========================================================
+   RTL — NEWS DETAILS
+   ========================================================= */
+
+[dir="rtl"] .page::before {
+  right: auto;
+  left: -500px;
+}
+
+[dir="rtl"] .page::after {
+  left: auto;
+  right: -440px;
+}
+
+[dir="rtl"] .headerPattern::before {
+  right: auto;
+  left: -310px;
+}
+
+[dir="rtl"] .headerPattern::after {
+  left: auto;
+  right: 8%;
+}
+
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .headerContent h1,
+[dir="rtl"] .breadcrumb,
+[dir="rtl"] .dateText,
+[dir="rtl"] .heroContent h2,
+[dir="rtl"] .share,
+[dir="rtl"] .storyContent,
+[dir="rtl"] .notFound {
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .headerContent h1 {
+  line-height: 1.15;
+}
+
+[dir="rtl"] .breadcrumb {
+  direction: rtl;
+  text-transform: none;
+}
+
+[dir="rtl"] .dateBlock {
+  flex-direction: row;
+}
+
+[dir="rtl"] .dateText {
+  text-align: right;
+}
+
+[dir="rtl"] .heroContent h2 {
+  text-align: right;
+  line-height: 1.45;
+}
+
+[dir="rtl"] .share {
+  flex-direction: row;
+}
+
+[dir="rtl"] .shareLabel {
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .storyContent {
+  text-align: right;
+  direction: rtl;
+}
+
+[dir="rtl"] .storyContent p {
+  line-height: 2.1;
+}
+
+[dir="rtl"] .storyContent .firstParagraph::first-letter {
+  float: none;
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+[dir="rtl"] .backLink {
+  flex-direction: row-reverse;
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .backArrow {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .backLink:hover .backArrow {
+  transform: scaleX(-1) translateX(-3px);
+}
+
+[dir="rtl"] .notFound {
+  align-items: flex-start;
+  text-align: right;
+}
+
+[dir="rtl"] .notFound > span,
+[dir="rtl"] .notFound a {
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .skeletonEyebrow::after,
+[dir="rtl"] .skeletonHeaderTitle::after,
+[dir="rtl"] .skeletonBreadcrumb::after,
+[dir="rtl"] .skeletonImage::after,
+[dir="rtl"] .skeletonDate::after,
+[dir="rtl"] .skeletonTitle::after,
+[dir="rtl"] .skeletonTitleShort::after,
+[dir="rtl"] .skeletonDivider::after,
+[dir="rtl"] .skeletonShare::after,
+[dir="rtl"] .skeletonParagraph::after,
+[dir="rtl"] .skeletonParagraphShort::after {
+  animation-name: newsDetailsShimmerRtl;
+}
+
+@keyframes newsDetailsShimmerRtl {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 900px) {
+  .skeletonImage {
+    max-width: 650px;
+    aspect-ratio: 1 / 0.95;
+  }
+}
+
+@media (max-width: 768px) {
+  [dir="rtl"] .headerPattern::before {
+    right: auto;
+    left: -260px;
+  }
+
+  [dir="rtl"] .headerPattern::after {
+    left: auto;
+    right: -90px;
+  }
+
+  .skeletonHeaderTitle {
+    height: 55px;
+  }
+
+  .skeletonImage {
+    max-width: none;
+  }
+
+  .skeletonTitle,
+  .skeletonTitleShort {
+    height: 32px;
   }
 }

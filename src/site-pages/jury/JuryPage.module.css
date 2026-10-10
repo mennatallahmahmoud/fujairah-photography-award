@@ -787,3 +787,298 @@
     font-size: 48px;
   }
 }
+
+/* =========================================================
+   JURY SKELETON
+   ========================================================= */
+
+.skeletonLine,
+.skeletonImage,
+.skeletonNumber {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(25, 21, 79, 0.07);
+  border-radius: 5px;
+}
+
+.skeletonLine::after,
+.skeletonImage::after,
+.skeletonNumber::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.8) 50%,
+    transparent 100%
+  );
+  animation: jurySkeletonShimmer 1.6s ease-in-out infinite;
+}
+
+[dir="rtl"] .skeletonLine::after,
+[dir="rtl"] .skeletonImage::after,
+[dir="rtl"] .skeletonNumber::after {
+  animation-name: jurySkeletonShimmerRtl;
+}
+
+.skeletonNumber {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  left: 5%;
+  width: 110px;
+  height: 100px;
+  background: rgba(25, 21, 79, 0.06);
+}
+
+.skeletonImage {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.skeletonSeason {
+  width: 115px;
+  height: 12px;
+  margin-bottom: 20px;
+}
+
+.skeletonName {
+  width: 85%;
+  height: 54px;
+  margin-bottom: 14px;
+}
+
+.skeletonRole {
+  width: 65%;
+  height: 14px;
+  margin-bottom: 24px;
+}
+
+.skeletonCountry {
+  width: 42%;
+  height: 14px;
+}
+
+.skeletonBio {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skeletonBio .skeletonLine {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+}
+
+.skeletonBio .skeletonLine:nth-child(2) {
+  width: 94%;
+}
+
+.skeletonBio .skeletonLine:nth-child(3) {
+  width: 88%;
+}
+
+.skeletonBio .skeletonShort {
+  width: 55%;
+}
+
+.memberImagePlaceholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(25, 21, 79, 0.35);
+  background: #e9e6df;
+  border-radius: 50%;
+}
+
+/* =========================================================
+   JURY ERROR AND EMPTY STATES
+   ========================================================= */
+
+.juryMessage {
+  position: relative;
+  z-index: 1;
+  padding: 65px 20px;
+  text-align: center;
+  color: #19154f;
+}
+
+.juryMessage p {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.juryMessage button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid #19154f;
+  background: #19154f;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.juryMessage button:hover {
+  background: transparent;
+  color: #19154f;
+}
+
+/* =========================================================
+   RTL DIRECTION FIXES
+   ========================================================= */
+
+[dir="rtl"] .page::before {
+  right: auto;
+  left: -470px;
+}
+
+[dir="rtl"] .page::after {
+  left: auto;
+  right: -430px;
+}
+
+[dir="rtl"] .headerPattern::before {
+  right: auto;
+  left: -310px;
+}
+
+[dir="rtl"] .headerPattern::after {
+  left: auto;
+  right: 8%;
+}
+
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .memberSeason {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .breadcrumb {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .sectionHeading span,
+[dir="rtl"] .sectionHeading h2,
+[dir="rtl"] .memberContent h3,
+[dir="rtl"] .memberRole,
+[dir="rtl"] .country,
+[dir="rtl"] .memberFooter {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .memberNumber,
+[dir="rtl"] .skeletonNumber {
+  left: auto;
+  right: 5%;
+}
+
+[dir="rtl"] .memberContent {
+  text-align: right;
+}
+
+[dir="rtl"] .memberSeason {
+  justify-content: flex-start;
+}
+
+[dir="rtl"] .country {
+  text-transform: none;
+}
+
+[dir="rtl"] .memberBio {
+  text-align: right;
+}
+
+[dir="rtl"] .skeletonBio .skeletonLine {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* =========================================================
+   RESPONSIVE SKELETON AND RTL
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .skeletonName {
+    height: 42px;
+  }
+
+  [dir="rtl"] .member.reverse .memberImageWrap,
+  [dir="rtl"] .member.reverse .memberContent {
+    order: initial;
+  }
+}
+
+@media (max-width: 768px) {
+  [dir="rtl"] .headerPattern::before {
+    right: auto;
+    left: -260px;
+  }
+
+  [dir="rtl"] .headerPattern::after {
+    left: auto;
+    right: -90px;
+  }
+
+  .skeletonNumber {
+    width: 65px;
+    height: 60px;
+  }
+
+  .skeletonName {
+    height: 36px;
+  }
+
+  .skeletonSeason {
+    margin-bottom: 18px;
+  }
+
+  [dir="rtl"] .memberContent {
+    text-align: right;
+  }
+}
+
+@media (max-width: 480px) {
+  [dir="rtl"] .headerPattern::before {
+    right: auto;
+    left: -260px;
+  }
+}
+
+/* =========================================================
+   SKELETON ANIMATIONS
+   ========================================================= */
+
+@keyframes jurySkeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes jurySkeletonShimmerRtl {
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonLine::after,
+  .skeletonImage::after,
+  .skeletonNumber::after {
+    animation: none;
+  }
+}

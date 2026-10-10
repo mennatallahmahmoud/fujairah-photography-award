@@ -1069,3 +1069,233 @@
     font-size: 15px;
   }
 }
+
+
+/* =========================================================
+   SPONSORS SKELETON
+   ========================================================= */
+
+.skeletonCard {
+  pointer-events: none;
+  animation: none;
+}
+
+.skeletonLogo {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: rgba(25, 21, 79, 0.045);
+}
+
+.skeletonLogo span,
+.skeletonLabel,
+.skeletonName,
+.skeletonArrow {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: rgba(25, 21, 79, 0.09);
+}
+
+.skeletonLogo span {
+  width: 65%;
+  height: 85px;
+  margin: 65px auto 0;
+  border-radius: 12px;
+}
+
+.skeletonFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 23px 24px 24px;
+  border-top: 1px solid rgba(25, 21, 79, 0.08);
+  background: #fff;
+}
+
+.skeletonInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeletonLabel {
+  width: 65px;
+  height: 8px;
+}
+
+.skeletonName {
+  width: 75%;
+  max-width: 180px;
+  height: 17px;
+}
+
+.skeletonArrow {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.skeletonLogo span::after,
+.skeletonLabel::after,
+.skeletonName::after,
+.skeletonArrow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+  animation: sponsorShimmer 1.5s infinite;
+}
+
+@keyframes sponsorShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* =========================================================
+   ERROR RETRY BUTTON
+   ========================================================= */
+
+.retryButton {
+  margin-top: 24px;
+  padding: 12px 22px;
+  border: 1px solid rgba(25, 21, 79, 0.2);
+  background: transparent;
+  color: #19154f;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.retryButton:hover {
+  background: #ee6c4d;
+  border-color: #ee6c4d;
+  color: #19154f;
+}
+
+/* =========================================================
+   RTL — SPONSORS
+   ========================================================= */
+
+[dir="rtl"] .page::before {
+  right: auto;
+  left: -470px;
+}
+
+[dir="rtl"] .page::after {
+  left: auto;
+  right: -430px;
+}
+
+[dir="rtl"] .headerPattern::before {
+  right: auto;
+  left: -310px;
+}
+
+[dir="rtl"] .headerPattern::after {
+  left: auto;
+  right: 8%;
+}
+
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .headerContent h1,
+[dir="rtl"] .breadcrumb,
+[dir="rtl"] .sectionHeading,
+[dir="rtl"] .sponsorInfo,
+[dir="rtl"] .emptyState {
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .breadcrumb {
+  direction: rtl;
+  text-transform: none;
+}
+
+[dir="rtl"] .sponsorFooter {
+  direction: rtl;
+}
+
+[dir="rtl"] .sponsorInfo {
+  text-align: right;
+}
+
+[dir="rtl"] .sponsorArrow {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .sponsorCard:hover .sponsorArrow {
+  transform: scaleX(-1) translateY(-2px);
+}
+
+[dir="rtl"] .pagination {
+  direction: rtl;
+}
+
+[dir="rtl"] .pagination .paginationArrow{
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .retryButton {
+  letter-spacing: normal;
+}
+
+[dir="rtl"] .skeletonLogo span::after,
+[dir="rtl"] .skeletonLabel::after,
+[dir="rtl"] .skeletonName::after,
+[dir="rtl"] .skeletonArrow::after {
+  animation-name: sponsorShimmerRtl;
+}
+
+@keyframes sponsorShimmerRtl {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 1050px) {
+  .skeletonLogo {
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .skeletonLogo {
+    height: 250px;
+  }
+
+  .skeletonFooter {
+    padding: 21px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skeletonLogo {
+    height: 225px;
+  }
+
+  .skeletonFooter {
+    padding: 19px 17px;
+  }
+
+  .skeletonArrow {
+    width: 34px;
+    height: 34px;
+  }
+}

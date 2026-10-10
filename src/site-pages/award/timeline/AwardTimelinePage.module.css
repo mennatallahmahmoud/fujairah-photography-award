@@ -684,3 +684,397 @@
   }
 
 }
+
+
+/* =========================================================
+   TIMELINE SKELETON
+   ========================================================= */
+
+.skeletonBlock,
+.skeletonLine {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(25, 21, 79, 0.07);
+  border-radius: 5px;
+}
+
+.skeletonBlock::after,
+.skeletonLine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.85) 50%,
+    transparent 100%
+  );
+  animation: timelineSkeletonShimmer 1.6s ease-in-out infinite;
+}
+
+[dir="rtl"] .skeletonBlock::after,
+[dir="rtl"] .skeletonLine::after {
+  animation-name: timelineSkeletonShimmerRtl;
+}
+
+.milestoneSkeleton .milestoneNumber {
+  align-items: center;
+}
+
+.milestoneSkeleton .skeletonBlock {
+  border-radius: 4px;
+}
+
+.skeletonMonth {
+  width: 82%;
+  height: clamp(68px, 7vw, 108px);
+  margin-top: 8px;
+}
+
+.skeletonDay {
+  width: 34px;
+  height: 10px;
+  margin-bottom: 8px;
+}
+
+.skeletonYear {
+  width: 65px;
+  height: 14px;
+  margin-top: 14px;
+}
+
+.skeletonLabel {
+  width: min(190px, 65%);
+  height: 12px;
+  margin-bottom: 22px;
+}
+
+.skeletonTitle {
+  width: 82%;
+  height: clamp(35px, 4vw, 58px);
+  margin-bottom: 10px;
+}
+
+.skeletonTitleShort {
+  width: 55%;
+  height: clamp(35px, 4vw, 58px);
+}
+
+.milestoneReverse .skeletonTitle,
+.milestoneReverse .skeletonTitleShort {
+  margin-inline-start: auto;
+}
+
+.introSkeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+.introSkeleton .skeletonLine {
+  width: min(850px, 95%);
+  height: clamp(30px, 3.4vw, 52px);
+  border-radius: 5px;
+}
+
+.introSkeleton .skeletonLine:nth-child(2) {
+  width: min(720px, 82%);
+}
+
+.introSkeleton .skeletonLine:nth-child(3) {
+  width: min(900px, 90%);
+}
+
+/* =========================================================
+   TIMELINE ERROR
+   ========================================================= */
+
+.timelineError {
+  position: relative;
+  z-index: 1;
+  padding: 65px 20px;
+  text-align: center;
+  color: #19154f;
+}
+
+.timelineError p {
+  margin: 0 0 22px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.timelineError button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid #19154f;
+  background: #19154f;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.timelineError button:hover {
+  background: transparent;
+  color: #19154f;
+}
+
+/* =========================================================
+   SKELETON ANIMATIONS
+   ========================================================= */
+
+@keyframes timelineSkeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes timelineSkeletonShimmerRtl {
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE SKELETON
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .skeletonMonth {
+    height: 75px;
+  }
+
+  .skeletonLabel {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .milestoneSkeleton,
+  .milestoneSkeleton.milestoneReverse {
+    min-height: auto;
+    padding: 55px 0;
+  }
+
+  .milestoneSkeleton .milestoneNumber {
+    align-items: flex-start;
+    padding-top: 6px;
+  }
+
+  .milestoneSkeleton .milestoneDate {
+    min-height: 125px;
+  }
+
+  .skeletonMonth {
+    width: 82%;
+    height: 70px;
+  }
+
+  .skeletonDay {
+    width: 30px;
+    height: 9px;
+  }
+
+  .skeletonYear {
+    width: 55px;
+    height: 10px;
+    margin-top: 8px;
+  }
+
+  .milestoneSkeleton .milestoneContent {
+    padding-top: 35px;
+  }
+
+  .skeletonLabel {
+    width: 145px;
+    height: 9px;
+    margin-bottom: 15px;
+  }
+
+  .skeletonTitle,
+  .skeletonTitleShort {
+    height: 38px;
+  }
+
+  .introSkeleton .skeletonLine {
+    height: 35px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonBlock::after,
+  .skeletonLine::after {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   RTL DIRECTION FIXES
+   ========================================================= */
+
+[dir="rtl"] .page::before {
+  right: auto;
+  left: -470px;
+}
+
+[dir="rtl"] .page::after {
+  left: auto;
+  right: -430px;
+}
+
+[dir="rtl"] .headerPattern::before {
+  right: auto;
+  left: -310px;
+}
+
+[dir="rtl"] .headerPattern::after {
+  left: auto;
+  right: 8%;
+}
+
+[dir="rtl"] .eyebrow {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .breadcrumb {
+  letter-spacing: 0;
+}
+
+/* Milestone spacing and separators */
+[dir="rtl"] .milestoneDate {
+  padding-right: 0;
+  padding-left: 70px;
+  border-right: 0;
+  border-left: 1px solid rgba(25, 21, 79, 0.13);
+}
+
+[dir="rtl"] .milestoneContent {
+  padding-left: 0;
+  padding-right: 100px;
+}
+
+[dir="rtl"] .milestoneReverse .milestoneDate {
+  padding-left: 0;
+  padding-right: 70px;
+  border-left: 0;
+  border-right: 1px solid rgba(25, 21, 79, 0.13);
+}
+
+[dir="rtl"] .milestoneReverse .milestoneContent {
+  padding-right: 0;
+  padding-left: 100px;
+}
+
+[dir="rtl"] .milestoneReverse .milestoneNumber {
+  text-align: left;
+}
+
+[dir="rtl"] .month,
+[dir="rtl"] .day,
+[dir="rtl"] .year,
+[dir="rtl"] .milestoneLabel,
+[dir="rtl"] .milestoneContent h2 {
+  letter-spacing: 0;
+}
+
+/* Skeleton direction */
+[dir="rtl"] .introSkeleton {
+  align-items: flex-end;
+}
+
+[dir="rtl"] .milestoneReverse .skeletonTitle,
+[dir="rtl"] .milestoneReverse .skeletonTitleShort {
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+
+/* =========================================================
+   RTL RESPONSIVE FIXES
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  [dir="rtl"] .milestoneDate {
+    padding-left: 45px;
+    padding-right: 0;
+  }
+
+  [dir="rtl"] .milestoneReverse .milestoneDate {
+    padding-left: 0;
+    padding-right: 45px;
+  }
+
+  [dir="rtl"] .milestoneContent {
+    padding-left: 0;
+    padding-right: 55px;
+  }
+
+  [dir="rtl"] .milestoneReverse .milestoneContent {
+    padding-right: 0;
+    padding-left: 55px;
+  }
+}
+
+@media (max-width: 768px) {
+  [dir="rtl"] .headerPattern::before {
+    right: auto;
+    left: -260px;
+  }
+
+  [dir="rtl"] .headerPattern::after {
+    left: auto;
+    right: -90px;
+  }
+
+  [dir="rtl"] .milestone,
+  [dir="rtl"] .milestoneReverse {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  [dir="rtl"] .milestoneNumber,
+  [dir="rtl"] .milestoneReverse .milestoneNumber {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  [dir="rtl"] .milestoneDate,
+  [dir="rtl"] .milestoneReverse .milestoneDate {
+    grid-column: 2;
+    grid-row: 1;
+    padding-left: 0;
+    padding-right: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  [dir="rtl"] .milestoneContent,
+  [dir="rtl"] .milestoneReverse .milestoneContent {
+    grid-column: 2;
+    grid-row: 2;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 35px;
+  }
+
+  [dir="rtl"] .introSkeleton {
+    align-items: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  [dir="rtl"] .headerPattern::before {
+    left: -260px;
+    right: auto;
+  }
+}

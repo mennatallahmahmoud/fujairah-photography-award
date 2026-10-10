@@ -11,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 import { getWorkshopById } from "./workshopsData";
 import styles from "../RegisterEventPage.module.css";
@@ -22,6 +23,10 @@ type WorkshopParticipationPageProps = {
 export default function WorkshopParticipationPage({
   workshopId,
 }: WorkshopParticipationPageProps) {
+  const t = useTranslations(
+    "events.workshops.participation"
+  );
+
   const [submitted, setSubmitted] = useState(false);
 
   const workshop = getWorkshopById(workshopId);
@@ -55,16 +60,16 @@ export default function WorkshopParticipationPage({
     return (
       <main className={styles.page}>
         <section className={styles.emptyState}>
-          <span>WORKSHOP NOT FOUND</span>
+          <span>{t("notFoundLabel")}</span>
 
           <h1>
-            Participation is
+            {t("notFoundTitle")}
             <br />
-            unavailable.
+            {t("notFoundDescription")}
           </h1>
 
           <Link href="/events/workshops">
-            <span>BACK TO WORKSHOPS</span>
+            <span>{t("backToWorkshops")}</span>
 
             <ArrowRight
               size={16}
@@ -89,17 +94,17 @@ export default function WorkshopParticipationPage({
           <div className={styles.headerContent}>
             <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
-              <span>BE PART OF THE EXPERIENCE</span>
+              <span>{t("eyebrow")}</span>
             </div>
 
-            <h1>Participate</h1>
+            <h1>{t("pageTitle")}</h1>
 
             <div className={styles.breadcrumb}>
-              <Link href="/">Home</Link>
+              <Link href="/">{t("home")}</Link>
               <span>/</span>
 
               <Link href="/events/workshops">
-                Workshops
+                {t("workshops")}
               </Link>
 
               <span>/</span>
@@ -112,7 +117,7 @@ export default function WorkshopParticipationPage({
 
               <span>/</span>
 
-              <span>Participate</span>
+              <span>{t("pageTitle")}</span>
             </div>
           </div>
         </div>
@@ -160,7 +165,7 @@ export default function WorkshopParticipationPage({
                   </div>
 
                   <div className={styles.metaContent}>
-                    <span>START DATE</span>
+                    <span>{t("startDate")}</span>
 
                     <strong>
                       {workshop.startDate}
@@ -179,7 +184,7 @@ export default function WorkshopParticipationPage({
                   </div>
 
                   <div className={styles.metaContent}>
-                    <span>END DATE</span>
+                    <span>{t("endDate")}</span>
 
                     <strong>
                       {workshop.endDate}
@@ -198,7 +203,7 @@ export default function WorkshopParticipationPage({
                   </div>
 
                   <div className={styles.metaContent}>
-                    <span>LOCATION</span>
+                    <span>{t("location")}</span>
 
                     <strong>
                       {workshop.location}
@@ -217,7 +222,7 @@ export default function WorkshopParticipationPage({
                   </div>
 
                   <div className={styles.metaContent}>
-                    <span>PARTICIPATION</span>
+                    <span>{t("participation")}</span>
 
                     <strong>
                       {workshop.participation}
@@ -236,13 +241,12 @@ export default function WorkshopParticipationPage({
             {!submitted ? (
               <div className={styles.formWrapper}>
                 <div className={styles.formHeader}>
-                  <p>YOUR DETAILS</p>
+                  <p>{t("yourDetails")}</p>
 
-                  <h2>Participation Form</h2>
+                  <h2>{t("formTitle")}</h2>
 
                   <span>
-                    Please complete the information below to
-                    confirm your participation.
+                    {t("formDescription")}
                   </span>
                 </div>
 
@@ -255,7 +259,7 @@ export default function WorkshopParticipationPage({
 
                     <div className={styles.field}>
                       <label htmlFor="fullName">
-                        Full Name
+                        {t("fullName")}
                         <span>*</span>
                       </label>
 
@@ -269,7 +273,9 @@ export default function WorkshopParticipationPage({
                             event.target.value
                           )
                         }
-                        placeholder="Enter your full name"
+                        placeholder={t(
+                          "fullNamePlaceholder"
+                        )}
                         required
                       />
                     </div>
@@ -278,7 +284,7 @@ export default function WorkshopParticipationPage({
 
                     <div className={styles.field}>
                       <label htmlFor="email">
-                        Email Address
+                        {t("email")}
                         <span>*</span>
                       </label>
 
@@ -292,7 +298,9 @@ export default function WorkshopParticipationPage({
                             event.target.value
                           )
                         }
-                        placeholder="Enter your email address"
+                        placeholder={t(
+                          "emailPlaceholder"
+                        )}
                         required
                       />
                     </div>
@@ -301,7 +309,7 @@ export default function WorkshopParticipationPage({
 
                     <div className={styles.field}>
                       <label htmlFor="mobile">
-                        Mobile Number
+                        {t("mobile")}
                         <span>*</span>
                       </label>
 
@@ -315,7 +323,9 @@ export default function WorkshopParticipationPage({
                             event.target.value
                           )
                         }
-                        placeholder="Enter your mobile number"
+                        placeholder={t(
+                          "mobilePlaceholder"
+                        )}
                         required
                       />
                     </div>
@@ -324,7 +334,7 @@ export default function WorkshopParticipationPage({
 
                     <div className={styles.field}>
                       <label htmlFor="nationality">
-                        Nationality
+                        {t("nationality")}
                         <span>*</span>
                       </label>
 
@@ -341,39 +351,41 @@ export default function WorkshopParticipationPage({
                           required
                         >
                           <option value="">
-                            Select nationality
+                            {t("selectNationality")}
                           </option>
 
                           <option value="uae">
-                            United Arab Emirates
+                            {t("nationalities.uae")}
                           </option>
 
                           <option value="egypt">
-                            Egypt
+                            {t("nationalities.egypt")}
                           </option>
 
                           <option value="saudi-arabia">
-                            Saudi Arabia
+                            {t(
+                              "nationalities.saudiArabia"
+                            )}
                           </option>
 
                           <option value="kuwait">
-                            Kuwait
+                            {t("nationalities.kuwait")}
                           </option>
 
                           <option value="qatar">
-                            Qatar
+                            {t("nationalities.qatar")}
                           </option>
 
                           <option value="bahrain">
-                            Bahrain
+                            {t("nationalities.bahrain")}
                           </option>
 
                           <option value="oman">
-                            Oman
+                            {t("nationalities.oman")}
                           </option>
 
                           <option value="other">
-                            Other
+                            {t("nationalities.other")}
                           </option>
                         </select>
 
@@ -399,18 +411,17 @@ export default function WorkshopParticipationPage({
 
                       <div className={styles.captchaContent}>
                         <span>
-                          VERIFY YOUR PARTICIPATION
+                          {t("captchaTitle")}
                         </span>
 
                         <small>
-                          CAPTCHA verification will be connected
-                          before the form is submitted.
+                          {t("captchaDescription")}
                         </small>
                       </div>
 
                       <div className={styles.captchaBrand}>
-                        <span>CAPTCHA</span>
-                        <small>SECURE</small>
+                        <span>{t("captcha")}</span>
+                        <small>{t("secure")}</small>
                       </div>
                     </div>
                   </div>
@@ -440,8 +451,7 @@ export default function WorkshopParticipationPage({
                     </span>
 
                     <span className={styles.termsText}>
-                      I agree to the workshop participation
-                      terms and conditions.
+                      {t("terms")}
                     </span>
                   </label>
 
@@ -454,7 +464,7 @@ export default function WorkshopParticipationPage({
                     <span className={styles.topKey} />
 
                     <span className={styles.text}>
-                      PARTICIPATE
+                      {t("submit")}
                     </span>
 
                     <span className={styles.bottomKey1} />
@@ -473,20 +483,19 @@ export default function WorkshopParticipationPage({
                 </div>
 
                 <span className={styles.successEyebrow}>
-                  PARTICIPATION CONFIRMED
+                  {t("successEyebrow")}
                 </span>
 
                 <h2>
-                  You&apos;re
+                  {t("successTitle")}
                   <br />
-                  <span>Confirmed.</span>
+                  <span>
+                    {t("successTitleHighlight")}
+                  </span>
                 </h2>
 
                 <p>
-                  Your participation has been successfully
-                  confirmed. A confirmation message with your
-                  participation details and QR code will be
-                  sent to your mobile number.
+                  {t("successDescription")}
                 </p>
 
                 <div
@@ -494,7 +503,7 @@ export default function WorkshopParticipationPage({
                     styles.registrationReference
                   }
                 >
-                  <span>PARTICIPATION NUMBER</span>
+                  <span>{t("referenceLabel")}</span>
 
                   <strong>
                     FPA-2026-00124
@@ -503,19 +512,19 @@ export default function WorkshopParticipationPage({
 
                 <div className={styles.qrPlaceholder}>
                   <div className={styles.qrInner}>
-                    QR
+                    {t("qrPlaceholder")}
                   </div>
 
-                  <span>
-                    YOUR PARTICIPATION QR CODE
-                  </span>
+                  <span>{t("qrLabel")}</span>
                 </div>
 
                 <Link
                   href="/events/workshops"
                   className={styles.backToEvents}
                 >
-                  <span>BACK TO WORKSHOPS</span>
+                  <span>
+                    {t("backToWorkshopsButton")}
+                  </span>
 
                   <ArrowRight
                     size={16}
