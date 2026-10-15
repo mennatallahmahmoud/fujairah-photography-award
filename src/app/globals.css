@@ -109,3 +109,7 @@ body::-webkit-scrollbar {
     display: none;
   }
 }
+
+.dashboard-content {
+  padding-top: 116px;
+}

@@ -44,6 +44,11 @@ export default function NewsDetailsPage({
       setError(false);
       setNews(null);
 
+      if (!newsId.trim()) {
+        setIsLoading(false);
+        return;
+      }
+
       try {
         const result = await getNewsById(newsId, locale);
 
@@ -183,7 +188,10 @@ export default function NewsDetailsPage({
 
   if (isLoading) {
     return (
-      <main className={styles.page} dir={locale === "ar" ? "rtl" : "ltr"}>
+      <main
+        className={styles.page}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+      >
         <section className={styles.pageHeader}>
           <div className={styles.headerPattern} />
           <div className={styles.headerInner}>
@@ -218,7 +226,10 @@ export default function NewsDetailsPage({
 
   if (error || !news) {
     return (
-      <main className={styles.page} dir={locale === "ar" ? "rtl" : "ltr"}>
+      <main
+        className={styles.page}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+      >
         <section className={styles.notFound}>
           <span>
             {error ? t.loadErrorEyebrow : t.notFoundEyebrow}
@@ -229,7 +240,9 @@ export default function NewsDetailsPage({
           </h1>
 
           <p className={styles.errorDescription}>
-            {error ? t.loadErrorDescription : t.notFoundDescription}
+            {error
+              ? t.loadErrorDescription
+              : t.notFoundDescription}
           </p>
 
           {error && (
@@ -251,7 +264,10 @@ export default function NewsDetailsPage({
   }
 
   return (
-    <main className={styles.page} dir={locale === "ar" ? "rtl" : "ltr"}>
+    <main
+      className={styles.page}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+    >
       <section className={styles.pageHeader}>
         <div className={styles.headerPattern} />
 

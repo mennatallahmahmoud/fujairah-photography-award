@@ -1,23 +1,22 @@
-
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CalendarDays,
-  ChevronDown,
   Search,
   ArrowUpRight,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getEvents, type EventItem } from "@/services/events";
+import {
+  getEvents,
+  type EventItem,
+  type EventsPagination,
+} from "@/services/events";
 import { BASE_URL } from "@/services/api";
 import styles from "../EventsPage.module.css";
-
-const PAGE_SIZE = 4;
-
 
 function getImageUrl(image: string): string {
   if (/^https?:\/\//i.test(image)) {
@@ -27,20 +26,29 @@ function getImageUrl(image: string): string {
   return `${BASE_URL.replace(/\/+$/, "")}/${image.replace(/^\/+/, "")}`;
 }
 
+const initialPagination: EventsPagination = {
+  current_page: 1,
+  from: null,
+  last_page: 1,
+  per_page: 0,
+  to: null,
+  total: 0,
+};
+
 export default function WorkshopsPage() {
   const locale = useLocale();
   const t = useTranslations("events.workshops");
 
   const [workshops, setWorkshops] = useState<EventItem[]>([]);
+  const [pagination, setPagination] =
+    useState<EventsPagination>(initialPagination);
+
   const [isLoading, setIsLoading] = useState(true);
   const [apiError, setApiError] = useState(false);
 
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("2026 / 2027");
-  const [isYearOpen, setIsYearOpen] = useState(false);
+  const [submittedSearch, setSubmittedSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-
-  const filterRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -50,19 +58,23 @@ export default function WorkshopsPage() {
         setIsLoading(true);
         setApiError(false);
 
-        const data = await getEvents(
+        const result = await getEvents(
           locale === "ar" ? "ar" : "en",
           "workshop",
+          currentPage,
+          submittedSearch,
         );
 
         if (isMounted) {
-          setWorkshops(data);
+          setWorkshops(result.data);
+          setPagination(result.meta);
         }
       } catch (error) {
         console.error("Failed to fetch workshops:", error);
 
         if (isMounted) {
           setWorkshops([]);
+          setPagination(initialPagination);
           setApiError(true);
         }
       } finally {
@@ -77,93 +89,36 @@ export default function WorkshopsPage() {
     return () => {
       isMounted = false;
     };
-  }, [locale]);
-
-  useEffect(() => {
-    const handlePointerDown = (event: PointerEvent) => {
-      if (
-        filterRef.current &&
-        !filterRef.current.contains(event.target as Node)
-      ) {
-        setIsYearOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsYearOpen(false);
-      }
-    };
-
-    document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
-
-  const normalizedSearch = search.trim().toLocaleLowerCase(
-    locale === "ar" ? "ar" : "en",
-  );
-
-  const filteredWorkshops = workshops.filter((workshop) => {
-    const matchesSearch = (workshop.title ?? "")
-      .toLocaleLowerCase(locale === "ar" ? "ar" : "en")
-      .includes(normalizedSearch);
-
-    const workshopYear = workshop.dateFrom
-      ? new Date(workshop.dateFrom).getFullYear()
-      : null;
-
-    const matchesYear =
-      filter === "2026 / 2027"
-        ? workshopYear === null ||
-          workshopYear === 2026 ||
-          workshopYear === 2027
-        : workshopYear === Number(filter);
-
-    return matchesSearch && matchesYear;
-  });
-
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredWorkshops.length / PAGE_SIZE),
-  );
-
-  const safeCurrentPage = Math.min(currentPage, totalPages);
-
-  const paginatedWorkshops = filteredWorkshops.slice(
-    (safeCurrentPage - 1) * PAGE_SIZE,
-    safeCurrentPage * PAGE_SIZE,
-  );
+  }, [locale, currentPage, submittedSearch]);
 
   // Upcoming classification is not provided by the current API.
   const upcomingWorkshops: EventItem[] = [];
-  const currentWorkshops = paginatedWorkshops;
+  const currentWorkshops = workshops;
 
-  const handleSearchChange = (value: string) => {
-    setSearch(value);
+  const handleSearch = () => {
     setCurrentPage(1);
-  };
+    setSubmittedSearch(search.trim());
 
-  const handleFilterChange = (value: string) => {
-    setFilter(value);
-    setCurrentPage(1);
-    setIsYearOpen(false);
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
 
   const goToPage = (page: number) => {
-    if (page < 1 || page > totalPages) return;
+    if (page < 1 || page > pagination.last_page) return;
 
     setCurrentPage(page);
 
-    const section = document.querySelector(`.${styles.eventsSection}`);
+    const section = document.querySelector(
+      `.${styles.eventsSection}`,
+    );
 
     if (section) {
       const top =
-        window.scrollY + section.getBoundingClientRect().top - 40;
+        window.scrollY +
+        section.getBoundingClientRect().top -
+        40;
 
       window.scrollTo({
         top,
@@ -198,7 +153,7 @@ export default function WorkshopsPage() {
 
       {/* WORKSHOPS */}
       <section className={styles.eventsSection}>
-        {/* FILTERS */}
+        {/* SEARCH */}
         <div className={styles.filters}>
           <div className={styles.filterField}>
             <Search
@@ -210,72 +165,21 @@ export default function WorkshopsPage() {
             <input
               type="search"
               value={search}
-              onChange={(event) => handleSearchChange(event.target.value)}
+              onChange={(event) => setSearch(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  handleSearch();
+                }
+              }}
               placeholder={t("searchPlaceholder")}
               aria-label={t("searchPlaceholder")}
             />
           </div>
 
-          <div className={styles.customSelect} ref={filterRef}>
-            <button
-              type="button"
-              className={styles.selectTrigger}
-              onClick={() => setIsYearOpen((open) => !open)}
-              aria-haspopup="listbox"
-              aria-expanded={isYearOpen}
-              aria-label={t("filterByYear")}
-            >
-              <CalendarDays
-                className={styles.calendarIcon}
-                size={17}
-                strokeWidth={1.4}
-              />
-
-              <span>{filter}</span>
-
-              <ChevronDown
-                className={`${styles.selectArrow} ${
-                  isYearOpen ? styles.selectArrowOpen : ""
-                }`}
-                size={16}
-                strokeWidth={1.4}
-              />
-            </button>
-
-            {isYearOpen && (
-              <div
-                className={styles.selectMenu}
-                role="listbox"
-                aria-label={t("filterByYear")}
-              >
-                <button
-                  type="button"
-                  className={`${styles.selectOption} ${
-                    filter === "2026 / 2027"
-                      ? styles.selectOptionActive
-                      : ""
-                  }`}
-                  onClick={() => handleFilterChange("2026 / 2027")}
-                  role="option"
-                  aria-selected={filter === "2026 / 2027"}
-                >
-                  2026 / 2027
-                </button>
-              </div>
-            )}
-          </div>
-
           <button
             type="button"
             className={styles.searchButton}
-            onClick={() => {
-              setCurrentPage(1);
-
-              window.scrollTo({
-                top: 0,
-                behavior: "smooth",
-              });
-            }}
+            onClick={handleSearch}
           >
             <span>{t("search")}</span>
 
@@ -287,7 +191,10 @@ export default function WorkshopsPage() {
 
         {/* UPCOMING */}
         <section className={styles.eventsGroup}>
-          <div className={styles.sectionHeading} dir={locale === "ar" ? "rtl" : "ltr"}>
+          <div
+            className={styles.sectionHeading}
+            dir={locale === "ar" ? "rtl" : "ltr"}
+          >
             <span>
               {locale === "ar" ? t("sectionTitle") : t("upcoming")}
             </span>
@@ -305,7 +212,6 @@ export default function WorkshopsPage() {
                 <WorkshopCard
                   key={workshop.id}
                   workshop={workshop}
-                  locale={locale}
                 />
               ))}
             </div>
@@ -323,7 +229,10 @@ export default function WorkshopsPage() {
 
         {/* CURRENT */}
         <section className={styles.eventsGroup}>
-          <div className={styles.sectionHeading} dir={locale === "ar" ? "rtl" : "ltr"}>
+          <div
+            className={styles.sectionHeading}
+            dir={locale === "ar" ? "rtl" : "ltr"}
+          >
             <span>
               {locale === "ar" ? t("sectionTitle") : t("current")}
             </span>
@@ -351,7 +260,6 @@ export default function WorkshopsPage() {
                 <WorkshopCard
                   key={workshop.id}
                   workshop={workshop}
-                  locale={locale}
                 />
               ))}
             </div>
@@ -362,69 +270,76 @@ export default function WorkshopsPage() {
               </div>
 
               <span>
-                {workshops.length === 0
-                  ? t("emptyEyebrow")
-                  : t("noResultsTitle")}
+                {submittedSearch
+                  ? t("noResultsTitle")
+                  : t("emptyEyebrow")}
               </span>
 
               <p>
-                {workshops.length === 0
-                  ? t("emptyTitle")
-                  : t("noResultsDescription")}
+                {submittedSearch
+                  ? t("noResultsDescription")
+                  : t("emptyTitle")}
               </p>
 
-              {workshops.length === 0 && (
+              {!submittedSearch && (
                 <p>{t("emptyDescription")}</p>
               )}
             </div>
           )}
         </section>
 
-        {/* PAGINATION */}
+        {/* API PAGINATION */}
         {!isLoading &&
           !apiError &&
-          filteredWorkshops.length > 0 && (
+          pagination.total > 0 && (
             <div className={styles.pagination}>
               <button
                 type="button"
                 className={styles.paginationArrow}
-                onClick={() => goToPage(safeCurrentPage - 1)}
-                disabled={safeCurrentPage === 1}
+                onClick={() => goToPage(pagination.current_page - 1)}
+                disabled={pagination.current_page <= 1}
                 aria-label={t("previousPage")}
               >
                 ←
               </button>
 
               <div className={styles.paginationPages}>
-                {Array.from({ length: totalPages }, (_, index) => {
-                  const page = index + 1;
+                {Array.from(
+                  { length: pagination.last_page },
+                  (_, index) => {
+                    const page = index + 1;
 
-                  return (
-                    <button
-                      key={page}
-                      type="button"
-                      className={`${styles.paginationPage} ${
-                        safeCurrentPage === page
-                          ? styles.paginationPageActive
-                          : ""
-                      }`}
-                      onClick={() => goToPage(page)}
-                      aria-label={t("goToPage", { page })}
-                      aria-current={
-                        safeCurrentPage === page ? "page" : undefined
-                      }
-                    >
-                      {String(page).padStart(2, "0")}
-                    </button>
-                  );
-                })}
+                    return (
+                      <button
+                        key={page}
+                        type="button"
+                        className={`${styles.paginationPage} ${
+                          pagination.current_page === page
+                            ? styles.paginationPageActive
+                            : ""
+                        }`}
+                        onClick={() => goToPage(page)}
+                        aria-label={t("goToPage", { page })}
+                        aria-current={
+                          pagination.current_page === page
+                            ? "page"
+                            : undefined
+                        }
+                      >
+                        {String(page).padStart(2, "0")}
+                      </button>
+                    );
+                  },
+                )}
               </div>
 
               <button
                 type="button"
                 className={styles.paginationArrow}
-                onClick={() => goToPage(safeCurrentPage + 1)}
-                disabled={safeCurrentPage === totalPages}
+                onClick={() => goToPage(pagination.current_page + 1)}
+                disabled={
+                  pagination.current_page >= pagination.last_page
+                }
                 aria-label={t("nextPage")}
               >
                 →
@@ -470,20 +385,20 @@ function WorkshopSkeleton() {
 /* WORKSHOP CARD */
 function WorkshopCard({
   workshop,
-  locale,
 }: {
   workshop: EventItem;
-  locale: string;
 }) {
   const t = useTranslations("events.workshops");
 
   const image = workshop.images?.[0] ?? null;
   const title = workshop.title?.trim() || t("missingValue");
 
+  const detailsUrl = `/events/workshops/details/?id=${workshop.id}`;
+
   return (
     <article className={styles.eventCard}>
       <Link
-        href="/events/workshops/1/"
+        href={detailsUrl}
         className={styles.eventImage}
         aria-label={`${t("viewDetails")}: ${title}`}
       >
@@ -507,17 +422,16 @@ function WorkshopCard({
 
       <div className={styles.eventContent}>
         <div className={styles.eventHeading}>
-          <Link
-            href="/events/workshops/1/"
-            className={styles.eventTitle}
-          >
+          <Link href={detailsUrl} className={styles.eventTitle}>
             <h3>{title}</h3>
           </Link>
         </div>
 
         <div className={styles.eventDates}>
           <div className={styles.dateBlock}>
-            <span className={styles.dateLabel}>{t("startDate")}</span>
+            <span className={styles.dateLabel}>
+              {t("startDate")}
+            </span>
 
             <div className={styles.dateInfo}>
               <CalendarDays size={18} strokeWidth={1.25} />
@@ -533,7 +447,9 @@ function WorkshopCard({
           <div className={styles.dateDivider} />
 
           <div className={styles.dateBlock}>
-            <span className={styles.dateLabel}>{t("endDate")}</span>
+            <span className={styles.dateLabel}>
+              {t("endDate")}
+            </span>
 
             <div className={styles.dateInfo}>
               <CalendarDays size={18} strokeWidth={1.25} />
@@ -548,10 +464,7 @@ function WorkshopCard({
         </div>
 
         <div className={styles.eventFooter}>
-          <Link
-            href="/events/workshops/1/"
-            className={styles.detailsButton}
-          >
+          <Link href={detailsUrl} className={styles.detailsButton}>
             <span>{t("viewDetails")}</span>
             <ArrowUpRight size={16} strokeWidth={1.3} />
           </Link>

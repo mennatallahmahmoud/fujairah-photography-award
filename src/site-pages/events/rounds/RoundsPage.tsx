@@ -1,23 +1,23 @@
-
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CalendarDays,
-  ChevronDown,
   Search,
   ArrowUpRight,
   Clock3,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getEvents, type EventItem } from "@/services/events";
+import {
+  getEvents,
+  type EventItem,
+  type EventsPagination,
+} from "@/services/events";
 import { BASE_URL } from "@/services/api";
 import styles from "../EventsPage.module.css";
-
-const PAGE_SIZE = 4;
 
 function getImageUrl(image: string): string {
   if (/^https?:\/\//i.test(image)) {
@@ -27,20 +27,29 @@ function getImageUrl(image: string): string {
   return `${BASE_URL.replace(/\/+$/, "")}/${image.replace(/^\/+/, "")}`;
 }
 
+const initialPagination: EventsPagination = {
+  current_page: 1,
+  from: null,
+  last_page: 1,
+  per_page: 0,
+  to: null,
+  total: 0,
+};
+
 export default function RoundsPage() {
   const locale = useLocale();
   const t = useTranslations("events.rounds");
 
   const [rounds, setRounds] = useState<EventItem[]>([]);
+  const [pagination, setPagination] =
+    useState<EventsPagination>(initialPagination);
+
   const [isLoading, setIsLoading] = useState(true);
   const [apiError, setApiError] = useState(false);
 
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("2026 / 2027");
-  const [isYearOpen, setIsYearOpen] = useState(false);
+  const [submittedSearch, setSubmittedSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-
-  const filterRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -50,19 +59,23 @@ export default function RoundsPage() {
         setIsLoading(true);
         setApiError(false);
 
-        const data = await getEvents(
+        const result = await getEvents(
           locale === "ar" ? "ar" : "en",
           "round",
+          currentPage,
+          submittedSearch,
         );
 
         if (isMounted) {
-          setRounds(data);
+          setRounds(result.data);
+          setPagination(result.meta);
         }
       } catch (error) {
         console.error("Failed to fetch rounds:", error);
 
         if (isMounted) {
           setRounds([]);
+          setPagination(initialPagination);
           setApiError(true);
         }
       } finally {
@@ -77,86 +90,24 @@ export default function RoundsPage() {
     return () => {
       isMounted = false;
     };
-  }, [locale]);
+  }, [locale, currentPage, submittedSearch]);
 
-  useEffect(() => {
-    const handlePointerDown = (event: PointerEvent) => {
-      if (
-        filterRef.current &&
-        !filterRef.current.contains(event.target as Node)
-      ) {
-        setIsYearOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsYearOpen(false);
-      }
-    };
-
-    document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
-
-  const normalizedSearch = search.trim().toLocaleLowerCase(
-    locale === "ar" ? "ar" : "en",
-  );
-
-  const filteredRounds = rounds.filter((round) => {
-    const matchesSearch = (round.title ?? "")
-      .toLocaleLowerCase(locale === "ar" ? "ar" : "en")
-      .includes(normalizedSearch);
-
-    const roundYear = round.dateFrom
-      ? new Date(round.dateFrom).getFullYear()
-      : null;
-
-    const matchesYear =
-      filter === "2026 / 2027"
-        ? roundYear === null ||
-          roundYear === 2026 ||
-          roundYear === 2027
-        : roundYear === Number(filter);
-
-    return matchesSearch && matchesYear;
-  });
-
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredRounds.length / PAGE_SIZE),
-  );
-
-  const safeCurrentPage = Math.min(currentPage, totalPages);
-
-  const paginatedRounds = filteredRounds.slice(
-    (safeCurrentPage - 1) * PAGE_SIZE,
-    safeCurrentPage * PAGE_SIZE,
-  );
-
-  // Upcoming rounds remain empty until the API provides
-  // a reliable way to classify rounds by status.
+  // Upcoming classification is not provided by the current API.
   const upcomingRounds: EventItem[] = [];
-  const currentRounds = paginatedRounds;
+  const currentRounds = rounds;
 
-  const handleSearchChange = (value: string) => {
-    setSearch(value);
+  const handleSearch = () => {
     setCurrentPage(1);
-  };
+    setSubmittedSearch(search.trim());
 
-  const handleFilterChange = (value: string) => {
-    setFilter(value);
-    setCurrentPage(1);
-    setIsYearOpen(false);
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
 
   const goToPage = (page: number) => {
-    if (page < 1 || page > totalPages) return;
+    if (page < 1 || page > pagination.last_page) return;
 
     setCurrentPage(page);
 
@@ -203,7 +154,7 @@ export default function RoundsPage() {
 
       {/* ROUNDS */}
       <section className={styles.eventsSection}>
-        {/* FILTERS */}
+        {/* SEARCH */}
         <div className={styles.filters}>
           <div className={styles.filterField}>
             <Search
@@ -215,74 +166,21 @@ export default function RoundsPage() {
             <input
               type="search"
               value={search}
-              onChange={(event) =>
-                handleSearchChange(event.target.value)
-              }
+              onChange={(event) => setSearch(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  handleSearch();
+                }
+              }}
               placeholder={t("searchPlaceholder")}
               aria-label={t("searchPlaceholder")}
             />
           </div>
 
-          <div className={styles.customSelect} ref={filterRef}>
-            <button
-              type="button"
-              className={styles.selectTrigger}
-              onClick={() => setIsYearOpen((open) => !open)}
-              aria-haspopup="listbox"
-              aria-expanded={isYearOpen}
-              aria-label={t("filterByYear")}
-            >
-              <CalendarDays
-                className={styles.calendarIcon}
-                size={17}
-                strokeWidth={1.4}
-              />
-
-              <span>{filter}</span>
-
-              <ChevronDown
-                className={`${styles.selectArrow} ${
-                  isYearOpen ? styles.selectArrowOpen : ""
-                }`}
-                size={16}
-                strokeWidth={1.4}
-              />
-            </button>
-
-            {isYearOpen && (
-              <div
-                className={styles.selectMenu}
-                role="listbox"
-                aria-label={t("filterByYear")}
-              >
-                <button
-                  type="button"
-                  className={`${styles.selectOption} ${
-                    filter === "2026 / 2027"
-                      ? styles.selectOptionActive
-                      : ""
-                  }`}
-                  onClick={() => handleFilterChange("2026 / 2027")}
-                  role="option"
-                  aria-selected={filter === "2026 / 2027"}
-                >
-                  2026 / 2027
-                </button>
-              </div>
-            )}
-          </div>
-
           <button
             type="button"
             className={styles.searchButton}
-            onClick={() => {
-              setCurrentPage(1);
-
-              window.scrollTo({
-                top: 0,
-                behavior: "smooth",
-              });
-            }}
+            onClick={handleSearch}
           >
             <span>{t("search")}</span>
 
@@ -299,15 +197,11 @@ export default function RoundsPage() {
             dir={locale === "ar" ? "rtl" : "ltr"}
           >
             <span>
-              {locale === "ar"
-                ? t("sectionTitle")
-                : t("upcoming")}
+              {locale === "ar" ? t("sectionTitle") : t("upcoming")}
             </span>
 
             <h2>
-              {locale === "ar"
-                ? t("upcoming")
-                : t("sectionTitle")}
+              {locale === "ar" ? t("upcoming") : t("sectionTitle")}
             </h2>
           </div>
 
@@ -316,11 +210,7 @@ export default function RoundsPage() {
           ) : upcomingRounds.length > 0 ? (
             <div className={styles.eventsGrid}>
               {upcomingRounds.map((round) => (
-                <RoundCard
-                  key={round.id}
-                  round={round}
-                  locale={locale}
-                />
+                <RoundCard key={round.id} round={round} />
               ))}
             </div>
           ) : (
@@ -342,15 +232,11 @@ export default function RoundsPage() {
             dir={locale === "ar" ? "rtl" : "ltr"}
           >
             <span>
-              {locale === "ar"
-                ? t("sectionTitle")
-                : t("current")}
+              {locale === "ar" ? t("sectionTitle") : t("current")}
             </span>
 
             <h2>
-              {locale === "ar"
-                ? t("current")
-                : t("sectionTitle")}
+              {locale === "ar" ? t("current") : t("sectionTitle")}
             </h2>
           </div>
 
@@ -363,19 +249,13 @@ export default function RoundsPage() {
               </div>
 
               <span>{t("errorEyebrow")}</span>
-              <p className={styles.stateTitle}>
-                {t("errorTitle")}
-              </p>
+              <p className={styles.stateTitle}>{t("errorTitle")}</p>
               <p>{t("errorDescription")}</p>
             </div>
           ) : currentRounds.length > 0 ? (
             <div className={styles.eventsGrid}>
               {currentRounds.map((round) => (
-                <RoundCard
-                  key={round.id}
-                  round={round}
-                  locale={locale}
-                />
+                <RoundCard key={round.id} round={round} />
               ))}
             </div>
           ) : (
@@ -385,34 +265,34 @@ export default function RoundsPage() {
               </div>
 
               <span>
-                {rounds.length === 0
-                  ? t("emptyEyebrow")
-                  : t("noResultsTitle")}
+                {submittedSearch
+                  ? t("noResultsTitle")
+                  : t("emptyEyebrow")}
               </span>
 
               <p>
-                {rounds.length === 0
-                  ? t("emptyTitle")
-                  : t("noResultsDescription")}
+                {submittedSearch
+                  ? t("noResultsDescription")
+                  : t("emptyTitle")}
               </p>
 
-              {rounds.length === 0 && (
+              {!submittedSearch && (
                 <p>{t("emptyDescription")}</p>
               )}
             </div>
           )}
         </section>
 
-        {/* PAGINATION */}
+        {/* API PAGINATION */}
         {!isLoading &&
           !apiError &&
-          filteredRounds.length > 0 && (
+          pagination.total > 0 && (
             <div className={styles.pagination}>
               <button
                 type="button"
                 className={styles.paginationArrow}
-                onClick={() => goToPage(safeCurrentPage - 1)}
-                disabled={safeCurrentPage === 1}
+                onClick={() => goToPage(pagination.current_page - 1)}
+                disabled={pagination.current_page <= 1}
                 aria-label={t("previousPage")}
               >
                 ←
@@ -420,7 +300,7 @@ export default function RoundsPage() {
 
               <div className={styles.paginationPages}>
                 {Array.from(
-                  { length: totalPages },
+                  { length: pagination.last_page },
                   (_, index) => {
                     const page = index + 1;
 
@@ -429,14 +309,14 @@ export default function RoundsPage() {
                         key={page}
                         type="button"
                         className={`${styles.paginationPage} ${
-                          safeCurrentPage === page
+                          pagination.current_page === page
                             ? styles.paginationPageActive
                             : ""
                         }`}
                         onClick={() => goToPage(page)}
                         aria-label={t("goToPage", { page })}
                         aria-current={
-                          safeCurrentPage === page
+                          pagination.current_page === page
                             ? "page"
                             : undefined
                         }
@@ -451,8 +331,10 @@ export default function RoundsPage() {
               <button
                 type="button"
                 className={styles.paginationArrow}
-                onClick={() => goToPage(safeCurrentPage + 1)}
-                disabled={safeCurrentPage === totalPages}
+                onClick={() => goToPage(pagination.current_page + 1)}
+                disabled={
+                  pagination.current_page >= pagination.last_page
+                }
                 aria-label={t("nextPage")}
               >
                 →
@@ -512,20 +394,20 @@ function RoundSkeleton() {
 /* ROUND CARD */
 function RoundCard({
   round,
-  locale,
 }: {
   round: EventItem;
-  locale: string;
 }) {
   const t = useTranslations("events.rounds");
 
   const image = round.images?.[0] ?? null;
   const title = round.title?.trim() || t("missingValue");
 
+  const detailsUrl = `/events/rounds/details/?id=${round.id}`;
+
   return (
     <article className={styles.eventCard}>
       <Link
-        href="/events/rounds/1/"
+        href={detailsUrl}
         className={styles.eventImage}
         aria-label={`${t("viewDetails")}: ${title}`}
       >
@@ -549,10 +431,7 @@ function RoundCard({
 
       <div className={styles.eventContent}>
         <div className={styles.eventHeading}>
-          <Link
-            href="/events/rounds/1/"
-            className={styles.eventTitle}
-          >
+          <Link href={detailsUrl} className={styles.eventTitle}>
             <h3>{title}</h3>
           </Link>
         </div>
@@ -595,10 +474,7 @@ function RoundCard({
         </div>
 
         <div className={styles.eventFooter}>
-          <Link
-            href="/events/rounds/1/"
-            className={styles.detailsButton}
-          >
+          <Link href={detailsUrl} className={styles.detailsButton}>
             <span>{t("viewDetails")}</span>
             <ArrowUpRight size={16} strokeWidth={1.3} />
           </Link>

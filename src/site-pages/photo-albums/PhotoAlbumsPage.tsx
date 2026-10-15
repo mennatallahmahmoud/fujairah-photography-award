@@ -1,16 +1,19 @@
-
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
+
 import {
   getGalleryAlbums,
   type GalleryAlbum,
+  type GalleryAlbumsPagination,
 } from "@/services/photoAlbums";
+
 import styles from "./PhotoAlbumsPage.module.css";
 
 export default function PhotoAlbumsPage() {
@@ -25,6 +28,11 @@ export default function PhotoAlbumsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const [pagination, setPagination] =
+    useState<GalleryAlbumsPagination | null>(null);
+
   useEffect(() => {
     let cancelled = false;
 
@@ -33,13 +41,18 @@ export default function PhotoAlbumsPage() {
         setIsLoading(true);
         setError(null);
 
-        const result = await getGalleryAlbums(locale);
+        const result = await getGalleryAlbums(
+          locale,
+          currentPage,
+        );
 
         if (cancelled) {
           return;
         }
 
-        setAlbums(result);
+        setAlbums(result.data);
+        setPagination(result.meta);
+        setCurrentPage(result.meta.current_page);
       } catch (err) {
         if (cancelled) {
           return;
@@ -49,6 +62,7 @@ export default function PhotoAlbumsPage() {
 
         setError("Unable to load photo albums.");
         setAlbums([]);
+        setPagination(null);
       } finally {
         if (!cancelled) {
           setIsLoading(false);
@@ -61,20 +75,41 @@ export default function PhotoAlbumsPage() {
     return () => {
       cancelled = true;
     };
-  }, [locale]);
+  }, [locale, currentPage]);
+
+  const totalPages = pagination?.last_page ?? 1;
+  const perPage = pagination?.per_page ?? albums.length;
+
+  const firstAlbumNumber =
+    (currentPage - 1) * perPage + 1;
 
   const featuredAlbum = albums[0] ?? null;
   const remainingAlbums = albums.slice(1);
+
+  const goToPage = (page: number) => {
+    if (
+      page < 1 ||
+      page > totalPages ||
+      page === currentPage ||
+      isLoading
+    ) {
+      return;
+    }
+
+    setCurrentPage(page);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <main
       className={styles.page}
       dir={locale === "ar" ? "rtl" : "ltr"}
     >
-      {/* =====================================================
-          PAGE HEADER
-          ===================================================== */}
-
+      {/* PAGE HEADER */}
       <section className={styles.pageHeader}>
         <div className={styles.headerPattern} />
 
@@ -82,7 +117,6 @@ export default function PhotoAlbumsPage() {
           <div className={styles.headerContent}>
             <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
-
               <span>{t.eyebrow}</span>
             </div>
 
@@ -90,29 +124,20 @@ export default function PhotoAlbumsPage() {
 
             <div className={styles.breadcrumb}>
               <Link href="/">{t.home}</Link>
-
               <span>/</span>
-
               <span>{t.title}</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* =====================================================
-          ALBUMS SECTION
-          ===================================================== */}
-
+      {/* ALBUMS SECTION */}
       <section className={styles.albumsSection}>
         <div className={styles.albumsContainer}>
-          {/* =================================================
-              LOADING
-              ================================================= */}
-
+          {/* LOADING */}
           {isLoading && (
             <>
               {/* Featured skeleton */}
-
               <div className={styles.featuredAlbumSkeleton}>
                 <div className={styles.featuredImageSkeleton}>
                   <div
@@ -154,7 +179,6 @@ export default function PhotoAlbumsPage() {
               </div>
 
               {/* Album grid skeleton */}
-
               <div className={styles.albumGrid}>
                 {Array.from({ length: 3 }).map((_, index) => (
                   <div
@@ -194,10 +218,7 @@ export default function PhotoAlbumsPage() {
             </>
           )}
 
-          {/* =================================================
-              ERROR
-              ================================================= */}
-
+          {/* ERROR */}
           {!isLoading && error && (
             <div className={styles.emptyState}>
               <span className={styles.emptyEyebrow}>
@@ -210,10 +231,7 @@ export default function PhotoAlbumsPage() {
             </div>
           )}
 
-          {/* =================================================
-              EMPTY
-              ================================================= */}
-
+          {/* EMPTY */}
           {!isLoading && !error && albums.length === 0 && (
             <div className={styles.emptyState}>
               <span className={styles.emptyEyebrow}>
@@ -229,17 +247,13 @@ export default function PhotoAlbumsPage() {
             </div>
           )}
 
-          {/* =================================================
-              CONTENT
-              ================================================= */}
-
+          {/* CONTENT */}
           {!isLoading && !error && albums.length > 0 && (
             <>
               {/* FEATURED ALBUM */}
-
               {featuredAlbum && (
                 <Link
-                  href={`/media/photo-gallery/${featuredAlbum.id}`}
+                  href={`/media/photo-gallery/details/?id=${featuredAlbum.id}`}
                   className={styles.featuredAlbum}
                 >
                   <div className={styles.featuredImage}>
@@ -254,7 +268,9 @@ export default function PhotoAlbumsPage() {
                     <div className={styles.featuredOverlay} />
 
                     <div className={styles.featuredTop}>
-                      <span>01</span>
+                      <span>
+                        {String(firstAlbumNumber).padStart(2, "0")}
+                      </span>
 
                       <span className={styles.featuredTopLine} />
 
@@ -289,102 +305,138 @@ export default function PhotoAlbumsPage() {
                     <h3>{featuredAlbum.title}</h3>
 
                     <span className={styles.featuredNumber}>
-                      01
+                      {String(firstAlbumNumber).padStart(2, "0")}
                     </span>
                   </div>
                 </Link>
               )}
 
               {/* ALBUM GRID */}
-
               {remainingAlbums.length > 0 && (
                 <div className={styles.albumGrid}>
-                  {remainingAlbums.map((album, index) => (
-                    <Link
-                      key={album.id}
-                      href={`/media/photo-gallery/${album.id}`}
-                      className={styles.albumItem}
-                    >
-                      <div className={styles.albumImage}>
-                        <Image
-                          src={album.cover}
-                          alt={album.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                        />
+                  {remainingAlbums.map((album, index) => {
+                    const albumNumber =
+                      firstAlbumNumber + index + 1;
 
-                        <div className={styles.albumImageOverlay} />
+                    return (
+                      <Link
+                        key={album.id}
+                        href={`/media/photo-gallery/details/?id=${album.id}`}
+                        className={styles.albumItem}
+                      >
+                        <div className={styles.albumImage}>
+                          <Image
+                            src={album.cover}
+                            alt={album.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                          />
 
-                        <span className={styles.albumIndex}>
-                          {String(index + 2).padStart(2, "0")}
-                        </span>
+                          <div
+                            className={styles.albumImageOverlay}
+                          />
 
-                        <span className={styles.albumView}>
-                          VIEW
-                          <span>↗</span>
-                        </span>
-                      </div>
-
-                      <div className={styles.albumInfo}>
-                        <div className={styles.albumMeta}>
-                          <span>
-                            SEASON {album.SEASON}
+                          <span className={styles.albumIndex}>
+                            {String(albumNumber).padStart(2, "0")}
                           </span>
 
-                          <span className={styles.metaDivider} />
-
-                          <span>
-                            {String(
-                              album.photos_count,
-                            ).padStart(2, "0")}{" "}
-                            PHOTOS
+                          <span className={styles.albumView}>
+                            VIEW
+                            <span>↗</span>
                           </span>
                         </div>
 
-                        <div className={styles.albumTitleRow}>
-                          <h3>{album.title}</h3>
+                        <div className={styles.albumInfo}>
+                          <div className={styles.albumMeta}>
+                            <span>
+                              SEASON {album.SEASON}
+                            </span>
 
-                          <span className={styles.albumArrow}>
-                            ↗
-                          </span>
+                            <span className={styles.metaDivider} />
+
+                            <span>
+                              {String(
+                                album.photos_count,
+                              ).padStart(2, "0")}{" "}
+                              PHOTOS
+                            </span>
+                          </div>
+
+                          <div className={styles.albumTitleRow}>
+                            <h3>{album.title}</h3>
+
+                            <span className={styles.albumArrow}>
+                              ↗
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                    </Link>
-                  ))}
+                      </Link>
+                    );
+                  })}
                 </div>
               )}
 
-              {/* PAGINATION UI ONLY */}
-
-              <div className={styles.pagination}>
-                <button
-                  type="button"
-                  className={styles.paginationArrow}
-                  disabled
-                  aria-label="Previous page"
-                >
-                  ←
-                </button>
-
-                <div className={styles.paginationPages}>
+              {/* API PAGINATION */}
+              {pagination && albums.length > 0 && (
+                <div className={styles.pagination}>
                   <button
                     type="button"
-                    className={`${styles.paginationPage} ${styles.paginationPageActive}`}
-                    aria-current="page"
+                    className={styles.paginationArrow}
+                    disabled={
+                      isLoading ||
+                      pagination.current_page <= 1
+                    }
+                    onClick={() =>
+                      goToPage(currentPage - 1)
+                    }
+                    aria-label="Previous page"
                   >
-                    01
+                    ←
+                  </button>
+
+                  <div className={styles.paginationPages}>
+                    {Array.from(
+                      { length: totalPages },
+                      (_, index) => index + 1,
+                    ).map((page) => (
+                      <button
+                        key={page}
+                        type="button"
+                        className={`${styles.paginationPage} ${
+                          page === pagination.current_page
+                            ? styles.paginationPageActive
+                            : ""
+                        }`}
+                        onClick={() => goToPage(page)}
+                        disabled={isLoading}
+                        aria-current={
+                          page === pagination.current_page
+                            ? "page"
+                            : undefined
+                        }
+                        aria-label={`Go to page ${page}`}
+                      >
+                        {String(page).padStart(2, "0")}
+                      </button>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    className={styles.paginationArrow}
+                    disabled={
+                      isLoading ||
+                      pagination.current_page >= totalPages
+                    }
+                    onClick={() =>
+                      goToPage(currentPage + 1)
+                    }
+                    aria-label="Next page"
+                  >
+                    →
                   </button>
                 </div>
-
-                <button
-                  type="button"
-                  className={styles.paginationArrow}
-                  disabled
-                  aria-label="Next page"
-                >
-                  →
-                </button>
-              </div>
+              )}
             </>
           )}
         </div>

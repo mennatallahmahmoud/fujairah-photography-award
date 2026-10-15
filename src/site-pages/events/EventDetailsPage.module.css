@@ -431,13 +431,10 @@
    ========================================================= */
 
 .dates {
-  display: grid;
-  grid-template-columns:
-    minmax(0, 1fr)
-    1px
-    minmax(0, 1fr);
-  align-items: center;
-  gap: 28px;
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  min-width: 0;
   margin-top: 42px;
   padding: 22px 0;
   border-top: 1px solid rgba(25, 21, 79, 0.12);
@@ -448,13 +445,14 @@
   display: flex;
   align-items: center;
   gap: 13px;
+  flex: 1 1 0;
   min-width: 0;
 }
 
 .dateIcon {
   width: 42px;
   height: 42px;
-  flex-shrink: 0;
+  flex: 0 0 42px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -481,13 +479,16 @@
   font-size: 14px;
   font-weight: 600;
   line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .dateLine {
   width: 1px;
-  height: 50px;
+  flex: 0 0 1px;
+  align-self: stretch;
   background: rgba(25, 21, 79, 0.12);
 }
+
 
 /* =========================================================
    ACTIONS
@@ -976,19 +977,21 @@
 
   /* DATES */
 
+
   .dates {
-    gap: 15px;
+    gap: 12px;
     margin-top: 32px;
     padding: 18px 0;
   }
 
   .dateItem {
-    gap: 9px;
+    gap: 8px;
   }
 
   .dateIcon {
     width: 35px;
     height: 35px;
+    flex-basis: 35px;
   }
 
   .dateIcon svg {
@@ -1006,8 +1009,9 @@
   }
 
   .dateLine {
-    height: 42px;
+    height: auto;
   }
+
 
   /* ACTIONS */
 
@@ -1128,42 +1132,45 @@
     font-size: 12px;
   }
 
+  
   /* DATES */
 
   .dates {
-    gap: 10px;
+    gap: 8px;
     margin-top: 28px;
     padding: 16px 0;
   }
 
   .dateItem {
-    gap: 7px;
+    gap: 6px;
   }
 
   .dateIcon {
-    width: 31px;
-    height: 31px;
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
   }
 
   .dateIcon svg {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
 
   .dateItem span {
     margin-bottom: 4px;
     font-size: 6px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.06em;
   }
 
   .dateItem strong {
     font-size: 10px;
-    line-height: 1.25;
+    line-height: 1.35;
   }
 
   .dateLine {
-    height: 38px;
+    height: auto;
   }
+
 
   /* ACTIONS */
 
@@ -1217,5 +1224,248 @@
 
   .notFound {
     padding: 130px 20px 70px;
+  }
+}
+
+
+/* =========================================================
+   EVENT DETAILS SKELETON
+   ========================================================= */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(25, 21, 79, 0.08);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.75),
+    transparent
+  );
+  animation: eventDetailsSkeletonShimmer 1.5s infinite;
+}
+
+@keyframes eventDetailsSkeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeletonText {
+  display: inline-block;
+  width: 100px;
+  height: 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.skeletonHeader {
+  width: min(480px, 85%);
+  height: clamp(48px, 6vw, 88px);
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.skeletonBreadcrumb {
+  width: 220px;
+  max-width: 80%;
+  height: 10px;
+  margin-top: 30px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.skeletonGallery {
+  width: 100%;
+  aspect-ratio: 1 / 0.95;
+  border-radius: 24px;
+  background: rgba(25, 21, 79, 0.1);
+}
+
+.skeletonTitle {
+  width: 85%;
+  height: 64px;
+  margin-bottom: 32px;
+}
+
+.skeletonDescription {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.skeletonDescription > div {
+  height: 12px;
+  background: rgba(25, 21, 79, 0.07);
+}
+
+.skeletonDescription > div:nth-child(2) {
+  width: 94%;
+}
+
+.skeletonDescription > div:nth-child(3) {
+  width: 88%;
+}
+
+.skeletonDescription > div:nth-child(4) {
+  width: 62%;
+}
+
+.skeletonDates {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  margin-top: 42px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(25, 21, 79, 0.12);
+  border-bottom: 1px solid rgba(25, 21, 79, 0.12);
+}
+
+.skeletonDateItem {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.skeletonDateIcon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 1px solid rgba(238, 108, 77, 0.16);
+  background: rgba(25, 21, 79, 0.07);
+}
+
+.skeletonDateText {
+  flex: 1;
+  min-width: 0;
+}
+
+.skeletonLabel {
+  width: 55px;
+  height: 9px;
+  margin-bottom: 12px;
+}
+
+.skeletonValue {
+  width: 90%;
+  height: 13px;
+}
+
+.skeletonShare {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 34px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(25, 21, 79, 0.1);
+}
+
+.skeletonShareLabel {
+  width: 75px;
+  height: 10px;
+}
+
+.skeletonShareActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skeletonShareButton {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .skeletonGallery {
+    border-radius: 18px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .skeletonTitle {
+    height: 48px;
+  }
+
+  .skeletonDates {
+    gap: 12px;
+    margin-top: 32px;
+    padding: 18px 0;
+  }
+
+  .skeletonDateItem {
+    gap: 8px;
+  }
+
+  .skeletonDateIcon {
+    width: 35px;
+    height: 35px;
+    flex-basis: 35px;
+  }
+
+  .skeletonShare {
+    margin-top: 28px;
+    padding-top: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skeletonGallery {
+    border-radius: 15px;
+    aspect-ratio: 0.94 / 1;
+  }
+
+  .skeletonTitle {
+    height: 38px;
+    margin-bottom: 24px;
+  }
+
+  .skeletonDescription {
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .skeletonDates {
+    gap: 8px;
+    margin-top: 28px;
+    padding: 16px 0;
+  }
+
+  .skeletonDateItem {
+    gap: 6px;
+  }
+
+  .skeletonDateIcon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+
+  .skeletonShare {
+    margin-top: 25px;
+    padding-top: 19px;
+  }
+
+  .skeletonShareButton {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
   }
 }

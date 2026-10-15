@@ -7,6 +7,7 @@ import styles from "./AwardTimelinePage.module.css";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
+import { imagePath } from "@/services/imagePath";
 import { getTimeline, type TimelineItem } from "@/services/timeline";
 
 export default function AwardTimelinePage() {
@@ -179,9 +180,6 @@ export default function AwardTimelinePage() {
                     index % 2 === 1 ? styles.milestoneReverse : ""
                   }`}
                 >
-                  <div className={styles.milestoneNumber}>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                  </div>
 
                   <div className={styles.milestoneDate}>
                     {day && <span className={styles.day}>{day}</span>}

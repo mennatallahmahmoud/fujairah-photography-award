@@ -13,6 +13,7 @@ import type { ChairmanData } from "@/services/chairman";
 import type { ExecutiveDirectorData } from "@/services/executiveDirector";
 
 import styles from "./LeadershipMessages.module.css";
+import { imagePath } from "@/services/imagePath";
 
 type LeaderId = "chairman" | "director";
 
@@ -408,7 +409,6 @@ export default function LeadershipMessages() {
 
           <h2 className={styles.heading}>{t("heading")}</h2>
 
-          <p className={styles.description}>{t("description")}</p>
         </header>
 
         <div className={styles.editorial}>

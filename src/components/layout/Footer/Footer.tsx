@@ -312,8 +312,8 @@ export default function Footer() {
       : null;
 
   const mapMarkup =
-    settings.map || settings.google_map_url;
-
+    settings?.google_map_url || settings?.map || null
+    
   /* =======================================================
      FOOTER LINKS
   ======================================================== */
@@ -407,79 +407,6 @@ export default function Footer() {
                   className={styles.logo}
                 />
               </Link>
-            )}
-
-            {/* =================================================
-                STATS
-            ================================================== */}
-
-            {(settings.rating != null ||
-              settings.num_of_raters != null ||
-              settings.num_of_visitors != null) && (
-              <div className={styles.statsSection}>
-                {settings.rating != null && (
-                  <div className={styles.stat}>
-                    <div className={styles.statIcon}>
-                      <Star
-                        size={16}
-                        strokeWidth={1.5}
-                      />
-                    </div>
-
-                    <div>
-                      <strong>
-                        {settings.rating}
-                      </strong>
-
-                      <span>
-                        {t.rating}
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {settings.num_of_raters != null && (
-                  <div className={styles.stat}>
-                    <div className={styles.statIcon}>
-                      <Users
-                        size={16}
-                        strokeWidth={1.5}
-                      />
-                    </div>
-
-                    <div>
-                      <strong>
-                        {settings.num_of_raters}
-                      </strong>
-
-                      <span>
-                        {t.raters}
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {settings.num_of_visitors != null && (
-                  <div className={styles.stat}>
-                    <div className={styles.statIcon}>
-                      <Eye
-                        size={16}
-                        strokeWidth={1.5}
-                      />
-                    </div>
-
-                    <div>
-                      <strong>
-                        {settings.num_of_visitors}
-                      </strong>
-
-                      <span>
-                        {t.visitors}
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </div>
             )}
 
             {/* =================================================
@@ -815,7 +742,7 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
             >
-              <Image src="/Menna/fujairah-photography-award/images/sv-logo.png" alt="Smart Vision Logo" width={80} height={40}/>
+              <Image src="/images/sv-logo.png" alt="Smart Vision Logo" width={80} height={40}/>
             </Link>
           </span>
         </div>

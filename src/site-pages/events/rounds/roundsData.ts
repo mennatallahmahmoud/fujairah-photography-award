@@ -33,13 +33,13 @@ export const rounds: Round[] = [
       "Participants will explore selected locations across Fujairah while learning how to observe, frame and capture the distinctive character of the emirate. The tour combines photography practice with cultural and visual exploration.",
     category: "Photography Tour",
 
-    image: "/Menna/fujairah-photography-award/images/about-vision.jpg",
+    image: "/images/about-vision.jpg",
 
     images: [
-      "/Menna/fujairah-photography-award/images/about-vision.jpg",
-      "/Menna/fujairah-photography-award/images/events-2.jpg",
-      "/Menna/fujairah-photography-award/images/events-3.jpg",
-      "/Menna/fujairah-photography-award/images/event-registration.jpg",
+      "/images/about-vision.jpg",
+      "/images/events-2.jpg",
+      "/images/events-3.jpg",
+      "/images/event-registration.jpg",
     ],
 
     date: "20 APR 2026",
@@ -63,13 +63,13 @@ export const rounds: Round[] = [
       "This tour takes participants through selected heritage locations, offering opportunities to photograph traditional architecture, historical details and the relationship between Fujairah's past and present.",
     category: "Cultural Tour",
 
-    image: "/Menna/fujairah-photography-award/images/events-2.jpg",
+    image: "/images/events-2.jpg",
 
     images: [
-      "/Menna/fujairah-photography-award/images/events-2.jpg",
-      "/Menna/fujairah-photography-award/images/about-vision.jpg",
-      "/Menna/fujairah-photography-award/images/event-registration.jpg",
-      "/Menna/fujairah-photography-award/images/events-3.jpg",
+      "/images/events-2.jpg",
+      "/images/about-vision.jpg",
+      "/images/event-registration.jpg",
+      "/images/events-3.jpg",
     ],
 
     date: "18 MAY 2026",
@@ -93,13 +93,13 @@ export const rounds: Round[] = [
       "Participants will explore the coastline during carefully selected lighting conditions, focusing on landscape composition, natural light and the relationship between the sea, mountains and surrounding environment.",
     category: "Photography Tour",
 
-    image: "/Menna/fujairah-photography-award/images/events-3.jpg",
+    image: "/images/events-3.jpg",
 
     images: [
-      "/Menna/fujairah-photography-award/images/events-3.jpg",
-      "/Menna/fujairah-photography-award/images/about-vision.jpg",
-      "/Menna/fujairah-photography-award/images/events-2.jpg",
-      "/Menna/fujairah-photography-award/images/event-registration.jpg",
+      "/images/events-3.jpg",
+      "/images/about-vision.jpg",
+      "/images/events-2.jpg",
+      "/images/event-registration.jpg",
     ],
 
     date: "07 JUN 2026",
@@ -123,13 +123,13 @@ export const rounds: Round[] = [
       "An evening photography tour focused on low-light techniques, artificial light, reflections and the atmosphere of Fujairah after dark. Participants will experiment with different approaches to capturing the city at night.",
     category: "Photography Tour",
 
-    image: "/Menna/fujairah-photography-award/images/event-registration.jpg",
+    image: "/images/event-registration.jpg",
 
     images: [
-      "/Menna/fujairah-photography-award/images/event-registration.jpg",
-      "/Menna/fujairah-photography-award/images/about-vision.jpg",
-      "/Menna/fujairah-photography-award/images/events-3.jpg",
-      "/Menna/fujairah-photography-award/images/events-2.jpg",
+      "/images/event-registration.jpg",
+      "/images/about-vision.jpg",
+      "/images/events-3.jpg",
+      "/images/events-2.jpg",
     ],
 
     date: "21 JUN 2026",

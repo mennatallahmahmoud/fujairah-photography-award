@@ -11,6 +11,7 @@ import { getJury, type JuryMember } from "@/services/jury";
 
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
+import Link from "next/link";
 
 type Messages = {
   backgroundText: string,
@@ -24,6 +25,7 @@ type Messages = {
   error: string;
   retry: string;
   noImage: string;
+  more: string
 };
 
 function getMessages(locale: "en" | "ar"): Messages {
@@ -61,10 +63,17 @@ function MemberData({
   dir: "ltr" | "rtl";
 }) {
   const fullDescription = stripHtml(member.description || "").trim();
-  const description =
-    fullDescription.length > 180
-      ? `${fullDescription.slice(0, 180).trimEnd()}...`
-      : fullDescription;
+
+  const descriptionWords = fullDescription
+    .split(/\s+/)
+    .filter(Boolean);
+
+  const maxWords = 15;
+  const hasMore = descriptionWords.length > maxWords;
+
+  const description = descriptionWords
+    .slice(0, maxWords)
+    .join(" ");
 
   return (
     <div className={styles.memberData} dir={dir}>
@@ -87,7 +96,19 @@ function MemberData({
           </div>
         )}
 
-        {description && <p>{description}</p>}
+        {description && (
+          <p>
+            {description}
+            {hasMore && "..."}
+            {" "}
+            <Link
+              href="/jury"
+              className="inline-block font-semibold text-[#ee6c4d] transition-colors duration-300 hover:text-[#ff9279]"
+            >
+              {messages.more}
+            </Link>
+          </p>
+        )}
       </div>
 
       <div className={styles.dataAccent} />

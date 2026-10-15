@@ -1,3 +1,4 @@
+
 .section {
   position: relative;
   width: 100%;
@@ -5,8 +6,8 @@
   min-height: 100vh;
   overflow: hidden;
   color: #19154f;
-  background-color: #384072;
-  padding: 95px 0 40px;
+  background-color: #0b0b10;;
+  padding: 120px 0 64px;
 }
 
 /* =========================
@@ -30,17 +31,16 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  opacity: 0.035;
   pointer-events: none;
-  opacity: 0.12;
   background-image:
     linear-gradient(
-      to right,
-      rgba(255, 255, 255, 0.16) 1px,
+      90deg,
+      rgba(255, 255, 255, 0.5) 1px,
       transparent 1px
     ),
     linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.16) 1px,
+      rgba(255, 255, 255, 0.5) 1px,
       transparent 1px
     );
   background-size: 120px 120px;
@@ -93,6 +93,153 @@
 }
 
 /* =========================
+   Category Skeleton Loading
+========================= */
+
+.skeletonCard {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 1 31%;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 250px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.35rem;
+  background: #19154f;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16);
+}
+
+.skeletonImageOnly,
+.skeletonImage {
+  position: relative;
+  overflow: hidden;
+  background: rgba(8, 8, 12, 0.2);
+}
+
+.skeletonImageOnly {
+  height: 240px;
+}
+
+.skeletonImage {
+  height: 240px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .skeletonImageOnly,
+  .skeletonImage {
+    height: 280px;
+  }
+}
+
+.skeletonInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.skeletonBlock {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.skeletonBlock::after,
+.skeletonImageOnly::after,
+.skeletonImage::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.12) 45%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: categorySkeletonShimmer 1.6s ease-in-out infinite;
+}
+
+.skeletonSeason {
+  width: 76px;
+  height: 22px;
+  margin: 20px;
+  border-radius: 999px;
+}
+
+.skeletonAccent {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 40px;
+  height: 4px;
+}
+
+.skeletonType {
+  width: 75px;
+  height: 9px;
+  margin-bottom: 16px;
+}
+
+.skeletonTitle {
+  width: 75%;
+  height: 25px;
+  margin-bottom: 24px;
+}
+
+.skeletonDescription {
+  width: 100%;
+  height: 10px;
+  margin-bottom: 10px;
+}
+
+.skeletonDescriptionShort {
+  width: 62%;
+}
+
+.skeletonPrizes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.skeletonPrize {
+  width: 100%;
+  height: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.skeletonButton {
+  width: 100%;
+  height: 26px;
+  margin-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+}
+
+@keyframes categorySkeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .skeletonBlock::after,
+  .skeletonImageOnly::after,
+  .skeletonImage::after {
+    animation: none;
+  }
+}
+
+/* =========================
    Responsive
 ========================= */
 
@@ -136,6 +283,22 @@
     top: 2%;
     font-size: clamp(110px, 30vw, 220px);
     letter-spacing: -0.08em;
+  }
+
+  .skeletonCard {
+    flex: none;
+    width: 100%;
+    min-height: 490px;
+    border-radius: 0;
+  }
+
+  .skeletonImage {
+    height: 240px;
+  }
+
+  .skeletonInfo {
+    min-height: 250px;
+    padding: 1.5rem;
   }
 }
 

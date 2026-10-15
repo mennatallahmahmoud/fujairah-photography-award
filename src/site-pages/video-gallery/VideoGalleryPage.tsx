@@ -11,6 +11,7 @@ import {
   type GalleryVideo,
 } from "@/services/videoGallery";
 import styles from "./VideoGalleryPage.module.css";
+import { imagePath } from "@/services/imagePath";
 
 function getYouTubeVideoId(
   url: string | null | undefined,

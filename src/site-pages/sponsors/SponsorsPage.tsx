@@ -11,6 +11,7 @@ import arMessages from "@/messages/ar.json";
 import { getSponsors, type Sponsor } from "@/services/sponsors";
 
 import styles from "./SponsorsPage.module.css";
+import { imagePath } from "@/services/imagePath";
 
 const SKELETON_COUNT = 3;
 
@@ -24,6 +25,8 @@ export default function SponsorsPage() {
   const [sponsors, setSponsors] = useState<Sponsor[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [totalSponsors, setTotalSponsors] = useState(0);
+  const [perPage, setPerPage] = useState(3);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
@@ -41,11 +44,16 @@ export default function SponsorsPage() {
         if (!active) return;
 
         setSponsors(result.data);
+        setCurrentPage(result.meta.current_page);
         setTotalPages(Math.max(1, result.meta.last_page));
+        setTotalSponsors(result.meta.total);
+        setPerPage(result.meta.per_page);
       } catch {
         if (!active) return;
 
         setSponsors([]);
+        setTotalPages(1);
+        setTotalSponsors(0);
         setError(true);
       } finally {
         if (active) {
@@ -63,7 +71,11 @@ export default function SponsorsPage() {
 
   const goToPage = useCallback(
     (page: number) => {
-      if (page < 1 || page > totalPages || page === currentPage) {
+      if (
+        page < 1 ||
+        page > totalPages ||
+        page === currentPage
+      ) {
         return;
       }
 

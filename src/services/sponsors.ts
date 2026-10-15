@@ -31,15 +31,19 @@ export async function getSponsors(
   locale: "en" | "ar",
   page = 1
 ): Promise<SponsorsResponse> {
-  const baseUrl =
-    locale === "en"
-      ? `${BASE_URL}/api/v1/sponsors?lang=en`
-      : `${BASE_URL}/api/v1/sponsors`;
+  const params = new URLSearchParams({
+    page: String(page),
+  });
 
-  const separator = baseUrl.includes("?") ? "&" : "?";
+  if (locale === "en") {
+    params.set("lang", "en");
+  }
 
   const response = await fetch(
-    `${baseUrl}${separator}page=${page}`
+    `${BASE_URL}/api/v1/sponsors?${params.toString()}`,
+    {
+      cache: "no-store",
+    }
   );
 
   if (!response.ok) {
@@ -48,5 +52,11 @@ export async function getSponsors(
     );
   }
 
-  return (await response.json()) as SponsorsResponse;
+  const result = (await response.json()) as SponsorsResponse;
+
+  if (!Array.isArray(result.data) || !result.meta) {
+    throw new Error("Invalid sponsors API response");
+  }
+
+  return result;
 }

@@ -9,15 +9,16 @@ import styles from "./JuryPage.module.css";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
+import { imagePath } from "@/services/imagePath";
 import { getJury, type JuryMember } from "@/services/jury";
 
 const COUNTRY_FLAGS: Record<string, string> = {
-  "united arab emirates": "/Menna/fujairah-photography-award/images/uae-flag.svg",
-  "الإمارات العربية المتحدة": "/Menna/fujairah-photography-award/images/uae-flag.svg",
-  "الإمارات": "/Menna/fujairah-photography-award/images/uae-flag.svg",
-  australia: "/Menna/fujairah-photography-award/images/australia-flag.svg",
-  "أستراليا": "/Menna/fujairah-photography-award/images/australia-flag.svg",
-  "استراليا": "/Menna/fujairah-photography-award/images/australia-flag.svg",
+  "united arab emirates": "/images/uae-flag.svg",
+  "الإمارات العربية المتحدة": "/images/uae-flag.svg",
+  "الإمارات": "/images/uae-flag.svg",
+  australia: "/images/australia-flag.svg",
+  "أستراليا": "/images/australia-flag.svg",
+  "استراليا": "/images/australia-flag.svg",
 };
 
 function getCountryFlag(nationality: string) {

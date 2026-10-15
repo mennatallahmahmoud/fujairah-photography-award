@@ -41,6 +41,7 @@ const slideTitles = [
   content.sections.categories,
   content.sections.jury,
   content.sections.statistics,
+  content.sections.upcomingEvents
 ];
 
 const [currentIndex, setCurrentIndex] = useState(0);

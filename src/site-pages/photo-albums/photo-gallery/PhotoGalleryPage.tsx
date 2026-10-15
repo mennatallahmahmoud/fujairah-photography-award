@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
+import { imagePath } from "@/services/imagePath";
 import {
   getGalleryAlbum,
   type GalleryAlbum,
@@ -47,6 +48,16 @@ export default function PhotoGalleryPage({
       try {
         setIsLoading(true);
         setError(null);
+
+        if (
+          !albumId.trim() ||
+          !Number.isFinite(Number(albumId)) ||
+          Number(albumId) <= 0
+        ) {
+          setAlbum(null);
+          setError("Unable to load this photo gallery.");
+          return;
+        }
 
         const result = await getGalleryAlbum(
           locale,

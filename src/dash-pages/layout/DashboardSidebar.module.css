@@ -1,0 +1,84 @@
+
+/* =========================================================
+   DASHBOARD SIDEBAR
+========================================================= */
+
+.sidebarShell {
+  isolation: isolate;
+  background: #f8f6f2;
+}
+
+/* Shadow on the inner edge — never below the sidebar */
+.sidebarShadowEnglish {
+  box-shadow: -12px 0 32px rgba(25, 21, 79, 0.075);
+}
+
+.sidebarShadowArabic {
+  box-shadow: 12px 0 32px rgba(25, 21, 79, 0.075);
+}
+
+/* =========================================================
+   SUBTLE SIDEBAR PATTERN
+========================================================= */
+
+.sidebarPattern {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Soft indigo circular lines */
+.sidebarPattern::before {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  inset-inline-start: -245px;
+  top: 30%;
+  border: 1px solid rgba(25, 21, 79, 0.055);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 32px rgba(25, 21, 79, 0.018),
+    0 0 0 64px rgba(25, 21, 79, 0.014);
+}
+
+/* Restrained coral accent near the bottom */
+.sidebarCoralPattern {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  inset-inline-end: -105px;
+  bottom: 48px;
+  border: 1px solid rgba(238, 108, 77, 0.15);
+  border-radius: 50%;
+}
+
+.sidebarCoralPattern::before,
+.sidebarCoralPattern::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(238, 108, 77, 0.09);
+  border-radius: 50%;
+}
+
+.sidebarCoralPattern::after {
+  inset: 36px;
+  border-color: rgba(238, 108, 77, 0.07);
+}
+
+/* Keep all sidebar content above the pattern */
+.sidebarContent {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+}
+
+/* Respect reduced-motion preferences; the pattern itself is static */
+@media (prefers-reduced-motion: reduce) {
+  .sidebarShell {
+    transition: none;
+  }
+}

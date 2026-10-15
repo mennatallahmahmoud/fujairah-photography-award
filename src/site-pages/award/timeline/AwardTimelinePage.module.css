@@ -304,16 +304,13 @@
   margin: 0 auto;
 }
 
+
 .milestone {
   position: relative;
-
   min-height: 250px;
-
   display: grid;
-  grid-template-columns: 100px 270px minmax(0, 1fr);
-
+  grid-template-columns: 270px minmax(0, 1fr);
   align-items: center;
-
   border-top: 1px solid rgba(25, 21, 79, 0.13);
 }
 
@@ -322,63 +319,39 @@
 }
 
 .milestoneReverse {
-  grid-template-columns:
-    minmax(0, 1fr)
-    270px
-    100px;
-}
-
-.milestoneReverse .milestoneNumber {
-  grid-column: 3;
-  grid-row: 1;
-
-  text-align: right;
+  grid-template-columns: minmax(0, 1fr) 270px;
 }
 
 .milestoneReverse .milestoneDate {
   grid-column: 2;
   grid-row: 1;
-
-  border-left: 1px solid rgba(25, 21, 79, 0.13);
-  border-right: 0;
-
   padding-left: 70px;
   padding-right: 0;
+  border-left: 1px solid rgba(25, 21, 79, 0.13);
+  border-right: 0;
 }
 
 .milestoneReverse .milestoneContent {
   grid-column: 1;
   grid-row: 1;
-
   padding-left: 0;
   padding-right: 100px;
 }
 
-.milestoneNumber {
-  align-self: stretch;
-
-  display: flex;
-  align-items: center;
-
-  color: rgba(25, 21, 79, 0.23);
-
-  font-size: 12px;
-  font-weight: 600;
-
-  letter-spacing: 0.08em;
-}
-
 .milestoneDate {
   align-self: stretch;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
-
   padding-right: 70px;
-
   border-right: 1px solid rgba(25, 21, 79, 0.13);
 }
+
+.milestoneContent {
+  min-width: 0;
+  padding-left: 100px;
+}
+
 
 .month {
   color: #ee6c4d;
@@ -484,16 +457,11 @@
   }
 
   .milestone {
-    min-height: 350px;
-
-    grid-template-columns: 75px 220px minmax(0, 1fr);
+    grid-template-columns: 220px minmax(0, 1fr);
   }
 
   .milestoneReverse {
-    grid-template-columns:
-      minmax(0, 1fr)
-      220px
-      75px;
+    grid-template-columns: minmax(0, 1fr) 220px;
   }
 
   .milestoneDate {
@@ -586,51 +554,33 @@
   .milestone,
   .milestoneReverse {
     min-height: auto;
-
     display: grid;
-
-    grid-template-columns: 52px 1fr;
-
-    padding: 55px 0;
-  }
-
-  .milestoneReverse .milestoneNumber {
-    grid-column: 1;
-    grid-row: 1;
-
-    text-align: left;
+    grid-template-columns: 1fr;
+    padding: 40px 0;
   }
 
   .milestoneReverse .milestoneDate {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1;
-
-    border-left: 0;
-    border-right: 0;
-
-    padding-left: 0;
+    padding: 0;
+    border: 0;
   }
 
   .milestoneReverse .milestoneContent {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 2;
-
-    padding-right: 0;
-  }
-
-  .milestoneNumber {
-    align-items: flex-start;
-    padding-top: 6px;
-
-    font-size: 10px;
+    padding: 30px 0 0;
   }
 
   .milestoneDate {
-    min-height: 125px;
+    min-height: auto;
+    padding: 0;
+    border: 0;
+  }
 
-    padding-right: 0;
-
-    border-right: 0;
+  .milestoneContent {
+    grid-column: 1;
+    padding: 30px 0 0;
   }
 
   .month {

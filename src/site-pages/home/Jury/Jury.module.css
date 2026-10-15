@@ -4,9 +4,9 @@
   height: 100%;
   min-height: 100vh;
   overflow: hidden;
-  background: #0b0b10;
+  background: linear-gradient(to top, #33356c 0%, #3d3f73 24%, #23265bd4 50%, #19154fc2 76%, #19164c 100%);
   color: #f4f1ec;
-  padding: 95px 40px 40px;
+  padding: 40px;
 }
 
 .noise {

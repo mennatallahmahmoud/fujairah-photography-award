@@ -9,6 +9,7 @@ import "../About.css";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
+import { imagePath } from "@/services/imagePath";
 
 import {
   getChairmanMessage,

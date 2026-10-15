@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -22,6 +23,9 @@ import {
   type NewsPagination,
 } from "@/services/news";
 
+const getNewsDetailsUrl = (newsId: number) =>
+  `/media/news/details/?id=${newsId}`;
+
 export default function NewsPage() {
   const { locale } = useLanguage();
 
@@ -32,8 +36,26 @@ export default function NewsPage() {
      SEARCH / FILTER UI STATE
      ===================================================== */
 
+  const yearOptions = [
+    "All Years",
+    "2026 / 2027",
+    "2025",
+    "2024",
+    "2023",
+    "2022",
+    "2021",
+    "2020",
+    "2019",
+    "2018",
+    "2017",
+  ];
+
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("2026 / 2027");
+  const [filter, setFilter] = useState("All Years");
+
+  const [appliedSearch, setAppliedSearch] = useState("");
+  const [appliedDate, setAppliedDate] = useState("");
+
   const [isYearOpen, setIsYearOpen] = useState(false);
 
   /* =====================================================
@@ -63,12 +85,20 @@ export default function NewsPage() {
         setIsLoading(true);
         setError(null);
 
-        const result = await getNews(locale, currentPage);
+        const result = await getNews(locale, currentPage, {
+          search: appliedSearch,
+          date: appliedDate,
+        });
 
         if (!isMounted) return;
 
         setNews(result.data);
         setPagination(result.meta);
+
+        // Synchronize the current page with the API response.
+        if (result.meta.current_page !== currentPage) {
+          setCurrentPage(result.meta.current_page);
+        }
       } catch (err) {
         if (!isMounted) return;
 
@@ -89,7 +119,7 @@ export default function NewsPage() {
     return () => {
       isMounted = false;
     };
-  }, [locale, currentPage]);
+  }, [locale, currentPage, appliedSearch, appliedDate]);
 
   /* =====================================================
      CLOSE YEAR FILTER
@@ -119,13 +149,17 @@ export default function NewsPage() {
      PAGINATION
      ===================================================== */
 
-  const totalPages = pagination?.last_page ?? 1;
+  const totalPages = Math.max(
+    1,
+    pagination?.last_page ?? 1,
+  );
 
   const goToPage = (page: number) => {
     if (
       page < 1 ||
       page > totalPages ||
-      page === currentPage
+      page === currentPage ||
+      isLoading
     ) {
       return;
     }
@@ -151,6 +185,34 @@ export default function NewsPage() {
     setIsYearOpen(false);
   };
 
+  const handleSearchSubmit = () => {
+    const nextSearch = search.trim();
+
+    const nextDate =
+      filter === "All Years"
+        ? ""
+        : filter === "2026 / 2027"
+          ? "2026"
+          : filter;
+
+    if (
+      nextSearch === appliedSearch &&
+      nextDate === appliedDate &&
+      currentPage === 1
+    ) {
+      return;
+    }
+
+    setCurrentPage(1);
+    setAppliedSearch(nextSearch);
+    setAppliedDate(nextDate);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <main className={styles.page}>
       {/* =====================================================
@@ -164,7 +226,6 @@ export default function NewsPage() {
           <div className={styles.headerContent}>
             <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
-
               <span>{t.eyebrow}</span>
             </div>
 
@@ -172,9 +233,7 @@ export default function NewsPage() {
 
             <div className={styles.breadcrumb}>
               <Link href="/">{t.home}</Link>
-
               <span>/</span>
-
               <span>{t.title}</span>
             </div>
           </div>
@@ -204,6 +263,12 @@ export default function NewsPage() {
               onChange={(event) =>
                 handleSearchChange(event.target.value)
               }
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  handleSearchSubmit();
+                }
+              }}
               placeholder={t.searchPlaceholder}
               aria-label={t.searchPlaceholder}
             />
@@ -246,21 +311,22 @@ export default function NewsPage() {
                 role="listbox"
                 aria-label={t.newsYear}
               >
-                <button
-                  type="button"
-                  className={`${styles.selectOption} ${
-                    filter === "2026 / 2027"
-                      ? styles.selectOptionActive
-                      : ""
-                  }`}
-                  onClick={() =>
-                    handleFilterChange("2026 / 2027")
-                  }
-                  role="option"
-                  aria-selected={filter === "2026 / 2027"}
-                >
-                  2026 / 2027
-                </button>
+                {yearOptions.map((year) => (
+                  <button
+                    key={year}
+                    type="button"
+                    className={`${styles.selectOption} ${
+                      filter === year
+                        ? styles.selectOptionActive
+                        : ""
+                    }`}
+                    onClick={() => handleFilterChange(year)}
+                    role="option"
+                    aria-selected={filter === year}
+                  >
+                    {year}
+                  </button>
+                ))}
               </div>
             )}
           </div>
@@ -268,12 +334,7 @@ export default function NewsPage() {
           <button
             type="button"
             className={styles.searchButton}
-            onClick={() => {
-              window.scrollTo({
-                top: 0,
-                behavior: "smooth",
-              });
-            }}
+            onClick={handleSearchSubmit}
           >
             <span>{t.searchButton}</span>
 
@@ -290,14 +351,13 @@ export default function NewsPage() {
         {!isLoading && !error && news.length > 0 && (
           <div className={styles.sectionHeading}>
             <span>{t.latest}</span>
-
             <h2>{t.sectionTitle}</h2>
           </div>
         )}
 
-        {/* ===================================================
+        {/* =====================================================
             NEWS LIST
-            =================================================== */}
+            ===================================================== */}
 
         {isLoading ? (
           <div className={styles.newsList}>
@@ -306,16 +366,13 @@ export default function NewsPage() {
                 key={index}
                 className={styles.newsCard}
               >
-                {/* IMAGE SKELETON */}
                 <div className={styles.newsImage}>
                   <div
                     className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsImage}`}
                   />
                 </div>
 
-                {/* CONTENT SKELETON */}
                 <div className={styles.newsContent}>
-                  {/* TOP META */}
                   <div className={styles.newsMeta}>
                     <span
                       className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsDate}`}
@@ -326,7 +383,6 @@ export default function NewsPage() {
                     />
                   </div>
 
-                  {/* TITLE */}
                   <div className={styles.aboutSkeletonContent}>
                     <span
                       className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsTitle}`}
@@ -341,7 +397,6 @@ export default function NewsPage() {
                     />
                   </div>
 
-                  {/* READ MORE */}
                   <div
                     className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsReadMore}`}
                   />
@@ -352,7 +407,6 @@ export default function NewsPage() {
         ) : error ? (
           <div className={styles.emptyState}>
             <span>{t.loadErrorTitle}</span>
-
             <p>{t.loadErrorDescription}</p>
           </div>
         ) : news.length > 0 ? (
@@ -366,7 +420,7 @@ export default function NewsPage() {
                 }}
               >
                 <Link
-                  href={`/media/news/${newsItem.id}`}
+                  href={getNewsDetailsUrl(newsItem.id)}
                   className={styles.newsImage}
                   aria-label={`${t.readMore}: ${newsItem.title}`}
                 >
@@ -395,7 +449,6 @@ export default function NewsPage() {
                         size={14}
                         strokeWidth={1.6}
                       />
-
                       {newsItem.date}
                     </span>
 
@@ -403,13 +456,15 @@ export default function NewsPage() {
                   </div>
 
                   <h3>
-                    <Link href={`/media/news/${newsItem.id}`}>
+                    <Link
+                      href={getNewsDetailsUrl(newsItem.id)}
+                    >
                       {newsItem.title}
                     </Link>
                   </h3>
 
                   <Link
-                    href={`/media/news/${newsItem.id}`}
+                    href={getNewsDetailsUrl(newsItem.id)}
                     className={styles.readMore}
                   >
                     <span className={styles.readMoreLabel}>
@@ -430,14 +485,13 @@ export default function NewsPage() {
         ) : (
           <div className={styles.emptyState}>
             <span>{t.emptyTitle}</span>
-
             <p>{t.emptyDescription}</p>
           </div>
         )}
 
-        {/* ===================================================
+        {/* =====================================================
             PAGINATION
-            =================================================== */}
+            ===================================================== */}
 
         {!isLoading && !error && (
           <div className={styles.pagination}>
@@ -445,7 +499,7 @@ export default function NewsPage() {
               type="button"
               className={styles.paginationArrow}
               onClick={() => goToPage(currentPage - 1)}
-              disabled={currentPage === 1}
+              disabled={currentPage <= 1 || isLoading}
               aria-label={t.previousPage}
             >
               ←
@@ -471,6 +525,7 @@ export default function NewsPage() {
                           : ""
                       }`}
                       onClick={() => goToPage(page)}
+                      disabled={isLoading}
                       aria-label={`${t.goToPage} ${page}`}
                       aria-current={
                         currentPage === page
@@ -489,7 +544,9 @@ export default function NewsPage() {
               type="button"
               className={styles.paginationArrow}
               onClick={() => goToPage(currentPage + 1)}
-              disabled={currentPage === totalPages}
+              disabled={
+                currentPage >= totalPages || isLoading
+              }
               aria-label={t.nextPage}
             >
               →

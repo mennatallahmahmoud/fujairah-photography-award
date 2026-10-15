@@ -20,22 +20,48 @@ export type NewsPagination = {
 
 export type NewsResponse = {
   data: NewsItem[];
+  links: {
+    first: string | null;
+    last: string | null;
+    prev: string | null;
+    next: string | null;
+  };
   meta: NewsPagination;
+};
+
+export type NewsFilters = {
+  search?: string;
+  date?: string;
 };
 
 export async function getNews(
   locale: "en" | "ar",
   page = 1,
+  filters: NewsFilters = {},
 ): Promise<NewsResponse> {
-  const baseUrl =
-    locale === "en"
-      ? `${BASE_URL}/api/v1/news?lang=en`
-      : `${BASE_URL}/api/v1/news`;
+  const params = new URLSearchParams();
 
-  const separator = baseUrl.includes("?") ? "&" : "?";
+  if (locale === "en") {
+    params.set("lang", "en");
+  }
+
+  const search = filters.search?.trim();
+
+  if (search) {
+    params.set("search", search);
+  }
+
+  if (filters.date) {
+    params.set("date", filters.date);
+  }
+
+  params.set("page", String(page));
 
   const response = await fetch(
-    `${baseUrl}${separator}page=${page}`,
+    `${BASE_URL}/api/v1/news?${params.toString()}`,
+    {
+      cache: "no-store",
+    },
   );
 
   if (!response.ok) {
@@ -44,12 +70,10 @@ export async function getNews(
     );
   }
 
-  const result: NewsResponse =
-    await response.json();
+  const result: NewsResponse = await response.json();
 
   return result;
 }
-
 
 export type NewsDetails = {
   id: number;
@@ -78,7 +102,9 @@ export async function getNewsById(
       ? `${BASE_URL}/api/v1/news/${newsId}?lang=en`
       : `${BASE_URL}/api/v1/news/${newsId}`;
 
-  const response = await fetch(baseUrl);
+  const response = await fetch(baseUrl, {
+    cache: "no-store",
+  });
 
   if (!response.ok) {
     throw new Error(
@@ -86,8 +112,7 @@ export async function getNewsById(
     );
   }
 
-  const result: NewsDetailsResponse =
-    await response.json();
+  const result: NewsDetailsResponse = await response.json();
 
   return result.data;
 }

@@ -3,11 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogIn } from "lucide-react";
+import { LogIn, LogOut, LoaderCircle } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
+import {
+  TOKEN_KEY,
+  USER_KEY,
+  AUTH_EVENT,
+  logoutRequest,
+  notifyAuthChanged,
+} from "@/services/auth";
 import {
   getSettings,
   type SettingsSocial,
@@ -219,7 +227,7 @@ function DropdownIcon({ light = false }: { light?: boolean }) {
     LANGUAGE SWITCH
    ========================================================= */
 
-function LanguageSwitch({
+export function LanguageSwitch({
   isLight,
   mobile = false,
 }: {
@@ -325,7 +333,7 @@ function LanguageSwitch({
     SOCIAL LINKS
    ========================================================= */
 
-function SocialLinks({ isLight }: { isLight: boolean }) {
+export function SocialLinks({ isLight }: { isLight: boolean }) {
   const { locale } = useLanguage();
 
   const [social, setSocial] =
@@ -566,52 +574,113 @@ function SocialLinks({ isLight }: { isLight: boolean }) {
     LOGIN BUTTON
    ========================================================= */
 
+
 function LoginButton({
   isLight,
   mobile = false,
+  isAuthenticated,
+  isLoggingOut,
+  onLogout,
 }: {
   isLight: boolean;
   mobile?: boolean;
+  isAuthenticated: boolean;
+  isLoggingOut: boolean;
+  onLogout: () => void;
 }) {
   const { locale } = useLanguage();
 
-  const t = (key: NavbarTranslationKey) =>
-    navbarTranslations[locale][key];
+  const label =
+    locale === "ar"
+      ? isLoggingOut
+        ? "جارٍ تسجيل الخروج..."
+        : isAuthenticated
+          ? "تسجيل الخروج"
+          : "تسجيل الدخول"
+      : isLoggingOut
+        ? "Logging out..."
+        : isAuthenticated
+          ? "Logout"
+          : "Login";
+
+  const buttonClass = `group relative flex items-center justify-center overflow-hidden rounded-full border transition-all duration-500 ease-out disabled:cursor-not-allowed disabled:opacity-70 ${
+    mobile
+      ? "h-[46px] w-full gap-3 px-5"
+      : "h-[34px] gap-2 px-4"
+  } ${
+    isLight
+      ? "border-[#ee6c4d] bg-[#ee6c4d] text-white hover:border-[#d9573a] hover:bg-[#d9573a] hover:text-white hover:shadow-[0_8px_24px_rgba(217,87,58,0.30)]"
+      : "border-[#ee6c4d] bg-[#ee6c4d] text-white hover:border-[#d9573a] hover:bg-[#d9573a] hover:text-white hover:shadow-[0_8px_24px_rgba(217,87,58,0.30)]"
+  } ${
+    locale === "ar" ? "flex-row-reverse" : "flex-row-reverse"
+  }`;
+
+  const icon = isLoggingOut ? (
+    <LoaderCircle
+      size={mobile ? 17 : 14}
+      strokeWidth={1.5}
+      className="relative z-10 animate-spin"
+    />
+  ) : isAuthenticated ? (
+    <LogOut
+      size={mobile ? 17 : 14}
+      strokeWidth={1.5}
+      className={`relative z-10 transition-transform duration-300 ${
+        locale === "ar"
+          ? "rotate-180 group-hover:-translate-x-[1px]"
+          : "group-hover:translate-x-[1px]"
+      }`}
+    />
+  ) : (
+    <LogIn
+      size={mobile ? 17 : 14}
+      strokeWidth={1.5}
+      className={`relative z-10 transition-transform duration-300 group-hover:translate-x-[1px] ${
+        locale === "en" ? "rotate-180" : ""
+      }`}
+    />
+  );
+
+  if (!isAuthenticated) {
+    return (
+      <Link href="/login" className={buttonClass}>
+        <span className="absolute inset-0 -translate-x-full bg-white/[0.12] transition-transform duration-500 group-hover:translate-x-full" />
+
+        {icon}
+
+        <span
+          className={`relative z-10 font-medium uppercase tracking-[0.12em] ${
+            mobile ? "text-[11px]" : "text-[12px]"
+          }`}
+        >
+          {label}
+        </span>
+      </Link>
+    );
+  }
 
   return (
-    <Link
-      href="/login"
-      className={`group relative flex items-center justify-center overflow-hidden rounded-full border transition-all duration-500 ${
-        mobile
-          ? "h-[46px] w-full gap-3 px-5"
-          : "h-[34px] gap-2 px-4"
-      } ${
-        isLight
-          ? "border-[#19154f]/15 bg-[#19154f]/[0.025] text-[#19154f] hover:border-[#ee6c4d]/50 hover:bg-[#ee6c4d] hover:text-white hover:shadow-[0_8px_24px_rgba(238,108,77,0.20)]"
-          : "border-white/[0.16] bg-white/[0.045] text-white/90 hover:border-[#ee6c4d]/60 hover:bg-[#ee6c4d] hover:text-white hover:shadow-[0_8px_24px_rgba(238,108,77,0.24)]"
-      }`}
+    <button
+      type="button"
+      onClick={onLogout}
+      disabled={isLoggingOut}
+      className={buttonClass}
     >
-      {/* Hover sweep */}
       <span className="absolute inset-0 -translate-x-full bg-white/[0.12] transition-transform duration-500 group-hover:translate-x-full" />
 
-      {/* Login icon */}
-      <LogIn
-        size={mobile ? 17 : 14}
-        strokeWidth={1.5}
-        className="relative z-10 transition-transform duration-500 group-hover:translate-x-[1px]"
-      />
+      {icon}
 
-      {/* Label */}
       <span
         className={`relative z-10 font-medium uppercase tracking-[0.12em] ${
-          mobile ? "text-[11px]" : "text-[9px]"
+          mobile ? "text-[11px]" : "text-[12px]"
         }`}
       >
-        {t("login")}
+        {label}
       </span>
-    </Link>
+    </button>
   );
 }
+
 
 /* =========================================================
    NAVBAR
@@ -621,6 +690,89 @@ export default function Navbar() {
   const pathname = usePathname();
   const { locale } = useLanguage();
   const isArabic = locale === "ar";
+  
+const router = useRouter();
+
+const [isAuthenticated, setIsAuthenticated] = useState(false);
+const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+useEffect(() => {
+  const syncAuthState = () => {
+    setIsAuthenticated(
+      Boolean(sessionStorage.getItem(TOKEN_KEY))
+    );
+  };
+
+  syncAuthState();
+
+  window.addEventListener(AUTH_EVENT, syncAuthState);
+  window.addEventListener("storage", syncAuthState);
+
+  return () => {
+    window.removeEventListener(AUTH_EVENT, syncAuthState);
+    window.removeEventListener("storage", syncAuthState);
+  };
+}, []);
+
+const handleLogout = async () => {
+  if (isLoggingOut) return;
+
+  const token = sessionStorage.getItem(TOKEN_KEY);
+
+  if (!token) {
+    sessionStorage.removeItem(USER_KEY);
+    setIsAuthenticated(false);
+    notifyAuthChanged();
+    router.push("/login");
+    return;
+  }
+
+  setIsLoggingOut(true);
+
+  try {
+    const result = await logoutRequest(
+      token,
+      locale === "ar" ? "ar" : "en"
+    );
+
+    if (!result.ok) {
+
+      if (result.status === 401 || result.status === 419) {
+        sessionStorage.removeItem(TOKEN_KEY);
+        sessionStorage.removeItem(USER_KEY);
+        notifyAuthChanged();
+        setIsAuthenticated(false);
+        router.push("/login");
+        return;
+      }
+
+      window.alert(
+        locale === "ar"
+          ? "تعذر تسجيل الخروج. حاولي مرة أخرى."
+          : "Could not log out. Please try again."
+      );
+
+      return;
+    }
+
+    sessionStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(USER_KEY);
+
+    notifyAuthChanged();
+    setIsAuthenticated(false);
+
+    router.push("/login");
+  } catch {
+    window.alert(
+      locale === "ar"
+        ? "تعذر الاتصال بالخادم. حاولي مرة أخرى."
+        : "Could not connect to the server. Please try again."
+    );
+  } finally {
+    setIsLoggingOut(false);
+  }
+};
+
 
   const t = (key: NavbarTranslationKey) =>
     navbarTranslations[locale][key];
@@ -737,11 +889,11 @@ export default function Navbar() {
 
   const logoSrc = isLightNavbar
   ? isArabic
-    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
-    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png"
+    ? "/images/Fujairah Photography Award-02-ar.png"
+    : "/images/Fujairah Photography Award-02.png"
   : isArabic
-    ? "/Menna/fujairah-photography-award/images/fujphotoaward-logo-white-ar.svg"
-    : "/Menna/fujairah-photography-award/images/fujphotoaward-logo-white.svg";
+    ? "/images/fujphotoaward-logo-white-ar.svg"
+    : "/images/fujphotoaward-logo-white.svg";
 
   /* =======================================================
      CLOSE DROPDOWN OUTSIDE / ESCAPE
@@ -903,7 +1055,7 @@ export default function Navbar() {
                         onClick={() =>
                           toggleDropdown(item.label)
                         }
-                        className={`group flex items-center gap-0 py-2 text-[11px] font-medium uppercase tracking-[0.08em] transition-colors duration-300 ${
+                        className={`group flex items-center gap-0 py-2 text-[12px] font-medium uppercase tracking-[0.08em] transition-colors duration-300 ${
                           isLightNavbar
                             ? isActive
                               ? "text-[#19154f]"
@@ -932,7 +1084,7 @@ export default function Navbar() {
                     ) : (
                       <Link
                         href={item.href ?? "/"}
-                        className={`group relative block whitespace-nowrap py-2 text-[11px] font-medium uppercase tracking-[0.08em] transition-colors duration-300 ${
+                        className={`group relative block whitespace-nowrap py-2 text-[12px] font-medium uppercase tracking-[0.08em] transition-colors duration-300 ${
                           isLightNavbar
                             ? isActive
                               ? "text-[#19154f]"
@@ -960,7 +1112,7 @@ export default function Navbar() {
 
                     {hasDropdown && (
                       <div
-                        className={`absolute left-0 top-full w-[190px] pt-4 transition-all duration-300 ${
+                        className={`absolute left-0 top-full w-[210px] pt-4 transition-all duration-300 ${
                           isOpen
                             ? "visible translate-y-0 opacity-100"
                             : "pointer-events-none invisible -translate-y-2 opacity-0"
@@ -991,7 +1143,7 @@ export default function Navbar() {
                                       null
                                     )
                                   }
-                                  className={`group relative flex items-center gap-2 rounded-[9px] p-2 text-[10.5px] font-medium tracking-[0.01em] transition-all duration-300 ${
+                                  className={`group relative flex items-center gap-2 rounded-[9px] p-2 text-[12px] font-medium tracking-[0.01em] transition-all duration-300 ${
                                     isLightNavbar
                                       ? "text-white/60 hover:bg-white/[0.06] hover:text-white"
                                       : "text-[#19154f]/65 hover:bg-[#19154f]/[0.035] hover:text-[#19154f]"
@@ -1063,11 +1215,14 @@ export default function Navbar() {
             </div>
 
           {/* LOGIN */}
-          <div className="ms-5 border-s border-current/10 ps-5">
-            <LoginButton
-              isLight={isLightNavbar}
-            />
-          </div>
+            <div className="ms-5 border-s border-current/10 ps-5">
+              <LoginButton
+                isLight={isLightNavbar}
+                isAuthenticated={isAuthenticated}
+                isLoggingOut={isLoggingOut}
+                onLogout={handleLogout}
+              />
+            </div>
           </div>
 
           {/* =============================================
@@ -1301,6 +1456,9 @@ export default function Navbar() {
             <LoginButton
               isLight={isLightNavbar}
               mobile
+              isAuthenticated={isAuthenticated}
+              isLoggingOut={isLoggingOut}
+              onLogout={handleLogout}
             />
           </div>
 

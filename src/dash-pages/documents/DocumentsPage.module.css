@@ -1,0 +1,692 @@
+.page {
+  min-height: 100%;
+  padding: 36px 32px 56px;
+  color: #19154f;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.title {
+  margin: 0;
+  color: #19154f;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.7px;
+}
+
+.description {
+  margin: 9px 0 0;
+  color: #777582;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.formCard,
+.tableCard {
+  overflow: hidden;
+  border: 1px solid rgba(25, 21, 79, 0.1);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 22px rgba(25, 21, 79, 0.035);
+}
+
+.formCard {
+  margin-bottom: 28px;
+  padding: 26px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  align-items: start;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.label {
+  color: #19154f;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.textInput {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #e4e2eb;
+  outline: none;
+  background: #fff;
+  color: #19154f;
+  font: inherit;
+  font-size: 13px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.textInput::placeholder {
+  color: #a09eaa;
+}
+
+.textInput:focus {
+  border-color: #ee6c4d;
+  box-shadow: 0 0 0 3px rgba(25, 21, 79, 0.07);
+}
+
+.textInput:disabled {
+  background: #f7f6f9;
+  cursor: not-allowed;
+}
+
+.fileControl {
+  display: flex;
+  min-height: 46px;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 6px 5px 12px;
+  border: 1px solid #e4e2eb;
+  background: #fff;
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fileInput:focus-visible + .fileName {
+  outline: 2px solid #19154f;
+  outline-offset: 3px;
+}
+
+.fileName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #777582;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chooseFileButton {
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(25, 21, 79, 0.14);
+  background: #f8f7fa;
+  color: #19154f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.chooseFileButton:hover:not(:disabled) {
+  border-color: #ee6c4d;
+  background: #fff8f5;
+}
+
+.chooseFileButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.fieldHint {
+  margin: 0;
+  color: #8f8d96;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.formError,
+.successMessage {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 18px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.formError {
+  color: #c24135;
+}
+
+.successMessage {
+  color: #28744a;
+}
+
+.successMessage svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.inlineFormActions {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+
+/* Submit button */
+
+.mainButton {
+  position: relative;
+  z-index: 20;
+  display: inline-flex;
+  box-sizing: border-box;
+  min-width: 190px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8em 1.5em;
+  border: 2px solid #ee6c4d;
+  border-radius: 0;
+  background: #ee6c4d;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  outline: none;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  transition:
+    background-color 0.3s ease-in-out,
+    border-color 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+}
+
+.buttonText {
+  display: flex;
+  gap: 8px;
+  color: #fff;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+  transition:
+    padding 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+}
+
+.topKey {
+  position: absolute;
+  top: -2px;
+  inset-inline-start: 0.625rem;
+  width: 1.5625rem;
+  height: 2px;
+  background: #f3f0ec;
+  transition:
+    width 0.5s ease-out,
+    inset-inline-start 0.3s ease-out;
+}
+
+.bottomKey1 {
+  position: absolute;
+  inset-inline-end: 1.875rem;
+  bottom: -2px;
+  width: 1.5625rem;
+  height: 2px;
+  background: #f3f0ec;
+  transition:
+    width 0.5s ease-out,
+    inset-inline-end 0.3s ease-out;
+}
+
+.bottomKey2 {
+  position: absolute;
+  inset-inline-end: 0.625rem;
+  bottom: -2px;
+  width: 0.625rem;
+  height: 2px;
+  background: #f3f0ec;
+  transition:
+    width 0.5s ease-out,
+    inset-inline-end 0.3s ease-out;
+}
+
+.mainButton:hover:not(:disabled) {
+  border-color: #ee6c4d;
+  background: #fff;
+  color: #19154f;
+}
+
+.mainButton:hover:not(:disabled)::before {
+  width: 0.9375rem;
+  background: #19154f;
+}
+
+.mainButton:hover:not(:disabled) .buttonText {
+  padding-inline-start: 0.5em;
+  color: #19154f;
+}
+
+.mainButton:hover:not(:disabled) .topKey {
+  inset-inline-start: -2px;
+  width: 0;
+}
+
+.mainButton:hover:not(:disabled) .bottomKey1,
+.mainButton:hover:not(:disabled) .bottomKey2 {
+  inset-inline-end: 0;
+  width: 0;
+}
+
+.mainButton:focus-visible {
+  outline: 2px solid #19154f;
+  outline-offset: 4px;
+}
+
+.mainButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.tableHeader {
+  display: flex;
+  min-height: 69px;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #eeedf2;
+}
+
+.tableTitle {
+  margin: 0;
+  color: #19154f;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.count {
+  display: inline-flex;
+  min-width: 25px;
+  height: 25px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  background: #f1f0f7;
+  color: #19154f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+}
+
+.table th {
+  padding: 15px 22px;
+  border-inline-end: 1px solid #e9e7ef;
+  background: #f8f7fa;
+  color: #777582;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 17px 22px;
+  border-top: 1px solid #efedf3;
+  border-inline-end: 1px solid #e9e7ef;
+  color: #49475d;
+  font-size: 13px;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.table th:last-child,
+.table td:last-child {
+  border-inline-end: none;
+}
+
+.table tbody tr:first-child td {
+  border-top: none;
+}
+
+.table tbody tr {
+  transition: background 150ms ease;
+}
+
+.table tbody tr:hover {
+  background: #fcfbfd;
+}
+
+.nameHeader,
+.nameCell {
+  width: 60%;
+  text-align: start;
+}
+
+.dateHeader,
+.dateCell {
+  width: 23%;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.actionsHeader,
+.actionsCell {
+  width: 17%;
+  text-align: center;
+}
+
+.table th.actionsHeader,
+.table td.actionsCell {
+  text-align: center;
+}
+
+.documentName {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.fileIcon {
+  display: inline-flex;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #eeedf4;
+  background: #f8f7fb;
+  color: #19154f;
+}
+
+.documentText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.documentTitle {
+  overflow-wrap: anywhere;
+  color: #19154f;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.fileNameHint {
+  overflow: hidden;
+  color: #92909b;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.downloadButton {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid rgba(25, 21, 79, 0.14);
+  background: #fff;
+  color: #19154f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.downloadButton:hover:not(:disabled) {
+  border-color: #ee6c4d;
+  background: #fff8f5;
+  color: #c6543b;
+}
+
+.downloadButton:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.downloadLabel {
+  white-space: nowrap;
+}
+
+.state {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 24px;
+  color: #858390;
+  text-align: center;
+}
+
+.state p {
+  max-width: 440px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.stateIcon {
+  color: #aaa7b8;
+}
+
+.retryButton {
+  display: inline-flex;
+  min-height: 37px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 3px;
+  padding: 0 14px;
+  border: 1px solid rgba(25, 21, 79, 0.16);
+  border-radius: 8px;
+  background: #fff;
+  color: #19154f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.retryButton:hover {
+  border-color: #ee6c4d;
+  background: #fff8f5;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+.page[dir="rtl"] .title {
+  letter-spacing: 0;
+}
+
+.page[dir="rtl"] .fileControl {
+  padding-inline: 12px 6px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 28px 22px 44px;
+  }
+
+  .formGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .inlineFormActions {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  .inlineFormActions .saveButton {
+    min-width: 150px;
+  }
+
+  .nameHeader,
+  .nameCell {
+    width: 55%;
+  }
+
+  .dateHeader,
+  .dateCell {
+    width: 25%;
+  }
+
+  .actionsHeader,
+  .actionsCell {
+    width: 20%;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 24px 14px 36px;
+  }
+
+  .pageHeader {
+    margin-bottom: 22px;
+  }
+
+  .title {
+    font-size: 27px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .formCard {
+    margin-bottom: 22px;
+    padding: 18px 15px;
+    border-radius: 12px;
+  }
+
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inlineFormActions {
+    grid-column: auto;
+  }
+
+  .inlineFormActions .saveButton {
+    width: 100%;
+  }
+
+  .tableCard {
+    border-radius: 12px;
+  }
+
+  .tableHeader {
+    min-height: 61px;
+    padding: 15px;
+  }
+
+  .tableTitle {
+    font-size: 14px;
+  }
+
+  .table th,
+  .table td {
+    padding-inline: 14px;
+  }
+
+  .downloadLabel {
+    display: none;
+  }
+
+  .downloadButton {
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+  }
+
+  .nameHeader,
+  .nameCell,
+  .dateHeader,
+  .dateCell,
+  .actionsHeader,
+  .actionsCell {
+    width: auto;
+  }
+
+  .documentName {
+    gap: 9px;
+  }
+
+  .fileIcon {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinning {
+    animation: none;
+  }
+
+  .textInput,
+  .saveButton,
+  .table tbody tr,
+  .downloadButton,
+  .retryButton {
+    transition: none;
+  }
+}
