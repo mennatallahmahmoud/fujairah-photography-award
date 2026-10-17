@@ -1,4 +1,4 @@
-import { BASE_URL } from "@/services/api";
+import { BASE_URL } from "../api";
 
 export type DocumentItem = {
   id: number;

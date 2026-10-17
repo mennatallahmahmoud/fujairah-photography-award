@@ -8,11 +8,11 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 
-import { getSettings, type SettingsData } from "@/services/settings";
+import { getSettings, type SettingsData } from "@/services/site/settings";
 import {
   sendContactMessage,
   type ContactApiError,
-} from "@/services/contact";
+} from "@/services/site/contact";
 
 import styles from "./ContactPage.module.css";
 
@@ -337,16 +337,6 @@ export default function ContactPage() {
               <span>/</span>
               <span>{t.title}</span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* INTRO */}
-      <section className={styles.intro}>
-        <div className={styles.introInner}>
-          <div className={styles.sectionHeading}>
-            <span>{t.introEyebrow}</span>
-            <h2>{t.introTitle}</h2>
           </div>
         </div>
       </section>

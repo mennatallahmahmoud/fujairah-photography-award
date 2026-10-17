@@ -19,10 +19,9 @@ import {
   participateInEvent,
   type EventItem,
   type EventType,
-} from "@/services/events";
+} from "@/services/site/events";
 
 import styles from "./EventParticipationPage.module.css";
-import { imagePath } from "@/services/imagePath";
 
 type EventParticipationPageProps = {
   eventId: string;

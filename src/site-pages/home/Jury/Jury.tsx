@@ -7,7 +7,7 @@ import gsap from "gsap";
 import styles from "./Jury.module.css";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { getJury, type JuryMember } from "@/services/jury";
+import { getJury, type JuryMember } from "@/services/site/jury";
 
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";

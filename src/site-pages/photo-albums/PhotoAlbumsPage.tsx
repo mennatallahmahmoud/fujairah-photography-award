@@ -12,7 +12,7 @@ import {
   getGalleryAlbums,
   type GalleryAlbum,
   type GalleryAlbumsPagination,
-} from "@/services/photoAlbums";
+} from "@/services/site/photoAlbums";
 
 import styles from "./PhotoAlbumsPage.module.css";
 

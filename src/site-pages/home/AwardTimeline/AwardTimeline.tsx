@@ -4,13 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
 import styles from "./AwardTimeline.module.css";
-import { getTimeline } from "@/services/timeline";
-import type { TimelineItem } from "@/services/timeline";
+import { getTimeline } from "@/services/site/timeline";
+import type { TimelineItem } from "@/services/site/timeline";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
-import { imagePath } from "@/services/imagePath";
 
 type TimelineMessages = {
   backgroundText: string,

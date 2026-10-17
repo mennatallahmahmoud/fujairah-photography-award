@@ -6,11 +6,10 @@ import { useCallback, useEffect, useState } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
-import { imagePath } from "@/services/imagePath";
 import {
   getGalleryAlbum,
   type GalleryAlbum,
-} from "@/services/photoGallery";
+} from "@/services/site/photoGallery";
 import styles from "./PhotoGalleryPage.module.css";
 
 type PhotoGalleryPageProps = {

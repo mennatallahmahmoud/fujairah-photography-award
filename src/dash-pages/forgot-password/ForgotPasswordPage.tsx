@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { forgotPasswordRequest } from "@/services/auth";
+import { forgotPasswordRequest } from "@/services/dashboard/auth";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 import styles from "./ForgotPasswordPage.module.css";
@@ -106,8 +106,8 @@ export default function ForgotPasswordPage() {
               <Image
                 src={
                   isArabic
-                    ? "/images/Fujairah Photography Award-02-ar.png"
-                    : "/images/Fujairah Photography Award-02.png"
+                    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
+                    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png"
                 }
                 alt="Fujairah Photography Award"
                 width={225}

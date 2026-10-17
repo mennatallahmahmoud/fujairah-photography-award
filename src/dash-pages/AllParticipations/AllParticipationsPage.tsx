@@ -9,7 +9,7 @@ import { Eye, FileText, RefreshCw } from "lucide-react";
 import {
   getAllParticipationRequest,
   type AllParticipationItem,
-} from "@/services/all-participation";
+} from "@/services/dashboard/all-participation";
 
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";

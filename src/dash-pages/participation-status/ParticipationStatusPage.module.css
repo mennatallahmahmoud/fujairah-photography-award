@@ -1,0 +1,557 @@
+.page {
+  min-height: 100%;
+  padding: 36px 32px 56px;
+  color: #19154f;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* PAGE HEADER */
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.title {
+  margin: 0;
+  color: #19154f;
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+}
+
+.description {
+  max-width: 650px;
+  margin: 12px 0 0;
+  color: #777581;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* SECTION TITLES */
+
+.sectionTitle {
+  margin: 0;
+  color: #19154f;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+/* PROGRESS CARD */
+
+.progressCard {
+  position: relative;
+  margin-bottom: 34px;
+  padding: 26px 28px 30px;
+  overflow: hidden;
+  border: 1px solid rgba(25, 21, 79, 0.09);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(25, 21, 79, 0.025);
+}
+
+.progressCard > .sectionTitle {
+  margin-bottom: 30px;
+}
+
+.progressTrack {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  isolation: isolate;
+}
+
+.progressStep {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.stepIndicator {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(25, 21, 79, 0.14);
+  border-radius: 50%;
+  background: #fff;
+  color: #8d8b98;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.stepCompleted {
+  border-color: #ee6c4d;
+  background: #ee6c4d;
+  color: #fff;
+}
+
+.stepCurrent {
+  border: 2px solid #ee6c4d;
+  background: #fff7f4;
+  color: #c9583e;
+  box-shadow: 0 0 0 5px rgba(238, 108, 77, 0.09);
+}
+
+.stepLabel {
+  max-width: 170px;
+  margin: 0;
+  color: #9997a2;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+
+.stepLabelReached {
+  color: #696779;
+}
+
+.stepLabelCurrent {
+  color: #19154f;
+  font-weight: 750;
+}
+
+.progressLines {
+  position: absolute;
+  z-index: 0;
+  top: 20px;
+  inset-inline: 10%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  pointer-events: none;
+}
+
+.progressLine {
+  height: 2px;
+  background: #e9e8ef;
+  transition: background-color 180ms ease;
+}
+
+.progressLineCompleted {
+  background: #ee6c4d;
+}
+
+
+/* PARTICIPATIONS SECTION */
+
+.participationsSection {
+  min-width: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.count {
+  display: inline-flex;
+  min-width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border: 1px solid rgba(25, 21, 79, 0.1);
+  border-radius: 8px;
+  background: #f5f4f8;
+  color: #19154f;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+
+.participationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.participationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.participationCard {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(25, 21, 79, 0.09);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 22px rgba(25, 21, 79, 0.025);
+}
+
+.participationCard::before, .participationCard::after {
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 4px;
+    background-color: #19154f;
+    left: 0;
+    top: 0;
+}
+
+
+.participationCard + .participationCard {
+  margin-top: 30px;
+}
+
+.participationCard:hover {
+  border-color: rgba(25, 21, 79, 0.15);
+  box-shadow: 0 8px 26px rgba(25, 21, 79, 0.045);
+}
+
+.participationHeader {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 22px;
+  border-bottom: 1px solid rgba(25, 21, 79, 0.09);
+  background: #f8f7fb;
+}
+
+.participationIndex {
+  color: #9997a2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.participationCode {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid rgba(25, 21, 79, 0.1);
+  border-radius: 7px;
+  background: #fff;
+  color: #19154f;
+  font-size: 12px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+/* DETAIL ROWS */
+
+.detailsTable {
+  display: flex;
+  flex-direction: column;
+}
+
+.detailRow {
+  display: grid;
+  grid-template-columns: minmax(145px, 0.75fr) minmax(0, 1.25fr);
+  align-items: stretch;
+  gap: 0;
+  min-height: 62px;
+  padding: 0;
+  border-bottom: 1px solid #eeedf2;
+}
+
+.detailRow:last-child {
+  border-bottom: 0;
+}
+
+.detailLabel,
+.detailValue {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 22px;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.detailLabel {
+  border-inline-end: 1px solid #eeedf2;
+  color: #777581;
+  font-weight: 550;
+}
+
+.detailValue {
+  color: #343343;
+  font-weight: 600;
+}
+
+/* RESULT BADGES */
+
+.resultBadge {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 30px;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.resultPending {
+  border-color: rgba(184, 126, 39, 0.18);
+  background: #fcf7ed;
+  color: #a06c1e;
+  margin: auto;
+}
+
+.resultShortlisted {
+  border-color: rgba(20, 112, 173, 0.17);
+  background: #eef6fc;
+  color: #1470ad;
+}
+
+.resultWinner {
+  border-color: rgba(40, 116, 76, 0.16);
+  background: #f0f7f2;
+  color: #28744c;
+}
+
+.resultNotSelected {
+  border-color: rgba(180, 35, 24, 0.15);
+  background: #fdf2f1;
+  color: #b42318;
+}
+
+.resultDefault {
+  border-color: rgba(25, 21, 79, 0.1);
+  background: #f6f5f9;
+  color: #777681;
+}
+
+/* EMPTY STATE */
+
+.emptyState {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px 20px;
+  border: 1px solid rgba(25, 21, 79, 0.09);
+  border-radius: 14px;
+  background: #fff;
+  color: #777581;
+  text-align: center;
+}
+
+.emptyState p {
+  max-width: 440px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.stateIcon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgba(25, 21, 79, 0.08);
+  border-radius: 50%;
+  background: #f8f7fb;
+  color: #19154f;
+}
+
+/* RTL */
+
+.page[dir="rtl"] .title {
+  letter-spacing: 0;
+}
+
+.page[dir="rtl"] .stepLabel {
+  letter-spacing: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .page {
+    padding: 25px 20px 40px;
+  }
+
+  .progressCard {
+    padding: 24px 20px 26px;
+  }
+
+  .progressTrack {
+    gap: 8px;
+  }
+
+  .stepLabel {
+    font-size: 11px;
+  }
+
+  .detailRow {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 22px 12px 32px;
+  }
+
+  .pageHeader {
+    margin-bottom: 22px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .description {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  .progressCard {
+    margin-bottom: 28px;
+    padding: 20px 12px 22px;
+    border-radius: 12px;
+  }
+
+  .progressCard > .sectionTitle {
+    margin-bottom: 24px;
+  }
+
+  .sectionTitle {
+    font-size: 16px;
+  }
+
+  .progressTrack {
+    gap: 3px;
+  }
+
+  .progressStep {
+    gap: 10px;
+  }
+
+  .stepIndicator {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .stepIndicator svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .progressLines {
+    top: 15px;
+    inset-inline: 10%;
+  }
+
+  .progressLine {
+    height: 2px;
+  }
+
+  .stepLabel {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .sectionHeader {
+    margin-bottom: 15px;
+  }
+
+  .participationsList {
+    gap: 14px;
+  }
+
+  .participationCard {
+    border-radius: 11px;
+  }
+
+  .participationHeader {
+    min-height: 50px;
+    padding: 10px 14px;
+  }
+
+  .participationCard + .participationCard {
+    margin-top: 14px;
+   }
+
+    .detailLabel,
+    .detailValue {
+     padding: 13px 14px;
+    }
+
+  .detailRow {
+    grid-template-columns: minmax(105px, 0.8fr) minmax(0, 1.2fr);
+    gap: 12px;
+    min-height: 58px;
+    padding: 13px 14px;
+  }
+
+  .detailLabel,
+  .detailValue {
+    font-size: 12px;
+  }
+
+  .resultBadge {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .progressCard {
+    padding-inline: 8px;
+  }
+
+  .stepLabel {
+    font-size: 9px;
+  }
+
+  .detailRow {
+    grid-template-columns: minmax(90px, 0.85fr) minmax(0, 1.15fr);
+    gap: 8px;
+    padding-inline: 11px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .stepIndicator,
+  .stepLabel,
+  .progressLine,
+  .participationCard {
+    transition: none;
+  }
+}

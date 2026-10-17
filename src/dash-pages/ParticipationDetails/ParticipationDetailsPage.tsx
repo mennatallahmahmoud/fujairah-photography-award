@@ -19,7 +19,7 @@ import {
   getParticipationDetailsRequest,
   type AllParticipationItem,
   type ParticipationFile,
-} from "@/services/all-participation";
+} from "@/services/dashboard/all-participation";
 
 import styles from "./ParticipationDetailsPage.module.css";
 

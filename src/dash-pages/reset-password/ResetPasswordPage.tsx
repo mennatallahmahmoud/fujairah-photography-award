@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { resetPasswordRequest } from "@/services/auth";
+import { resetPasswordRequest } from "@/services/dashboard/auth";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 import styles from "../forgot-password/ForgotPasswordPage.module.css";
@@ -122,8 +122,8 @@ export default function ResetPasswordPage() {
               <Image
                 src={
                   isArabic
-                    ? "/images/Fujairah Photography Award-02-ar.png"
-                    : "/images/Fujairah Photography Award-02.png"
+                    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
+                    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png"
                 }
                 alt="Fujairah Photography Award"
                 width={225}

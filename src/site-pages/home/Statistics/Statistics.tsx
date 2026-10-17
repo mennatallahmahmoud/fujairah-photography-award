@@ -16,7 +16,6 @@ import gsap from "gsap";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
-import { imagePath } from "@/services/imagePath";
 
 const statistics = [
   {

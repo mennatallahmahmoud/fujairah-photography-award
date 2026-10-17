@@ -1,4 +1,4 @@
-import { BASE_URL } from "@/services/api";
+import { BASE_URL } from "../api";
 
 export const TOKEN_KEY = "fpa_access_token";
 export const USER_KEY = "fpa_auth_user";

@@ -18,7 +18,7 @@ import {
   USER_KEY,
   loginRequest,
   notifyAuthChanged,
-} from "@/services/auth";
+} from "@/services/dashboard/auth";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
@@ -149,8 +149,8 @@ export default function LoginPage() {
               <Image
                 src={
                   isArabic
-                    ? "/images/Fujairah Photography Award-02-ar.png"
-                    : "/images/Fujairah Photography Award-02.png"
+                    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
+                    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png"
                 }
                 alt="Fujairah Photography Award"
                 width={225}

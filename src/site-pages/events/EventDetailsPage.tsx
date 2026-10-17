@@ -20,11 +20,10 @@ import {
   getEventById,
   type EventItem,
   type EventType,
-} from "@/services/events";
+} from "@/services/site/events";
 
 import { BASE_URL } from "@/services/api";
 import styles from "./EventDetailsPage.module.css";
-import { imagePath } from "@/services/imagePath";
 
 interface EventDetailsPageProps {
   eventId: string;

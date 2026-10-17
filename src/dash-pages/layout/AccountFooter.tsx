@@ -12,7 +12,7 @@ import arMessages from "@/messages/ar.json";
 import {
   getSettings,
   type SettingsData,
-} from "@/services/settings";
+} from "@/services/site/settings";
 
 export default function AccountFooter() {
   const { locale } = useLanguage();
@@ -56,7 +56,7 @@ export default function AccountFooter() {
 
   return (
     <footer
-      dir={locale === "ar" ? "rtl" : "ltr"}
+      dir="ltr"
       className="mt-auto w-full border-t border-[#19154f]/10 bg-[#f8f6f2]"
     >
       <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-5 py-5 text-center sm:flex-row sm:px-8 sm:text-start lg:px-10">
@@ -69,7 +69,6 @@ export default function AccountFooter() {
 
         {/* Powered By */}
         <div
-          dir="ltr"
           className="flex items-center justify-center gap-2"
         >
           <span className="text-[10px] tracking-wide text-[#19154f]/50">
@@ -84,7 +83,7 @@ export default function AccountFooter() {
             className="flex items-center"
           >
             <Image
-              src="/images/sv-logo.png"
+              src="/Menna/fujairah-photography-award/images/sv-logo.png"
               alt="Smart Vision"
               width={80}
               height={40}

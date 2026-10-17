@@ -8,10 +8,9 @@ import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
-import { getSponsors, type Sponsor } from "@/services/sponsors";
+import { getSponsors, type Sponsor } from "@/services/site/sponsors";
 
 import styles from "./SponsorsPage.module.css";
-import { imagePath } from "@/services/imagePath";
 
 const SKELETON_COUNT = 3;
 

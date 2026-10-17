@@ -121,7 +121,7 @@
   z-index: 2;
   width: min(1380px, calc(100% - 100px));
   margin: 0 auto;
-  padding: 150px 0 65px;
+  padding: 0 0 40px;
 }
 
 .headerContent {
@@ -134,7 +134,7 @@
   gap: 14px;
   margin-bottom: 24px;
   color: #ee6c4d;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.22em;
 }
@@ -149,7 +149,7 @@
 .headerContent h1 {
   margin: 0;
   color: #ffffff;
-  font-size: clamp(48px, 6vw, 88px);
+  font-size: clamp(46px, 5.8vw, 86px);
   line-height: 0.9;
   font-weight: 600;
   letter-spacing: -0.06em;
@@ -161,7 +161,7 @@
   gap: 11px;
   margin-top: 30px;
   color: rgba(255, 255, 255, 0.35);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -191,7 +191,7 @@
 .newsHero {
   position: relative;
   z-index: 1;
-  padding: 100px 0 40px;
+  padding: 100px 0 0;
 }
 
 .newsHeroInner {
@@ -267,7 +267,7 @@
 .dateBlock {
   display: flex;
   align-items: center;
-  gap: 17px;
+  gap: 10px;
   margin-bottom: 30px;
   padding: 18px 0;
   border-top: 1px solid rgba(25, 21, 79, 0.12);
@@ -275,8 +275,8 @@
 }
 
 .dateIcon {
-  width: 48px;
-  height: 48px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
 
   display: flex;
@@ -295,14 +295,14 @@
 
 .dateText span {
   color: #8f8d96;
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.2em;
 }
 
 .dateText strong {
   color: #19154f;
-  font-size: clamp(18px, 2vw, 24px);
+  font-size: clamp(17px, 1.9vw, 23px);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.025em;
@@ -317,7 +317,7 @@
   margin: 0;
 
   color: #19154f;
-  font-size: clamp(28px, 3vw, 46px);
+  font-size: clamp(26px, 2.8vw, 44px);
   font-weight: 600;
   line-height: 1;
 }
@@ -444,9 +444,7 @@
   width: min(1180px, calc(100% - 100px));
   margin: 0 auto;
 
-  padding: 40px 0 0;
-
-  border-top: 1px solid rgba(25, 21, 79, 0.1);
+  padding: 18px 0 0;
 }
 
 .storyIntro {
@@ -511,7 +509,7 @@
   z-index: 1;
   text-align: center;
   width: min(960px, calc(100% - 100px));
-  margin: 75px auto 0;
+  margin: 20px auto 0;
 
   padding: 27px 0;
 
@@ -711,14 +709,14 @@
   /* DATE */
 
   .dateBlock {
-    gap: 14px;
-    margin-bottom: 26px;
+    gap: 8;
+    bottom: 26px;
     padding: 15px 0;
   }
 
   .dateIcon {
-    width: 43px;
-    height: 43px;
+    width: 30px;
+    height: 30px;
   }
 
   .dateText span {
@@ -828,14 +826,14 @@
   /* DATE */
 
   .dateBlock {
-    gap: 11px;
+    gap: 6px;
     margin-bottom: 22px;
     padding: 13px 0;
   }
 
   .dateIcon {
-    width: 39px;
-    height: 39px;
+    width: 16px;
+    height: 16px;
   }
 
   .dateIcon svg {

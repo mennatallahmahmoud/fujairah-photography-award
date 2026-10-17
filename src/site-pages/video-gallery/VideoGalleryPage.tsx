@@ -9,9 +9,8 @@ import arMessages from "@/messages/ar.json";
 import {
   getGalleryVideos,
   type GalleryVideo,
-} from "@/services/videoGallery";
+} from "@/services/site/videoGallery";
 import styles from "./VideoGalleryPage.module.css";
-import { imagePath } from "@/services/imagePath";
 
 function getYouTubeVideoId(
   url: string | null | undefined,

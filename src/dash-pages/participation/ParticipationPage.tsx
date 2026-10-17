@@ -19,7 +19,7 @@ import {
   submitParticipationRequest,
   type ParticipationFormData,
   type ParticipationPayload,
-} from "@/services/participation";
+} from "@/services/dashboard/participation";
 
 import styles from "./ParticipationPage.module.css";
 

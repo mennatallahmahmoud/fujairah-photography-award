@@ -21,7 +21,7 @@ import {
   getNews,
   type NewsItem,
   type NewsPagination,
-} from "@/services/news";
+} from "@/services/site/news";
 
 const getNewsDetailsUrl = (newsId: number) =>
   `/media/news/details/?id=${newsId}`;
@@ -37,26 +37,28 @@ export default function NewsPage() {
      ===================================================== */
 
   const yearOptions = [
-    "All Years",
-    "2026 / 2027",
-    "2025",
-    "2024",
-    "2023",
-    "2022",
-    "2021",
-    "2020",
-    "2019",
-    "2018",
-    "2017",
+    { value: "all", label: t.allYears },
+    { value: "2026", label: "2026" },
+    { value: "2025", label: "2025" },
+    { value: "2024", label: "2024" },
+    { value: "2023", label: "2023" },
+    { value: "2022", label: "2022" },
+    { value: "2021", label: "2021" },
+    { value: "2020", label: "2020" },
+    { value: "2019", label: "2019" },
+    { value: "2018", label: "2018" },
+    { value: "2017", label: "2017" },
   ];
 
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("All Years");
+  const [filter, setFilter] = useState("all");
 
   const [appliedSearch, setAppliedSearch] = useState("");
   const [appliedDate, setAppliedDate] = useState("");
 
   const [isYearOpen, setIsYearOpen] = useState(false);
+
+  
 
   /* =====================================================
      NEWS STATE
@@ -189,7 +191,7 @@ export default function NewsPage() {
     const nextSearch = search.trim();
 
     const nextDate =
-      filter === "All Years"
+      filter === "all"
         ? ""
         : filter === "2026 / 2027"
           ? "2026"
@@ -294,7 +296,9 @@ export default function NewsPage() {
                 strokeWidth={1.4}
               />
 
-              <span>{filter}</span>
+              <span>
+                {yearOptions.find((year) => year.value === filter)?.label}
+              </span>
 
               <ChevronDown
                 className={`${styles.selectArrow} ${
@@ -313,18 +317,16 @@ export default function NewsPage() {
               >
                 {yearOptions.map((year) => (
                   <button
-                    key={year}
+                    key={year.value}
                     type="button"
                     className={`${styles.selectOption} ${
-                      filter === year
-                        ? styles.selectOptionActive
-                        : ""
+                      filter === year.value ? styles.selectOptionActive : ""
                     }`}
-                    onClick={() => handleFilterChange(year)}
+                    onClick={() => handleFilterChange(year.value)}
                     role="option"
-                    aria-selected={filter === year}
+                    aria-selected={filter === year.value}
                   >
-                    {year}
+                    {year.label}
                   </button>
                 ))}
               </div>

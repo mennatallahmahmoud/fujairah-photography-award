@@ -1,5 +1,5 @@
 
-import { BASE_URL } from "@/services/api";
+import { BASE_URL } from "../api";
 
 export type ParticipationTopic = {
   id: number;

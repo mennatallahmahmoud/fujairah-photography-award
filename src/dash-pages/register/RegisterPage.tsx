@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -24,22 +23,26 @@ import {
   CalendarDays,
   Mail,
   Phone,
+  PhoneCall,
   Upload,
   UserRound,
-  UsersRound,
   X,
 } from "lucide-react";
+import {
+  defaultCountries,
+  parseCountry,
+} from "react-international-phone";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import {
   getCountriesRequest,
   registerRequest,
   saveAuthSession,
-} from "@/services/auth";
+} from "@/services/dashboard/auth";
 import type {
   ApiCountry,
   RegisterResponse,
-} from "@/services/auth";
+} from "@/services/dashboard/auth";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 import styles from "./RegisterPage.module.css";
@@ -130,6 +133,7 @@ function CustomDropdown({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={`${id}-menu`}
+        aria-invalid={Boolean(error)}
         onClick={() => setIsOpen((current) => !current)}
       >
         <span className={styles.selectIcon}>{icon}</span>
@@ -198,6 +202,216 @@ function CustomDropdown({
               )}
             </button>
           ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+type CountryCodeDropdownProps = {
+  id: string;
+  value: string;
+  placeholder: string;
+  isArabic: boolean;
+  error?: string;
+  onChange: (value: string) => void;
+};
+
+const callingCountries = defaultCountries.map(parseCountry);
+
+function getCountryCodeLabel(iso2: string) {
+  return iso2.toUpperCase();
+}
+
+function CountryCodeDropdown({
+  id,
+  value,
+  placeholder,
+  isArabic,
+  error,
+  onChange,
+}: CountryCodeDropdownProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [search, setSearch] = useState("");
+
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  const selectedCountry = callingCountries.find(
+    (country) => country.dialCode === value,
+  );
+
+  const normalizedSearch = search
+    .trim()
+    .toLowerCase()
+    .replace(/^\+/, "");
+
+  const filteredCountries = callingCountries.filter(
+    (country) =>
+      country.name.toLowerCase().includes(normalizedSearch) ||
+      country.dialCode.includes(normalizedSearch) ||
+      country.iso2.toLowerCase().includes(normalizedSearch),
+  );
+
+  useEffect(() => {
+    function handleOutsideClick(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+        setSearch("");
+      }
+    }
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        setSearch("");
+      }
+    }
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      searchRef.current?.focus();
+    }
+  }, [isOpen]);
+
+  return (
+    <div
+      ref={dropdownRef}
+      className={styles.countryCodeSelect}
+      dir={isArabic ? "rtl" : "ltr"}
+    >
+      <button
+        id={id}
+        type="button"
+        className={`${styles.countryCodeTrigger} ${
+          error ? styles.inputError : ""
+        }`}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        aria-controls={`${id}-menu`}
+        onClick={() => setIsOpen((current) => !current)}
+      >
+        <PhoneCall size={16} strokeWidth={1.7} aria-hidden="true" stroke="#ee6c4d"/>
+
+        <span className={styles.countryCodeSelected}>
+          {selectedCountry ? (
+            <>
+              <span className={styles.countryCodeAbbreviation}>
+                {getCountryCodeLabel(selectedCountry.iso2)}
+              </span>
+
+              <span dir="ltr">
+                +{selectedCountry.dialCode}
+              </span>
+            </>
+          ) : (
+            <span className={styles.countryCodePlaceholder}>
+              {placeholder}
+            </span>
+          )}
+        </span>
+
+        <ArrowDown
+          size={15}
+          className={`${styles.selectArrow} ${
+            isOpen ? styles.selectArrowOpen : ""
+          }`}
+          aria-hidden="true"
+        />
+      </button>
+
+      {isOpen && (
+        <div
+          id={`${id}-menu`}
+          className={styles.countryCodeMenu}
+        >
+          <div className={styles.countryCodeSearchWrap}>
+            <input
+              ref={searchRef}
+              type="search"
+              className={styles.countryCodeSearch}
+              placeholder={
+                isArabic
+                  ? "ابحث عن دولة..."
+                  : "Search countries..."
+              }
+              value={search}
+              onChange={(event) =>
+                setSearch(event.target.value)
+              }
+              aria-label={
+                isArabic
+                  ? "البحث عن دولة"
+                  : "Search countries"
+              }
+            />
+          </div>
+
+          <div
+            className={styles.countryCodeOptions}
+            role="listbox"
+            aria-labelledby={id}
+          >
+            {filteredCountries.length > 0 ? (
+              filteredCountries.map((country, index) => (
+                <button
+                  key={`${country.iso2}-${country.dialCode}-${index}`}
+                  type="button"
+                  role="option"
+                  aria-selected={value === country.dialCode}
+                  className={`${styles.countryCodeOption} ${
+                    value === country.dialCode
+                      ? styles.countryCodeOptionActive
+                      : ""
+                  }`}
+                  onClick={() => {
+                    onChange(country.dialCode);
+                    setIsOpen(false);
+                    setSearch("");
+                  }}
+                >
+                  <span className={styles.countryCodeAbbreviation}>
+                    {getCountryCodeLabel(country.iso2)}
+                  </span>
+
+                  <span
+                    className={styles.countryCodeCountryName}
+                  >
+                    {country.name}
+                  </span>
+
+                  <span
+                    className={styles.countryCodeDial}
+                    dir="ltr"
+                  >
+                    +{country.dialCode}
+                  </span>
+
+                  {value === country.dialCode && (
+                    <Check size={14} aria-hidden="true" />
+                  )}
+                </button>
+              ))
+            ) : (
+              <p className={styles.countryCodeEmpty}>
+                {isArabic
+                  ? "لا توجد دولة مطابقة"
+                  : "No matching countries"}
+              </p>
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -285,7 +499,10 @@ export default function RegisterPage() {
     .trim()
     .replace(/[\s\-().]/g, "");
 
-  const countryCodeDigits = normalizedCountryCode.replace(/\D/g, "");
+  const countryCodeDigits = normalizedCountryCode.replace(
+    /\D/g,
+    "",
+  );
 
   const formattedCountryCode = countryCodeDigits
     ? `+${countryCodeDigits}`
@@ -371,7 +588,6 @@ export default function RegisterPage() {
       nextErrors.fullName = t.nameInvalid;
     }
 
-    // Date of birth validation
     const today = new Date();
     const todayDate = [
       today.getFullYear(),
@@ -531,8 +747,6 @@ export default function RegisterPage() {
 
       let phoneWithoutDialCode = normalizedPhone;
 
-      // If the user enters the full international number in the phone
-      // field, remove the country prefix before sending it separately.
       if (
         normalizedPhone.startsWith("+") &&
         countryCodeDigits &&
@@ -547,16 +761,10 @@ export default function RegisterPage() {
         {
           name: fullName.trim(),
           dob,
-          // Send the numeric country ID returned by /countries.
           nat: Number(nationality),
-
           gender,
-
-          // Send the country calling code separately from the phone.
           country_code: formattedCountryCode,
-
           phone: phoneWithoutDialCode,
-
           email: email.trim(),
           password,
           pass_file: passport,
@@ -653,8 +861,8 @@ export default function RegisterPage() {
               <Image
                 src={
                   isArabic
-                    ? "/images/Fujairah Photography Award-02-ar.png"
-                    : "/images/Fujairah Photography Award-02.png"
+                    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
+                    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png"
                 }
                 alt="Fujairah Photography Award"
                 width={225}
@@ -691,8 +899,11 @@ export default function RegisterPage() {
                   </div>
                 </div>
 
+                {/* Name, date of birth and nationality */}
                 <div className={styles.fieldsGrid}>
-                  <div className={styles.field}>
+                  <div
+                    className={`${styles.field} ${styles.fullWidth}`}
+                  >
                     <label htmlFor="register-name">
                       {t.name}
                     </label>
@@ -754,8 +965,12 @@ export default function RegisterPage() {
                         max={(() => {
                           const today = new Date();
                           const year = today.getFullYear();
-                          const month = String(today.getMonth() + 1).padStart(2, "0");
-                          const day = String(today.getDate()).padStart(2, "0");
+                          const month = String(
+                            today.getMonth() + 1,
+                          ).padStart(2, "0");
+                          const day = String(
+                            today.getDate(),
+                          ).padStart(2, "0");
 
                           return `${year}-${month}-${day}`;
                         })()}
@@ -774,7 +989,6 @@ export default function RegisterPage() {
                     )}
                   </div>
 
-                  {/* Row 2: Nationality + Gender */}
                   <div className={styles.field}>
                     <label htmlFor="register-nationality">
                       {t.nationality}
@@ -812,67 +1026,29 @@ export default function RegisterPage() {
                       </p>
                     )}
                   </div>
+                </div>
 
-                  <div className={styles.field}>
-                    <label htmlFor="register-gender">
-                      {t.gender}
-                    </label>
-
-                    <CustomDropdown
-                      id="register-gender"
-                      value={gender}
-                      placeholder={t.genderPlaceholder}
-                      options={genderOptions}
-                      icon={
-                        <UsersRound size={17} strokeWidth={1.6} />
-                      }
-                      isArabic={isArabic}
-                      error={errors.gender}
-                      onChange={(value) => {
-                        setGender(value);
-                        clearFieldError("gender");
-                      }}
-                    />
-
-                    {errors.gender && (
-                      <p className={styles.fieldError}>
-                        {errors.gender}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Row 3: Country code + Phone */}
-                  <div className={styles.field}>
+                {/* Country calling code and phone number */}
+                <div className={styles.phoneFieldsRow}>
+                  <div
+                    className={`${styles.field} ${styles.countryCodeField}`}
+                  >
                     <label htmlFor="register-country-code">
                       {t.countryCode}
                     </label>
 
-                    <div
-                      className={`${styles.inputWrap} ${
-                        errors.countryCode ? styles.inputError : ""
-                      }`}
-                    >
-                      <Globe2
-                        className={styles.fieldIcon}
-                        size={17}
-                      />
-
-                      <input
-                        id="register-country-code"
-                        name="country_code"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel-country-code"
-                        placeholder={t.countryCodePlaceholder}
-                        value={countryCode}
-                        aria-invalid={Boolean(errors.countryCode)}
-                        onChange={(event) => {
-                          setCountryCode(event.target.value);
-                          clearFieldError("countryCode");
-                          clearFieldError("phone");
-                        }}
-                      />
-                    </div>
+                    <CountryCodeDropdown
+                      id="register-country-code"
+                      value={countryCodeDigits}
+                      placeholder={t.countryCodePlaceholder}
+                      isArabic={isArabic}
+                      error={errors.countryCode}
+                      onChange={(value) => {
+                        setCountryCode(value);
+                        clearFieldError("countryCode");
+                        clearFieldError("phone");
+                      }}
+                    />
 
                     {errors.countryCode && (
                       <p className={styles.fieldError}>
@@ -881,7 +1057,9 @@ export default function RegisterPage() {
                     )}
                   </div>
 
-                  <div className={styles.field}>
+                  <div
+                    className={`${styles.field} ${styles.phoneField}`}
+                  >
                     <label htmlFor="register-phone">
                       {t.phone}
                     </label>
@@ -924,61 +1102,111 @@ export default function RegisterPage() {
                   </div>
                 </div>
 
-                <fieldset className={styles.optionalFieldset}>
-                  <legend>{t.peopleOfDetermination}</legend>
+                <div className={styles.personalOptionsRow}>
+                  <fieldset
+                    className={`${styles.field} ${styles.genderField}`}
+                    aria-describedby={
+                      errors.gender ? "register-gender-error" : undefined
+                    }
+                  >
+                    <legend>{t.gender}</legend>
 
-                  <div className={styles.radioGroup}>
-                    <label className={styles.radioOption}>
-                      <input
-                        type="radio"
-                        name="peopleOfDetermination"
-                        value="yes"
-                        checked={peopleOfDetermination === "yes"}
-                        onChange={() =>
-                          setPeopleOfDetermination("yes")
-                        }
-                      />
-                      <span className={styles.customRadio} />
-                      <span>{t.yes}</span>
-                    </label>
+                    <div
+                      className={styles.radioGroup}
+                      role="radiogroup"
+                      aria-label={t.gender}
+                    >
+                      {genderOptions.map((option) => (
+                        <label
+                          key={option.value}
+                          className={`${styles.radioOption} ${
+                            gender === option.value
+                              ? styles.genderRadioSelected
+                              : ""
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="gender"
+                            value={option.value}
+                            checked={gender === option.value}
+                            onChange={() => {
+                              setGender(option.value);
+                              clearFieldError("gender");
+                            }}
+                          />
 
-                    <label className={styles.radioOption}>
-                      <input
-                        type="radio"
-                        name="peopleOfDetermination"
-                        value="no"
-                        checked={peopleOfDetermination === "no"}
-                        onChange={() => {
-                          setPeopleOfDetermination("no");
-                          setDeterminationDetails("");
-                        }}
-                      />
-                      <span className={styles.customRadio} />
-                      <span>{t.no}</span>
-                    </label>
-                  </div>
-
-                  {peopleOfDetermination === "yes" && (
-                    <div className={styles.detailsField}>
-                      <textarea
-                        name="determinationDetails"
-                        rows={3}
-                        maxLength={1000}
-                        placeholder={t.detailsPlaceholder}
-                        value={determinationDetails}
-                        onChange={(event) =>
-                          setDeterminationDetails(event.target.value)
-                        }
-                      />
-
-                      <span className={styles.optionalHint}>
-                        {t.detailsOptional}
-                      </span>
+                          <span className={styles.customRadio} />
+                          <span>{option.label}</span>
+                        </label>
+                      ))}
                     </div>
-                  )}
-                </fieldset>
+
+                    {errors.gender && (
+                      <p
+                        id="register-gender-error"
+                        className={styles.fieldError}
+                      >
+                        {errors.gender}
+                      </p>
+                    )}
+                  </fieldset>
+
+                  <fieldset className={styles.optionalFieldset}>
+                    <legend>{t.peopleOfDetermination}</legend>
+
+                    <div className={styles.radioGroup}>
+                      <label className={styles.radioOption}>
+                        <input
+                          type="radio"
+                          name="peopleOfDetermination"
+                          value="yes"
+                          checked={peopleOfDetermination === "yes"}
+                          onChange={() => setPeopleOfDetermination("yes")}
+                        />
+                        <span className={styles.customRadio} />
+                        <span>{t.yes}</span>
+                      </label>
+
+                      <label className={styles.radioOption}>
+                        <input
+                          type="radio"
+                          name="peopleOfDetermination"
+                          value="no"
+                          checked={peopleOfDetermination === "no"}
+                          onChange={() => {
+                            setPeopleOfDetermination("no");
+                            setDeterminationDetails("");
+                          }}
+                        />
+                        <span className={styles.customRadio} />
+                        <span>{t.no}</span>
+                      </label>
+                    </div>
+
+                    {peopleOfDetermination === "yes" && (
+                      <div className={styles.detailsField}>
+                        <textarea
+                          name="determinationDetails"
+                          rows={3}
+                          maxLength={1000}
+                          placeholder={t.detailsPlaceholder}
+                          value={determinationDetails}
+                          onChange={(event) =>
+                            setDeterminationDetails(event.target.value)
+                          }
+                        />
+
+                        <span className={styles.optionalHint}>
+                          {t.detailsOptional}
+                        </span>
+                      </div>
+                    )}
+                  </fieldset>
+                </div>
               </section>
 
+              {/* Account details */}
               <section className={styles.formSection}>
                 <div className={styles.sectionHeading}>
                   <span className={styles.sectionIcon}>
@@ -1095,6 +1323,7 @@ export default function RegisterPage() {
                 </div>
               </section>
 
+              {/* Attachments */}
               <section className={styles.formSection}>
                 <div className={styles.sectionHeading}>
                   <span className={styles.sectionIcon}>

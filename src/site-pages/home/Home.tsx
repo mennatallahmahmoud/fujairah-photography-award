@@ -6,6 +6,7 @@ import AwardTimeline from "@/site-pages/home/AwardTimeline/AwardTimeline";
 import AwardCategories from "@/site-pages/home/AwardCategories/AwardCategories";
 import Statistics from "@/site-pages/home/Statistics/Statistics";
 import UpcomingEvents from "./UpcomingEvents/UpcomingEvents";
+import NewsSection from "./News/News";
 
 export default function HomePage() {
   return (
@@ -16,8 +17,9 @@ export default function HomePage() {
         <AwardTimeline />
         <AwardCategories />
         <Jury />
-        <Statistics />
         <UpcomingEvents />
+        <NewsSection />
+        <Statistics />
       </CinematicPageSlider>
     </main>
   );

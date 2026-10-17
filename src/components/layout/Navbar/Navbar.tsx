@@ -15,11 +15,11 @@ import {
   AUTH_EVENT,
   logoutRequest,
   notifyAuthChanged,
-} from "@/services/auth";
+} from "@/services/dashboard/auth";
 import {
   getSettings,
   type SettingsSocial,
-} from "@/services/settings";
+} from "@/services/site/settings";
 
 type DropdownItem = {
   label: string;
@@ -889,11 +889,11 @@ const handleLogout = async () => {
 
   const logoSrc = isLightNavbar
   ? isArabic
-    ? "/images/Fujairah Photography Award-02-ar.png"
-    : "/images/Fujairah Photography Award-02.png"
+    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
+    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png"
   : isArabic
-    ? "/images/fujphotoaward-logo-white-ar.svg"
-    : "/images/fujphotoaward-logo-white.svg";
+    ? "/Menna/fujairah-photography-award/images/fujphotoaward-logo-white-ar.svg"
+    : "/Menna/fujairah-photography-award/images/fujphotoaward-logo-white.svg";
 
   /* =======================================================
      CLOSE DROPDOWN OUTSIDE / ESCAPE

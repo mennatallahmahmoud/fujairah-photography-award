@@ -7,8 +7,7 @@ import styles from "./AwardTimelinePage.module.css";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
-import { imagePath } from "@/services/imagePath";
-import { getTimeline, type TimelineItem } from "@/services/timeline";
+import { getTimeline, type TimelineItem } from "@/services/site/timeline";
 
 export default function AwardTimelinePage() {
   const { locale } = useLanguage();

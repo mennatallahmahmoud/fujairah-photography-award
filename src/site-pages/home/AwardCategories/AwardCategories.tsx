@@ -9,11 +9,10 @@ import styles from "./AwardCategories.module.css";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
-import { imagePath } from "@/services/imagePath";
 import {
   getCategories,
   type AwardCategory,
-} from "@/services/categories";
+} from "@/services/site/categories";
 import Link from "next/link";
 
 function CategorySkeleton() {

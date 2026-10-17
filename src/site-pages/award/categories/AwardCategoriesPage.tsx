@@ -5,11 +5,10 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { getCategories, type AwardCategory } from "@/services/categories";
+import { getCategories, type AwardCategory } from "@/services/site/categories";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 import styles from "./AwardCategoriesPage.module.css";
-import { imagePath } from "@/services/imagePath";
 
 export default function AwardCategoriesPage() {
   const { locale } = useLanguage();

@@ -13,11 +13,10 @@ import gsap from "gsap";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
-import { imagePath } from "@/services/imagePath";
 import {
   getHeroSection,
   type HeroSlide,
-} from "@/services/home";
+} from "@/services/site/home";
 import styles from "./Hero.module.css";
 import Link from "next/link";
 
@@ -510,7 +509,7 @@ export default function AwardHero() {
         data-page-layer="background"
       >
         <Image
-          src="/images/1717512964.jpg"
+          src="/Menna/fujairah-photography-award/images/1717512964.jpg"
           alt=""
           fill
           priority
@@ -520,7 +519,7 @@ export default function AwardHero() {
 
         <div className={styles.staticOverlay}>
           <Image
-            src="/images/fpa-opening-card.svg"
+            src="/Menna/fujairah-photography-award/images/fpa-opening-card.svg"
             alt={t.awardAlt}
             width={200}
             height={100}

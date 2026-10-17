@@ -9,8 +9,9 @@
       "timeline": "Timeline",
       "categories": "Categories",
       "jury": "Jury",
-      "statistics": "Statistics",
-      "upcomingEvents": "Upcoming Events"
+      "upcomingEvents": "Upcoming Events",
+      "news": "Latest News",
+      "statistics": "Statistics"
     }
   },
   "navbar": {
@@ -80,7 +81,7 @@
   "leadershipMessages": {
     "backgroundText": "VISION",
     "eyebrow": "THE PEOPLE BEHIND THE VISION",
-    "heading": "MESSAGES FROM THE LEADERSHIP",
+    "heading": "Message From The Leadership",
     "description": "Thoughts, visions and messages from the leaders shaping the journey of Fujairah Photography Award.",
     "axisLabel": "LEADERSHIP",
     "readMore": "Read Full Message",
@@ -90,7 +91,7 @@
   "homeTimeline": {
     "backgroundText": "JOURNEY",
     "eyebrow": "Every Moment Leads to the Final Frame",
-    "heading": "The Award Timeline",
+    "heading": "Award Timeline",
     "description": "From the announcement of a new season to the celebration of its winners.",
     "loading": "Loading award timeline",
     "error": "Unable to load the award timeline. Please try again.",
@@ -118,6 +119,31 @@
     "retry": "Try again",
     "noImage": "No image available",
     "more": "Read more"
+  },
+  "homeUpcomingEvents": {
+    "backgroundText": "EVENTS",
+    "eyebrow": "WHAT'S NEXT",
+    "title": "Upcoming Events",
+    "description": "Discover upcoming workshops, creative gatherings, and photography experiences designed to inspire new perspectives, develop your skills, and bring the photography community together.",
+    "viewEventsLabel": "Explore upcoming workshops",
+    "status": "EVENT UPDATE",
+    "emptyTitle": "A New Chapter Awaits.",
+    "emptyDescription": "There are no upcoming events at the moment. Stay tuned for new experiences and opportunities coming your way.",
+    "footerText": "Stay connected. More to come."
+  },
+  "homeNews": {
+    "backgroundText": "LATEST NEWS",
+    "eyebrow": "STORIES THAT MATTERS",
+    "title": "Latest Updates",
+    "description": "Discover the latest news, stories, and moments from Fujairah Photography Award.",
+    "viewAll": "VIEW ALL NEWS",
+    "readMore": "READ STORY",
+    "emptyTitle": "No news available",
+    "emptyDescription": "There are no news articles to display at the moment.",
+    "errorTitle": "News unavailable",
+    "errorDescription": "We couldn't load the latest news. Please try again later.",
+    "loading": "Loading news...",
+    "retry": "Try again"
   },
   "homeStatistics": {
     "backgroundText": "STATISTICS",
@@ -148,17 +174,6 @@
         "description": "A growing local creative community shaping the story of photography in the UAE."
       }
     }
-  },
-  "homeUpcomingEvents": {
-    "backgroundText": "EVENTS",
-    "eyebrow": "WHAT'S NEXT",
-    "title": "Upcoming Events",
-    "description": "Discover upcoming workshops, creative gatherings, and photography experiences designed to inspire new perspectives, develop your skills, and bring the photography community together.",
-    "viewEventsLabel": "Explore upcoming workshops",
-    "status": "EVENT UPDATE",
-    "emptyTitle": "A New Chapter Awaits.",
-    "emptyDescription": "There are no upcoming events at the moment. Stay tuned for new experiences and opportunities coming your way.",
-    "footerText": "Stay connected. More to come."
   },
   "about": {
     "eyebrow": "THE STORY BEHIND THE AWARD",
@@ -227,6 +242,7 @@
     "emptyDescription": "There are no news articles available at the moment.",
     "previousPage": "Previous page",
     "nextPage": "Next page",
+    "allYears": "All Years",
     "goToPage": "Go to page"
   },
   "newsDetails": {
@@ -354,7 +370,7 @@
       "title": "Workshops & Events",
       "home": "Home",
       "sectionEyebrow": "LEARN & EXPLORE",
-      "sectionTitle": "WORKSHOPS",
+      "sectionTitle": "Workshops & Events",
       "startDate": "START DATE",
       "endDate": "END DATE",
       "viewDetails": "VIEW DETAILS",
@@ -370,12 +386,12 @@
       "emptyDescription": "There are no workshops to display at the moment.",
       "searchPlaceholder": "Search workshops",
       "search": "SEARCH",
-      "filterByYear": "Filter workshops by year",
+      "filterByYear": "Filter Workshops & Events by year",
       "upcoming": "UPCOMING",
       "current": "CURRENT",
-      "noUpcomingTitle": "NO UPCOMING WORKSHOPS",
-      "noUpcomingDescription": "There are currently no upcoming workshops.",
-      "noResultsTitle": "NO WORKSHOPS FOUND",
+      "noUpcomingTitle": "NO UPCOMING Workshops & Events",
+      "noUpcomingDescription": "There are currently no upcoming Workshops & Events.",
+      "noResultsTitle": "NO Workshops & Events FOUND",
       "noResultsDescription": "Try adjusting your search or year filter.",
       "previousPage": "Previous page",
       "nextPage": "Next page",
@@ -852,6 +868,31 @@
       "retry": "Try Again",
       "unavailable": "Unavailable",
       "imageUnavailable": "Image unavailable"
+    },
+    "participationStatus": {
+      "title": "Subscription Status",
+      "description": "Track the progress of your submitted participations through the award stages.",
+      "progressTitle": "Award Progress",
+      "stages": [
+        "Subscribed",
+        "Under Screening",
+        "Under Judging",
+        "Shortlisted Works Selected",
+        "Winners Selected"
+      ],
+      "participationsTitle": "Participation Details",
+      "participationNumber": "Subscription Number",
+      "topic": "Category",
+      "date": "Submission Date",
+      "result": "Result",
+      "unavailable": "Not available",
+      "noParticipations": "No participations found.",
+      "results": {
+        "pending": "Under Review",
+        "shortlisted": "Shortlisted",
+        "winner": "Winner",
+        "notSelected": "Not Selected"
+      }
     },
     "documents": {
       "title": "My Documents",

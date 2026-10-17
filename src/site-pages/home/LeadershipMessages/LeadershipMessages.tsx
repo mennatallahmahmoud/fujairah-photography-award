@@ -6,14 +6,13 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import gsap from "gsap";
 
-import { getChairmanMessage } from "@/services/chairman";
-import { getExecutiveDirectorMessage } from "@/services/executiveDirector";
+import { getChairmanMessage } from "@/services/site/chairman";
+import { getExecutiveDirectorMessage } from "@/services/site/executiveDirector";
 
-import type { ChairmanData } from "@/services/chairman";
-import type { ExecutiveDirectorData } from "@/services/executiveDirector";
+import type { ChairmanData } from "@/services/site/chairman";
+import type { ExecutiveDirectorData } from "@/services/site/executiveDirector";
 
 import styles from "./LeadershipMessages.module.css";
-import { imagePath } from "@/services/imagePath";
 
 type LeaderId = "chairman" | "director";
 

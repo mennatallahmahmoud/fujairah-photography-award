@@ -14,7 +14,7 @@ import {
   logoutRequest,
   notifyAuthChanged,
   type AuthUser,
-} from "@/services/auth";
+} from "@/services/dashboard/auth";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import {
@@ -81,8 +81,8 @@ export default function AccountNavbar() {
   }
 
   const logoSrc = isArabic
-    ? "/images/Fujairah Photography Award-02-ar.png"
-    : "/images/Fujairah Photography Award-02.png";
+    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
+    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png";
 
   async function handleLogout() {
     if (!token || isLoggingOut) return;
@@ -108,7 +108,7 @@ export default function AccountNavbar() {
 
       notifyAuthChanged();
 
-      router.replace("/");
+      router.replace("/login");
     } catch {
       setLogoutError(t.logoutNetworkError);
     } finally {

@@ -22,7 +22,7 @@ import {
   downloadDocumentRequest,
   getDocumentsRequest,
   type DocumentItem,
-} from "@/services/documents";
+} from "@/services/dashboard/documents";
 
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";

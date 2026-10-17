@@ -15,7 +15,7 @@ import {
   getEvents,
   type EventItem,
   type EventsPagination,
-} from "@/services/events";
+} from "@/services/site/events";
 import { BASE_URL } from "@/services/api";
 import styles from "../EventsPage.module.css";
 

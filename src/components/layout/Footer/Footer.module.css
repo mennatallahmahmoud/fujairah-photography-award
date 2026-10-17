@@ -9,8 +9,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/images/footer-bg.png") center / cover no-repeat;
-  opacity: 0.12;
+  background: url("/Menna/fujairah-photography-award/images/footer-bg.png") center / cover no-repeat;
+  opacity: 0.25;
   pointer-events: none;
 }
 
@@ -331,10 +331,9 @@ a.contactItem:hover .contactValue {
   padding-top: 19px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.616);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.03em;
 
-  /* Keep layout LTR in every language */
   direction: ltr;
 }
 

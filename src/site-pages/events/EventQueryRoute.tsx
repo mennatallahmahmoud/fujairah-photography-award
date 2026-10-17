@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 
 import EventDetailsPage from "@/site-pages/events/EventDetailsPage";
 import EventParticipationPage from "@/site-pages/events/EventParticipationPage";
-import type { EventType } from "@/services/events";
+import type { EventType } from "@/services/site/events";
 
 type EventQueryRouteProps = {
   type: EventType;

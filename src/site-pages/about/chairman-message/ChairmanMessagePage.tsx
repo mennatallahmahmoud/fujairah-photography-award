@@ -9,12 +9,11 @@ import "../About.css";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
-import { imagePath } from "@/services/imagePath";
 
 import {
   getChairmanMessage,
   type ChairmanData,
-} from "@/services/chairman";
+} from "@/services/site/chairman";
 
 export default function ChairmanMessagePage() {
   const { locale } = useLanguage();

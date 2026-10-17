@@ -1,0 +1,593 @@
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  padding: clamp(4.5rem, 8vw, 7.5rem) 0;
+  background: linear-gradient(to top, #33356c 0%, #3d3f73 24%, #23265bd4 50%, #19154fc2 76%, #19164c 100%);
+  color: #f8f6f2;
+}
+
+.backgroundGrid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.13;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 18%,
+    #000 78%,
+    transparent
+  );
+}
+
+.backgroundGlow {
+  position: absolute;
+  z-index: -1;
+  top: 5%;
+  inset-inline-end: -16rem;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(238, 108, 77, 0.07);
+  filter: blur(100px);
+}
+
+.backgroundText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  max-width: 100%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.022);
+  font-size: clamp(150px, 23vw, 350px);
+  font-weight: 700;
+  letter-spacing: -0.085em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+[dir="rtl"] .backgroundText {
+  letter-spacing: 0;
+  font-size: clamp(110px, 19vw, 280px);
+}
+
+.content {
+  position: relative;
+  width: min(100% - 3rem, 1440px);
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.headingGroup {
+  min-width: 0;
+  max-width: 850px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  color: #ee6c4d;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .eyebrow {
+  letter-spacing: 0;
+}
+
+.eyebrowLine {
+  display: inline-block;
+  width: 2.25rem;
+  height: 1px;
+  flex: 0 0 auto;
+  background: #ee6c4d;
+}
+
+.newsCard {
+    border-radius: 1.35rem;
+}
+
+.title {
+  margin: 0;
+  color: #f8f6f2;
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+[dir="rtl"] .title {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex: 0 0 auto;
+  padding: 0 0 0.7rem;
+  border-bottom: 1px solid rgba(248, 246, 242, 0.3);
+  color: #f8f6f2;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition:
+    color 250ms ease,
+    border-color 250ms ease;
+}
+
+[dir="rtl"] .viewAll {
+  letter-spacing: 0;
+}
+
+.viewAll:hover {
+  border-color: #ee6c4d;
+  color: #ee6c4d;
+}
+
+.rtlArrow,
+.rtlDiagonalArrow {
+  transform: scaleX(-1);
+}
+
+.titleArrow {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: #ee6c4d;
+  transition: transform 250ms ease;
+}
+
+[dir= "rtl"] .titleArrow {
+    transform: scaleX(-1);
+}
+
+[dir= "rtl"] .newsCard:hover .titleArrow {
+  transform: scaleX(-1) translateX(4px);
+}
+
+.newsCard:hover .titleArrow {
+  transform: translateX(4px);
+}
+
+.viewAllArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ee6c4d;
+  font-size: 1.1rem;
+  transition: transform 250ms ease;
+}
+
+.viewAll:hover .viewAllArrow {
+  transform: translateX(4px);
+}
+
+[dir="rtl"] .viewAll:hover .viewAllArrow {
+  transform: translateX(-4px);
+}
+
+.newsContent {
+  min-height: 160px;
+}
+
+.newsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+}
+
+.newsCard {
+  min-width: 0;
+  border: 1px solid rgba(248, 246, 242, 0.11);
+  background: rgba(255, 255, 255, 0.018);
+  transition:
+    border-color 350ms ease,
+    background 350ms ease,
+    transform 350ms ease;
+}
+
+.newsCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(238, 108, 77, 0.55);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.cardLink {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.imageWrap {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.35 / 1;
+  background: #19171d;
+  border-radius: 1.35rem 1.35rem 0 0;
+}
+
+.image {
+  z-index: 0;
+  object-fit: cover;
+  transition:
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 500ms ease;
+}
+
+.newsCard:hover .image {
+  transform: scale(1.045);
+  filter: saturate(1.08);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 12, 0.04) 30%,
+    rgba(8, 8, 12, 0.4) 100%
+  );
+}
+
+.imageIndex {
+  position: absolute;
+  top: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 2;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(8, 8, 12, 0.22);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.imageArrow {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1rem;
+  backdrop-filter: blur(8px);
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+[dir="rtl"] .imageArrow {
+  right: auto;
+  left: 1rem;
+}
+
+.newsCard:hover .imageArrow {
+  border-color: #ee6c4d;
+  background: #ee6c4d;
+  color: #08080c;
+}
+
+.noImage {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 75% 20%, rgba(238, 108, 77, 0.16), transparent 42%),
+    linear-gradient(135deg, #19154f, #111116 70%);
+}
+
+.cardContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.15rem 1.15rem 1.25rem;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.date {
+  color: #ee6c4d;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.6;
+}
+
+[dir="rtl"] .date {
+  letter-spacing: 0;
+}
+
+.metaLine {
+  width: 1.5rem;
+  height: 1px;
+  background: rgba(238, 108, 77, 0.65);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.cardTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  flex: 1;
+  margin: 0;
+  color: #f8f6f2;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  transition: color 250ms ease;
+}
+
+[dir="rtl"] .cardTitle {
+  letter-spacing: 0;
+  line-height: 1.7;
+}
+
+.newsCard:hover .cardTitle {
+  color: #ee6c4d;
+}
+
+.stateMessage {
+  display: flex;
+  min-height: 200px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border: 1px solid rgba(248, 246, 242, 0.1);
+  text-align: center;
+}
+
+.stateMessage h3 {
+  margin: 0;
+  color: #f8f6f2;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.stateMessage p {
+  max-width: 450px;
+  margin: 0.7rem 0 0;
+  color: rgba(248, 246, 242, 0.55);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.retryButton {
+  margin-top: 1.2rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid rgba(238, 108, 77, 0.65);
+  background: transparent;
+  color: #ee6c4d;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition:
+    background 250ms ease,
+    color 250ms ease;
+}
+
+.retryButton:hover {
+  background: #ee6c4d;
+  color: #08080c;
+}
+
+.skeletonCard {
+  overflow: hidden;
+  border: 1px solid rgba(248, 246, 242, 0.08);
+}
+
+.skeletonImage {
+  width: 100%;
+  aspect-ratio: 1.35 / 1;
+  background: linear-gradient(
+    100deg,
+    #17171c 20%,
+    #242329 40%,
+    #17171c 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+.skeletonContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem;
+}
+
+.skeletonLine,
+.skeletonTitle {
+  display: block;
+  height: 10px;
+  background: linear-gradient(
+    100deg,
+    #17171c 20%,
+    #242329 40%,
+    #17171c 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+.skeletonLine {
+  width: 30%;
+}
+
+.skeletonTitle {
+  width: 85%;
+  height: 22px;
+}
+
+@keyframes shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+@media (min-width: 1600px) {
+  .content {
+    width: min(100% - 5rem, 1500px);
+  }
+
+  .imageWrap {
+    aspect-ratio: 1.45 / 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .content {
+    width: min(100% - 2.5rem, 900px);
+  }
+
+  .newsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .newsCard:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .newsCard:last-child:nth-child(odd) .imageWrap {
+    aspect-ratio: 1.8 / 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 4rem 0;
+  }
+
+  .backgroundText {
+    top: 40%;
+    font-size: clamp(105px, 25vw, 175px);
+  }
+
+  [dir="rtl"] .backgroundText {
+    font-size: clamp(85px, 20vw, 145px);
+  }
+
+  .content {
+    width: calc(100% - 2rem);
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .eyebrow {
+    margin-bottom: 0.9rem;
+  }
+
+  .title {
+    font-size: clamp(2.4rem, 11vw, 3.5rem);
+  }
+
+  .viewAll {
+    padding-bottom: 0.5rem;
+  }
+
+  .newsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .newsCard:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .newsCard:last-child:nth-child(odd) .imageWrap,
+  .imageWrap {
+    aspect-ratio: 1.45 / 1;
+  }
+
+  .cardContent {
+    padding: 1rem 1rem 1.1rem;
+  }
+
+  .cardTitle {
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .newsCard,
+  .imageArrow,
+  .titleArrow,
+  .viewAllArrow,
+  .retryButton,
+  .viewAll {
+    transition: none;
+  }
+
+  .skeletonImage,
+  .skeletonLine,
+  .skeletonTitle {
+    animation: none;
+  }
+}

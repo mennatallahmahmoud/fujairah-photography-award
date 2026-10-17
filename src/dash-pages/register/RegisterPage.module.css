@@ -68,9 +68,7 @@
   pointer-events: none;
 }
 
-/* Main layout
-   Desktop: form left, image right
-*/
+/* Main layout */
 
 .shell {
   position: relative;
@@ -113,7 +111,7 @@
 }
 
 .visualImage {
-  background-image: url("/images/footer-bg.webp");
+  background-image: url("/Menna/fujairah-photography-award/images/footer-bg.webp");
   background-position: center;
   background-size: cover;
   transform: scale(1.015);
@@ -370,6 +368,11 @@
   color: var(--register-coral);
 }
 
+.sectionIcon svg {
+  color: var(--register-coral);
+  stroke: currentColor;
+}
+
 .sectionHeading h2 {
   margin: 0;
   color: var(--register-indigo);
@@ -402,7 +405,8 @@
   min-width: 0;
 }
 
-.field > label {
+.field > label,
+.fieldLabel {
   color: var(--register-indigo);
   font-size: 11px;
   font-weight: 600;
@@ -464,12 +468,9 @@
   pointer-events: none;
 }
 
-/* Ensure nested SVG icons inherit the same orange */
-
 .fieldIcon svg,
 .selectIcon svg,
 .selectArrow svg,
-.sectionIcon svg,
 .passwordToggle svg,
 .uploadIcon svg {
   color: var(--register-coral);
@@ -538,7 +539,7 @@
   outline-offset: 2px;
 }
 
-/* Custom dropdowns */
+/* Nationality dropdown */
 
 .customSelect {
   position: relative;
@@ -694,8 +695,238 @@
   }
 }
 
-/* Optional People of Determination field */
+/* Country calling code + phone number */
 
+.phoneFieldsRow {
+  display: grid;
+  grid-template-columns: minmax(80px, 0.5fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.countryCodeField,
+.phoneField {
+  min-width: 0;
+}
+
+.countryCodeSelect {
+  position: relative;
+  z-index: 8;
+  width: 100%;
+  min-width: 0;
+}
+
+.countryCodeSelect:has(.countryCodeMenu) {
+  z-index: 40;
+}
+
+.countryCodeTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  height: 49px;
+  padding: 0 10px;
+  border: 1px solid var(--register-border);
+  border-radius: 0;
+  background: rgba(255, 254, 250, 0.94);
+  color: var(--register-indigo);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  text-align: start;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.countryCodeTrigger:hover,
+.countryCodeTrigger:focus-visible,
+.countryCodeSelect:has(.countryCodeMenu) .countryCodeTrigger {
+  border-color: rgba(238, 108, 77, 0.65);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(25, 21, 79, 0.045);
+  outline: none;
+}
+
+.countryCodeTrigger.inputError {
+  border-color: #c83e3e;
+}
+
+.countryCodeTriggerContent {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.countryCodeValue {
+  overflow: hidden;
+  color: var(--register-indigo);
+  font-size: 11px;
+  font-weight: 600;
+  direction: ltr;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.countryCodePlaceholder {
+  overflow: hidden;
+  color: #a5a2ac;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.countryFlag {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.countryCodeArrow {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--register-coral);
+  transition: transform 180ms ease;
+}
+
+.countryCodeArrowOpen {
+  transform: rotate(180deg);
+}
+
+.countryCodeMenu {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + 7px);
+  inset-inline-start: 0;
+  width: max(100%, 245px);
+  max-width: min(320px, calc(100vw - 40px));
+  max-height: 290px;
+  overflow: hidden;
+  border: 1px solid rgba(25, 21, 79, 0.12);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(8, 8, 12, 0.14);
+  animation: filterMenuIn 0.2s ease both;
+}
+
+.countryCodeSearchWrap {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: 10px;
+  border-bottom: 1px solid rgba(25, 21, 79, 0.09);
+  background: #fff;
+}
+
+.countryCodeSearch {
+  width: 100%;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--register-border);
+  border-radius: 4px;
+  outline: none;
+  background: var(--register-ivory);
+  color: var(--register-ink);
+  font: inherit;
+  font-size: 11px;
+  text-align: start;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.countryCodeSearch::placeholder {
+  color: #a5a2ac;
+}
+
+.countryCodeSearch:focus {
+  border-color: var(--register-coral);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(238, 108, 77, 0.08);
+}
+
+.countryCodeOptions {
+  max-height: 225px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 5px;
+  overscroll-behavior: contain;
+}
+
+.countryCodeOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--register-indigo);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  text-align: start;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.countryCodeOption:hover,
+.countryCodeOptionActive {
+  background: var(--register-ivory);
+  color: var(--register-coral);
+}
+
+.countryCodeOptionName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.countryCodeOptionDial {
+  flex: 0 0 auto;
+  color: var(--register-muted);
+  font-size: 11px;
+  direction: ltr;
+  white-space: nowrap;
+}
+
+.countryCodeEmpty {
+  padding: 15px 12px;
+  color: var(--register-muted);
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.phoneField .inputWrap input {
+  padding-inline-start: 42px;
+}
+
+/* Gender and People of Determination */
+
+.personalOptionsRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.genderField,
 .optionalFieldset {
   display: flex;
   flex-direction: column;
@@ -707,8 +938,10 @@
   background: rgba(248, 246, 242, 0.45);
 }
 
-.optionalFieldset legend {
+.genderField > legend,
+.optionalFieldset > legend {
   max-width: 100%;
+  margin-bottom: 0;
   padding-inline: 5px;
   color: var(--register-indigo);
   font-size: 11px;
@@ -716,13 +949,20 @@
   line-height: 1.7;
 }
 
+/* Shared radio group layout */
+
+.genderRadioGroup,
 .radioGroup {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 20px;
+  min-width: 0;
 }
 
+/* Shared radio option appearance */
+
+.genderRadioOption,
 .radioOption {
   position: relative;
   display: inline-flex;
@@ -734,6 +974,7 @@
   cursor: pointer;
 }
 
+.genderRadioOption input,
 .radioOption input {
   position: absolute;
   width: 1px;
@@ -741,6 +982,8 @@
   overflow: hidden;
   opacity: 0;
 }
+
+/* Shared custom radio indicator */
 
 .customRadio {
   display: grid;
@@ -766,19 +1009,31 @@
   transition: transform 180ms ease;
 }
 
+.genderRadioOption input:checked + .customRadio,
 .radioOption input:checked + .customRadio {
   border-color: var(--register-coral);
   box-shadow: 0 0 0 3px rgba(238, 108, 77, 0.08);
 }
 
+.genderRadioOption input:checked + .customRadio::after,
 .radioOption input:checked + .customRadio::after {
   transform: scale(1);
 }
 
+.genderRadioOption input:focus-visible + .customRadio,
 .radioOption input:focus-visible + .customRadio {
   outline: 2px solid var(--register-coral);
   outline-offset: 3px;
 }
+
+.genderFieldError {
+  margin: 0;
+  color: #b52f36;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* People of Determination details */
 
 .detailsField {
   display: flex;
@@ -910,7 +1165,7 @@
 }
 
 [dir="rtl"] .uploadAction svg {
-    transform: scaleX(-1);
+  transform: scaleX(-1);
 }
 
 .uploadCheck {
@@ -942,6 +1197,11 @@
   color: #b52f36;
 }
 
+.removeFile:focus-visible {
+  outline: 2px solid var(--register-coral);
+  outline-offset: 2px;
+}
+
 /* Status message */
 
 .notice {
@@ -959,9 +1219,7 @@
   background: rgba(238, 108, 77, 0.09);
 }
 
-/* =========================================================
-   SUBMIT BUTTON
-========================================================= */
+/* Submit button */
 
 .mainButton {
   position: relative;
@@ -969,9 +1227,10 @@
   display: inline-block;
   box-sizing: border-box;
   padding: 0.8em 1.5em;
-  background: #ee6c4d;
+  margin-top: auto;
   border: 2px solid #ee6c4d;
   border-radius: 0;
+  background: #ee6c4d;
   color: #ffffff;
   cursor: pointer;
   pointer-events: auto;
@@ -984,27 +1243,22 @@
   text-decoration: none;
   user-select: none;
   transition: all 0.3s ease-in-out;
-  margin-top: auto;
 }
 
-/* Left line */
-
 .mainButton::before {
-  content: "";
   position: absolute;
   top: 50%;
   inset-inline-start: 33.5%;
   width: 1.5625rem;
   height: 2px;
   background: #ffffff;
+  content: "";
   transform: translateY(-50%);
   transform-origin: center;
   transition:
     background 0.3s linear,
     width 0.3s linear;
 }
-
-/* Text */
 
 .mainButton .text {
   display: block;
@@ -1018,10 +1272,6 @@
   transition: all 0.3s ease-in-out;
 }
 
-/* =========================
-   TOP CUT
-========================= */
-
 .mainButton .topKey {
   position: absolute;
   top: -2px;
@@ -1033,10 +1283,6 @@
     width 0.5s ease-out,
     left 0.3s ease-out;
 }
-
-/* =========================
-   BOTTOM CUT - LEFT
-========================= */
 
 .mainButton .bottomKey1 {
   position: absolute;
@@ -1050,10 +1296,6 @@
     right 0.3s ease-out;
 }
 
-/* =========================
-   BOTTOM CUT - RIGHT
-========================= */
-
 .mainButton .bottomKey2 {
   position: absolute;
   right: 0.625rem;
@@ -1065,10 +1307,6 @@
     width 0.5s ease-out,
     right 0.3s ease-out;
 }
-
-/* =========================
-   HOVER
-========================= */
 
 .mainButton:hover {
   background: #ffffff;
@@ -1085,21 +1323,16 @@
   color: #19154f;
 }
 
-/* Top cut disappears */
-
 .mainButton:hover .topKey {
   left: -2px;
   width: 0;
 }
-
-/* Bottom cuts disappear */
 
 .mainButton:hover .bottomKey1,
 .mainButton:hover .bottomKey2 {
   right: 0;
   width: 0;
 }
-
 
 /* Login link and footer */
 
@@ -1198,6 +1431,11 @@
 
   .fieldsGrid {
     gap: 16px 12px;
+  }
+
+  .phoneFieldsRow {
+    grid-template-columns: minmax(115px, 0.75fr) minmax(0, 1.7fr);
+    gap: 10px;
   }
 }
 
@@ -1336,8 +1574,37 @@
     height: 51px;
   }
 
+  .countryCodeTrigger {
+    height: 51px;
+    padding-inline: 8px;
+    gap: 5px;
+  }
+
+  .countryCodeTriggerContent {
+    gap: 5px;
+  }
+
+  .countryCodeValue {
+    font-size: 10px;
+  }
+
+  .countryCodeMenu {
+    width: min(290px, calc(100vw - 40px));
+  }
+
+  .phoneFieldsRow {
+    grid-template-columns: minmax(108px, 0.78fr) minmax(0, 1.65fr);
+    gap: 9px;
+  }
+
+  .genderField,
   .optionalFieldset {
     padding: 14px;
+  }
+
+  .genderRadioGroup,
+  .radioGroup {
+    gap: 20px;
   }
 
   .uploadBox {
@@ -1378,20 +1645,21 @@
   .selectTrigger,
   .selectArrow,
   .selectOption,
+  .countryCodeTrigger,
+  .countryCodeOption,
+  .countryCodeSearch,
   .mainButton,
   .mainButton::before,
-  .buttonText,
-  .topKey,
-  .bottomKey1,
-  .bottomKey2,
+  .mainButton .text,
+  .mainButton .topKey,
+  .mainButton .bottomKey1,
+  .mainButton .bottomKey2,
   .loginLink,
   .customRadio {
     transition: none;
+    animation: none;
   }
 }
-
-
-
 
 @media (min-width: 761px) {
   [dir="rtl"] .visualContent {
@@ -1399,8 +1667,4 @@
     margin-inline-end: 0;
     text-align: right;
   }
-
 }
-
-
-

@@ -24,7 +24,7 @@ import {
   logoutRequest,
   notifyAuthChanged,
   type AuthUser,
-} from "@/services/auth";
+} from "@/services/dashboard/auth";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
 

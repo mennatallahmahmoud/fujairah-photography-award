@@ -166,7 +166,7 @@
 
   margin: 0 auto;
 
-  padding: 150px 0 65px;
+  padding: 0 0 40px;
 }
 
 .headerContent {
@@ -184,7 +184,7 @@
 
   color: #ee6c4d;
 
-  font-size: 10px;
+  font-size: 12px;
 
   font-weight: 700;
 
@@ -205,7 +205,7 @@
 
   color: #ffffff;
 
-  font-size: clamp(48px, 6vw, 88px);
+  font-size: clamp(46px, 5.8vw, 86px);
 
   line-height: 0.9;
 
@@ -225,7 +225,7 @@
 
   color: rgba(255, 255, 255, 0.35);
 
-  font-size: 9px;
+  font-size: 12px;
 
   font-weight: 600;
 
@@ -253,7 +253,7 @@
   z-index: 1;
   width: min(1380px, calc(100% - 100px));
   margin: 0 auto;
-  padding: 60px 0 100px;
+  padding: 60px 0;
 }
 
 /* =========================================================
@@ -1153,7 +1153,7 @@
 
   .headerInner {
     width: calc(100% - 40px);
-    padding: 120px 0 50px;
+    padding: 50px 0;
   }
 
   .eyebrow {
@@ -1313,10 +1313,6 @@
 
   .pageHeader {
     min-height: 250px;
-  }
-
-  .headerInner {
-    padding-top: 105px;
   }
 
   .headerContent h1 {

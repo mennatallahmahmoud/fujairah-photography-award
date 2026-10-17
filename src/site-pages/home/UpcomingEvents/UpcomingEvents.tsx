@@ -14,7 +14,6 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 import styles from "./UpcomingEvents.module.css";
-import { imagePath } from "@/services/imagePath";
 
 export default function UpcomingEvents() {
   const { locale } = useLanguage();

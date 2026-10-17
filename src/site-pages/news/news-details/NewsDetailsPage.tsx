@@ -15,7 +15,7 @@ import {
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
-import { getNewsById, type NewsDetails } from "@/services/news";
+import { getNewsById, type NewsDetails } from "@/services/site/news";
 
 import styles from "./NewsDetailsPage.module.css";
 
@@ -312,7 +312,6 @@ export default function NewsDetailsPage({
               </div>
 
               <div className={styles.dateText}>
-                <span>{t.publicationDate}</span>
                 <strong>{formatDate(news.date)}</strong>
               </div>
             </div>
