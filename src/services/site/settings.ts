@@ -12,6 +12,13 @@ export type SettingsSocial = {
   google: string | null;
 };
 
+export type SettingsStats = {
+  years: string;
+  participants: string;
+  countries: string;
+  uae_participants: string;
+};
+
 export type SettingsData = {
   site_name: string;
   slogan: string | null;
@@ -37,6 +44,8 @@ export type SettingsData = {
 
   logo: string | null;
   dark_logo: string | null;
+
+  stats: SettingsStats;
 
   rating: number | null;
   num_of_raters: number | null;

@@ -168,6 +168,7 @@ export default function AwardCategoriesPage() {
                         </div>
                       ))}
                     </div>
+                    
                   </div>
                 </article>
               ))}
@@ -197,24 +198,29 @@ export default function AwardCategoriesPage() {
               {categories.map((category, index) => (
                 <article key={category.id} className={styles.category}>
                   {/* IMAGE */}
-                  <div className={styles.categoryImage}>
-                    {category.image ? (
-                      <Image
-                        src={category.image}
-                        alt={category.title}
-                        fill
-                        sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                        priority={index === 0}
-                      />
-                    ) : (
-                      <div className={styles.categoryImageUnavailable}>
-                        {isArabic
-                          ? "صورة التصنيف غير متاحة"
-                          : "Category image unavailable"}
-                      </div>
-                    )}
-                  </div>
-
+                  <Link
+                    href={`/award/categories/details/?id=${category.id}`}
+                    className={styles.categoryImage}
+                    aria-label={category.title}
+                  >
+                    <div className={styles.categoryImage}>
+                      {category.image ? (
+                        <Image
+                          src={category.image}
+                          alt={category.title}
+                          fill
+                          sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                          priority={index === 0}
+                        />
+                      ) : (
+                        <div className={styles.categoryImageUnavailable}>
+                          {isArabic
+                            ? "صورة التصنيف غير متاحة"
+                            : "Category image unavailable"}
+                        </div>
+                      )}
+                    </div>
+                  </Link>
                   {/* CATEGORY INFO */}
                   <div className={styles.categoryInfo}>
                     <div className={styles.categoryMeta}>
@@ -231,15 +237,22 @@ export default function AwardCategoriesPage() {
                     </div>
 
                     <div className={styles.categoryContent}>
-                      <h3>{category.title}</h3>
-
-                      {category.description ? (
-                        <div
-                          dangerouslySetInnerHTML={{
-                            __html: category.description,
-                          }}
-                        />
-                      ) : (
+                      <Link
+                        href={`/award/categories/details/?id=${category.id}`}
+                        className={styles.categoryTitleLink}
+                      >
+                        <h3>
+                          {category.title}
+                        </h3>
+                      </Link>
+                        {category.description ? (
+                          <div
+                            className={styles.categoryDescription}
+                            dangerouslySetInnerHTML={{
+                              __html: category.description,
+                            }}
+                          />
+                        ) : (
                         <p>
                           {isArabic
                             ? "وصف التصنيف غير متاح."
@@ -247,6 +260,19 @@ export default function AwardCategoriesPage() {
                         </p>
                       )}
                     </div>
+
+                    
+                    {/* {index === 0 && (
+                      <a
+                        href="#"
+                        className={styles.categoryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>{isArabic ? "الرابط" : "CATEGORY URL"}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )} */}
 
                     {/* PRIZES */}
                     <div className={styles.prizes}>
@@ -278,6 +304,13 @@ export default function AwardCategoriesPage() {
                         </p>
                       )}
                     </div>
+                    <Link
+                      href={`/award/categories/details/?id=${category.id}`}
+                      className={styles.detailsLink}
+                    >
+                      <span>{t.viewDetails}</span>
+                      <span aria-hidden="true">↗</span>
+                    </Link>
                   </div>
                 </article>
               ))}

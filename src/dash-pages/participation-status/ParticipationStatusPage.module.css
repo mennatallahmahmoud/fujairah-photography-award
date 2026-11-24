@@ -110,9 +110,9 @@
 
 .stepCurrent {
   border: 2px solid #ee6c4d;
-  background: #fff7f4;
-  color: #c9583e;
-  box-shadow: 0 0 0 5px rgba(238, 108, 77, 0.09);
+  background: #ee6c4d;
+  color: white;
+  box-shadow: 0 0 0 5px #ee6d4d40;
 }
 
 .stepLabel {
@@ -326,30 +326,35 @@
   background: #fcf7ed;
   color: #a06c1e;
   margin: auto;
+  margin: auto;
 }
 
 .resultShortlisted {
   border-color: rgba(20, 112, 173, 0.17);
   background: #eef6fc;
   color: #1470ad;
+  margin: auto;
 }
 
 .resultWinner {
   border-color: rgba(40, 116, 76, 0.16);
   background: #f0f7f2;
   color: #28744c;
+  margin: auto;
 }
 
 .resultNotSelected {
   border-color: rgba(180, 35, 24, 0.15);
   background: #fdf2f1;
   color: #b42318;
+  margin: auto;
 }
 
 .resultDefault {
   border-color: rgba(25, 21, 79, 0.1);
   background: #f6f5f9;
   color: #777681;
+  margin: auto;
 }
 
 /* EMPTY STATE */
@@ -553,5 +558,147 @@
   .progressLine,
   .participationCard {
     transition: none;
+  }
+}
+
+/* PARTICIPATION OUTCOMES */
+
+/* Not selected */
+.resultNotSelected {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: auto;
+  border-color: rgba(180, 35, 24, 0.18);
+  background: #fdf2f1;
+  color: #b42318;
+}
+
+/* Winner without a ranked position */
+.resultWinnerUnranked {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: auto;
+  border-color: rgba(20, 112, 173, 0.2);
+  background: #eef6fc;
+  color: #1470ad;
+}
+
+/* First place — distinctive gold treatment */
+.resultFirstPlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: auto;
+  padding: 7px 13px;
+  border: 1px solid rgba(180, 132, 31, 0.38);
+  border-radius: 9px;
+  background: linear-gradient(135deg, #fff8df 0%, #ffedb0 100%);
+  color: #805b08;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow:
+    0 2px 8px rgba(154, 103, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.resultFirstPlace svg {
+  flex: 0 0 auto;
+  color: #a87808;
+}
+
+/* Second place — silver */
+.resultSecondPlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: auto;
+  border-color: rgba(100, 116, 139, 0.25);
+  background: #f1f4f8;
+  color: #475569;
+}
+
+.resultSecondPlace svg {
+  flex: 0 0 auto;
+}
+
+/* Third place — bronze */
+.resultThirdPlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: auto;
+  border-color: rgba(166, 99, 52, 0.24);
+  background: #fbf0e8;
+  color: #99572e;
+}
+
+.resultThirdPlace svg {
+  flex: 0 0 auto;
+}
+
+/* Make the first-place card stand out as well */
+.participationCardFirstPlace {
+  border-color: rgba(180, 132, 31, 0.3);
+  box-shadow: 0 8px 28px rgba(154, 103, 0, 0.07);
+}
+
+.participationCardFirstPlace::before,
+.participationCardFirstPlace::after {
+  background: linear-gradient(
+    90deg,
+    #9a6700 0%,
+    #e8c45b 45%,
+    #b8860b 100%
+  );
+}
+
+.participationCardFirstPlace .participationHeader {
+  border-bottom-color: rgba(180, 132, 31, 0.16);
+  background: #fffbef;
+}
+
+.participationCardFirstPlace .participationCode {
+  border-color: rgba(180, 132, 31, 0.24);
+  background: #fffdf7;
+}
+
+/* Second-place card accent */
+.participationCardSecondPlace::before,
+.participationCardSecondPlace::after {
+  background: linear-gradient(
+    90deg,
+    #94a3b8 0%,
+    #e2e8f0 50%,
+    #94a3b8 100%
+  );
+}
+
+/* Third-place card accent */
+.participationCardThirdPlace::before,
+.participationCardThirdPlace::after {
+  background: linear-gradient(
+    90deg,
+    #a66334 0%,
+    #d9a078 50%,
+    #a66334 100%
+  );
+}
+
+/* Keep result badges comfortable on small screens */
+@media (max-width: 600px) {
+  .resultFirstPlace {
+    gap: 6px;
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .resultWinnerUnranked,
+  .resultSecondPlace,
+  .resultThirdPlace,
+  .resultNotSelected {
+    gap: 6px;
+    font-size: 10px;
   }
 }

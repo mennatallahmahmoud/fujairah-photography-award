@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -204,6 +205,12 @@ function FooterSkeleton() {
                 ),
               )}
             </div>
+          </div>
+
+          {/* MEDIA LOGO */}
+          <div className={styles.footerColumn}>
+            <div className={styles.skeletonHeading} />
+            <div className={styles.skeletonMediaLogo} />
           </div>
         </div>
 
@@ -722,6 +729,20 @@ export default function Footer() {
               </div>
             </div>
           </div>
+
+          {/* =================================================
+              MEDIA LOGO
+          ================================================== */}
+
+          <div className={styles.mediaColumn}>
+            <Image
+              src="/images/media.webp"
+              alt="Media Logo"
+              width={180}
+              height={100}
+              className={styles.mediaLogo}
+            />
+          </div>
         </div>
 
         {/* =====================================================
@@ -742,7 +763,7 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
             >
-              <Image src="/Menna/fujairah-photography-award/images/sv-logo.png" alt="Smart Vision Logo" width={80} height={40}/>
+              <Image src="/images/sv-logo.png" alt="Smart Vision Logo" width={80} height={40}/>
             </Link>
           </span>
         </div>

@@ -114,7 +114,7 @@
 }
 
 .visualImage {
-  background-image: url("/Menna/fujairah-photography-award/images/dash-bg.jpg");
+  background-image: url("/images/dash-bg.jpg");
   background-position: center;
   background-size: cover;
   transform: scale(1.015);
@@ -536,19 +536,68 @@
    SUBMIT BUTTON
 ========================================================= */
 
+
+.loginButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.loginButtons .mainButton,
+.uaePassButton {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.uaePassButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(25, 21, 79, 0.12);
+  border-radius: 4px;
+  background: #fff;
+  transition: border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.uaePassImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 220px;
+  object-fit: contain;
+}
+
+@media (max-width: 480px) {
+  .loginButtons {
+    gap: 4px;
+  }
+
+  .loginButtons .mainButton,
+  .uaePassButton {
+    width: 100%;
+  }
+}
+
+
 .mainButton {
   position: relative;
   z-index: 20;
   display: inline-block;
   box-sizing: border-box;
-  padding: 0.8em 1.5em;
   background: #ee6c4d;
   border: 2px solid #ee6c4d;
   border-radius: 0;
   color: #ffffff;
   cursor: pointer;
   pointer-events: auto;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: bold;
   letter-spacing: 0.05em;
   outline: none;
@@ -557,7 +606,7 @@
   text-decoration: none;
   user-select: none;
   transition: all 0.3s ease-in-out;
-  margin-top: auto;
+  border-radius: 8px;
 }
 
 /* Left line */
@@ -566,7 +615,7 @@
   content: "";
   position: absolute;
   top: 50%;
-  inset-inline-start: 25.5%;
+  inset-inline-start: 16.5%;
   width: 1.5625rem;
   height: 2px;
   background: #ffffff;
@@ -583,7 +632,7 @@
   display: block;
   padding-left: 2em;
   color: #ffffff;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: bold;
   line-height: 1.33333em;
   text-align: center;
@@ -846,6 +895,10 @@
     width: 180px;
     height: auto;
     object-fit: contain;
+  }
+
+  .mainButton::before {
+    inset-inline-start: 11.5%;
   }
 
   .formHeading {

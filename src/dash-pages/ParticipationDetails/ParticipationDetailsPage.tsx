@@ -10,6 +10,7 @@ import {
   ClipboardList,
   Image as ImageIcon,
   RefreshCw,
+  FileText,
 } from "lucide-react";
 
 import enMessages from "@/messages/en.json";
@@ -22,6 +23,7 @@ import {
 } from "@/services/dashboard/all-participation";
 
 import styles from "./ParticipationDetailsPage.module.css";
+import Image from "next/image";
 
 type Locale = "en" | "ar";
 
@@ -55,9 +57,10 @@ type DetailsMessages = {
 
 type ImageKey = "pic1" | "pic2" | "pic3" | "profile_pic";
 
-type ImagePreview = {
+type AttachmentPreview = {
   url: string;
   name: string;
+  type: "image" | "pdf";
 };
 
 const imageFields: {
@@ -119,8 +122,11 @@ export default function ParticipationDetails() {
     useState<AllParticipationItem | null>(null);
 
   const [images, setImages] = useState<
-    Partial<Record<ImageKey, ImagePreview>>
+    Partial<Record<ImageKey, AttachmentPreview>>
   >({});
+
+  const [selectedImage, setSelectedImage] =
+    useState<AttachmentPreview | null>(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -194,23 +200,45 @@ export default function ParticipationDetails() {
         const loadedImages = await Promise.all(
           availableFiles.map(async ({ key, file }) => {
             try {
-              const imageResponse = await fetch(file.url, {
+              const fileResponse = await fetch(file.url, {
                 headers: {
                   Authorization: `Bearer ${token}`,
-                  Accept: "image/*",
+                  Accept: "*/*",
                 },
                 cache: "no-store",
               });
 
-              if (!imageResponse.ok) return null;
+              if (!fileResponse.ok) return null;
 
-              const blob = await imageResponse.blob();
+              const blob = await fileResponse.blob();
+              const extension = file.name.split(".").pop()?.toLowerCase();
 
-              if (!blob.type.startsWith("image/")) {
-                return null;
-              }
+              const isPdf =
+                blob.type === "application/pdf" || extension === "pdf";
 
-              const objectUrl = URL.createObjectURL(blob);
+              const isImage =
+                blob.type.startsWith("image/") ||
+                ["jpg", "jpeg", "png", "gif", "webp", "bmp"].includes(
+                  extension ?? "",
+                );
+
+              if (!isPdf && !isImage) return null;
+
+              const previewBlob = isPdf
+                ? new Blob([blob], { type: "application/pdf" })
+                : new Blob([blob], {
+                    type: blob.type.startsWith("image/")
+                      ? blob.type
+                      : extension === "png"
+                        ? "image/png"
+                        : extension === "webp"
+                          ? "image/webp"
+                          : extension === "gif"
+                            ? "image/gif"
+                            : "image/jpeg",
+                  });
+
+              const objectUrl = URL.createObjectURL(previewBlob);
               objectUrls.push(objectUrl);
 
               return {
@@ -218,6 +246,7 @@ export default function ParticipationDetails() {
                 image: {
                   url: objectUrl,
                   name: file.name || "",
+                  type: isPdf ? "pdf" as const : "image" as const,
                 },
               };
             } catch {
@@ -228,7 +257,7 @@ export default function ParticipationDetails() {
 
         if (cancelled) return;
 
-        const nextImages: Partial<Record<ImageKey, ImagePreview>> = {};
+        const nextImages: Partial<Record<ImageKey, AttachmentPreview>> = {};
 
         loadedImages.forEach((entry) => {
           if (entry) {
@@ -255,6 +284,22 @@ export default function ParticipationDetails() {
       objectUrls.forEach((url) => URL.revokeObjectURL(url));
     };
   }, [id, locale, retryKey, router, messages.error]);
+
+  useEffect(() => {
+    if (!selectedImage) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setSelectedImage(null);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedImage]);
 
   const isArabic = locale === "ar";
   const BackIcon = isArabic ? ArrowRight : ArrowLeft;
@@ -488,22 +533,30 @@ export default function ParticipationDetails() {
                       key={key}
                     >
                       <div className={styles.imageFrame}>
-                        {image ? (
-                          <a
-                            className={styles.imageLink}
-                            href={image.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={messages[labelKey]}
-                          >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              className={styles.image}
-                              src={image.url}
-                              alt={messages[labelKey]}
-                            />
-                          </a>
-                        ) : (
+                          {image ? (
+                            <button
+                              type="button"
+                              className={styles.imageLink}
+                              onClick={() => setSelectedImage(image)}
+                              aria-label={messages[labelKey]}
+                            >
+                              {image.type === "image" ? (
+                                <Image
+                                  className={styles.image}
+                                  src={image.url}
+                                  alt={messages[labelKey]}
+                                  width={600}
+                                  height={400}
+                                  unoptimized
+                                />
+                              ) : (
+                                <div className={styles.pdfPreview}>
+                                  <FileText size={42} />
+                                  <span>PDF</span>
+                                </div>
+                              )}
+                            </button>
+                          ) : (
                           <div className={styles.imageUnavailable}>
                             <ImageIcon size={27} />
                             <span>
@@ -518,20 +571,62 @@ export default function ParticipationDetails() {
                           {messages[labelKey]}
                         </span>
 
-                        {image && (
+                        {/* {image && (
                           <span
                             className={styles.fileName}
                             title={image.name}
                           >
                             {image.name}
                           </span>
-                        )}
+                        )} */}
                       </div>
                     </article>
                   );
                 })}
               </div>
             </section>
+            {selectedImage && (
+              <div
+                className={styles.imageModal}
+                onClick={() => setSelectedImage(null)}
+                role="presentation"
+              >
+                <div
+                  className={styles.imageModalContent}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={selectedImage.name || messages.attachments}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    className={styles.imageModalClose}
+                    onClick={() => setSelectedImage(null)}
+                    aria-label="Close image preview"
+                  >
+                    ×
+                  </button>
+
+                  {selectedImage.type === "image" ? (
+                    <Image
+                      src={selectedImage.url}
+                      alt={selectedImage.name || messages.attachments}
+                      width={1200}
+                      height={800}
+                      unoptimized
+                      className={styles.imageModalImage}
+                    />
+                  ) : (
+                    <iframe
+                      src={selectedImage.url}
+                      className={styles.imageModalPdf}
+                      title={selectedImage.name || "PDF preview"}
+                    />
+                  )}
+
+                </div>
+              </div>
+            )}
           </>
         ) : null}
       </div>

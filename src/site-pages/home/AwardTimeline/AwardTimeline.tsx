@@ -1,18 +1,19 @@
+
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
 import styles from "./AwardTimeline.module.css";
 import { getTimeline } from "@/services/site/timeline";
-import type { TimelineItem } from "@/services/site/timeline";
+import type { Season } from "@/services/site/timeline";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 
 type TimelineMessages = {
-  backgroundText: string,
+  backgroundText: string;
   eyebrow: string;
   heading: string;
   description: string;
@@ -20,6 +21,14 @@ type TimelineMessages = {
   error: string;
   retry: string;
   empty: string;
+  stages: string[];
+};
+
+type TimelineStage = {
+  id: number;
+  date: string;
+  label: string;
+  title: string;
 };
 
 export default function AwardTimeline() {
@@ -31,27 +40,72 @@ export default function AwardTimeline() {
   const messages = isArabic ? arMessages : enMessages;
   const t = messages.homeTimeline as TimelineMessages;
 
-  const [items, setItems] = useState<TimelineItem[]>([]);
+  const [season, setSeason] = useState<Season | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
+  const [today, setToday] = useState(() => new Date());
+
+  useEffect(() => {
+    const updateToday = () => {
+      setToday(new Date());
+    };
+
+    updateToday();
+
+    const interval = window.setInterval(
+      updateToday,
+      60_000,
+    );
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const stageDates = season
+    ? [
+        season.startDate,
+        season.endDate,
+        season.closeDate,
+      ]
+    : [];
+
+  const activeIndex = stageDates.reduce(
+    (currentIndex, date, index) => {
+      if (!date) return currentIndex;
+
+      const [year, month, day] = date.split("-").map(Number);
+
+      const stageDate = new Date(year, month - 1, day);
+      stageDate.setHours(0, 0, 0, 0);
+
+      const currentDate = new Date(today);
+      currentDate.setHours(0, 0, 0, 0);
+
+      return currentDate >= stageDate
+        ? index
+        : currentIndex;
+    },
+    -1,
+  );
 
   useEffect(() => {
     let cancelled = false;
 
     const fetchTimeline = async () => {
+      setIsLoading(true);
+      setHasError(false);
+
       try {
         const data = await getTimeline(locale);
 
         if (cancelled) return;
 
-        setItems(Array.isArray(data) ? data : []);
-        setHasError(false);
+        setSeason(data);
       } catch (error) {
         if (cancelled) return;
 
         console.error("Failed to load award timeline:", error);
-        setItems([]);
+        setSeason(null);
         setHasError(true);
       } finally {
         if (!cancelled) {
@@ -89,14 +143,101 @@ export default function AwardTimeline() {
     return () => observer.disconnect();
   }, []);
 
-  const formatDate = (item: TimelineItem) => {
-    return [item.day, item.month, item.year]
-      .filter((value) => value != null && String(value).trim() !== "")
-      .join(" ");
+  const formatDate = (date: string) => {
+    if (!date) return "";
+
+    const parts = date.split("-");
+
+    if (parts.length !== 3) return date;
+
+    const [year, month, day] = parts;
+
+    if (!year || !month || !day) return date;
+
+    const parsedDate = new Date(
+      Number(year),
+      Number(month) - 1,
+      Number(day),
+    );
+
+    if (Number.isNaN(parsedDate.getTime())) {
+      return date;
+    }
+
+    return new Intl.DateTimeFormat(
+      isArabic ? "ar" : "en",
+      {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        calendar: "gregory",
+      },
+    ).format(parsedDate);
+  };
+
+  const stages: TimelineStage[] = season
+    ? [
+        {
+          id: 1,
+          date: season.startDate,
+          label: t.stages?.[0] ?? "",
+          title: season.name,
+        },
+        {
+          id: 2,
+          date: season.endDate,
+          label: t.stages?.[1] ?? "",
+          title: season.name,
+        },
+        {
+          id: 3,
+          date: season.closeDate,
+          label: t.stages?.[2] ?? "",
+          title: season.name,
+        },
+      ]
+    : [];
+
+  const getTimelineStyle = (
+    itemCount: number,
+  ): CSSProperties => {
+    const safeCount = Math.max(itemCount, 1);
+
+    
+  const progress =
+    activeIndex < 0
+      ? 0
+      : safeCount <= 1
+        ? 100
+        : activeIndex >= safeCount - 1
+          ? 100
+          : ((activeIndex + 0.5) / (safeCount - 1)) * 100;
+
+    return {
+      "--item-count": safeCount,
+      "--timeline-inset": `${50 / safeCount}%`,
+      "--active-progress": `${progress}%`,
+    } as CSSProperties;
+  };
+
+  const getMarkerClass = (index: number) => {
+    if (index < activeIndex) {
+      return styles.completedMarker;
+    }
+
+    if (index === activeIndex) {
+      return styles.activeMarker;
+    }
+
+    return "";
   };
 
   const renderSkeleton = () => (
-    <div className={styles.timeline} aria-label={t.loading}>
+    <div
+      className={styles.timeline}
+      aria-label={t.loading}
+      style={getTimelineStyle(3)}
+    >
       <div className={styles.timelineTrack}>
         <div className={styles.timelineProgress} />
       </div>
@@ -109,8 +250,15 @@ export default function AwardTimeline() {
               ? styles.itemTop
               : styles.itemBottom
           }`}
+          style={
+            {
+              "--item-index": index,
+            } as CSSProperties
+          }
         >
-          <div className={styles.itemMarker}>
+          <div
+            className={`${styles.itemMarker} ${getMarkerClass(index)}`}
+          >
             <span />
           </div>
 
@@ -171,22 +319,27 @@ export default function AwardTimeline() {
             <button
               type="button"
               className={styles.retryButton}
-              onClick={() => setRetryCount((count) => count + 1)}
+              onClick={() =>
+                setRetryCount((count) => count + 1)
+              }
             >
               {t.retry}
             </button>
           </div>
-        ) : items.length === 0 ? (
+        ) : stages.length === 0 ? (
           <div className={styles.statusMessage} role="status">
             <p>{t.empty}</p>
           </div>
         ) : (
-          <div className={styles.timeline}>
+          <div
+            className={styles.timeline}
+            style={getTimelineStyle(stages.length)}
+          >
             <div className={styles.timelineTrack}>
               <div className={styles.timelineProgress} />
             </div>
 
-            {items.map((item, index) => (
+            {stages.map((item, index) => (
               <article
                 className={`${styles.timelineItem} ${
                   index % 2 === 0
@@ -200,13 +353,15 @@ export default function AwardTimeline() {
                   } as CSSProperties
                 }
               >
-                <div className={styles.itemMarker}>
+                <div
+                  className={`${styles.itemMarker} ${getMarkerClass(index)}`}
+                >
                   <span />
                 </div>
 
                 <div className={styles.itemContent}>
                   <span className={styles.date}>
-                    {formatDate(item)}
+                    {formatDate(item.date)}
                   </span>
 
                   <span className={styles.label}>

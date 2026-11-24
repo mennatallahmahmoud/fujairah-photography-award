@@ -299,7 +299,7 @@
 
   display: grid;
 
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: 70fr 30fr;
 
   min-height: 570px;
 
@@ -464,6 +464,34 @@
   border-bottom: 1px solid rgba(25, 21, 79, 0.1);
 
   border-radius: 0 24px 24px 0;
+
+  overflow: hidden;
+}
+
+.featuredInfo::before {
+  content: "";
+
+  position: absolute;
+
+  z-index: 0;
+
+  width: 900px;
+  height: 900px;
+
+  top: -160px;
+  right: 290px;
+
+  border: 1px solid rgba(25, 21, 79, 0.09);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 80px rgba(25, 21, 79, 0.035),
+    0 0 0 160px rgba(25, 21, 79, 0.025),
+    0 0 0 240px rgba(25, 21, 79, 0.018),
+    0 0 0 320px rgba(25, 21, 79, 0.012);
+
+  pointer-events: none;
 }
 
 [dir= "rtl"] .featuredInfo {
@@ -500,7 +528,7 @@
 
   color: #19154f;
 
-  font-size: clamp(32px, 3vw, 48px);
+  font-size: clamp(22px, 2vw, 38px);
 
   line-height: 0.95;
 
@@ -690,7 +718,7 @@
 
   color: #19154f;
 
-  font-size: clamp(25px, 2.4vw, 36px);
+  font-size: clamp(22px, 2vw, 38px);
 
   line-height: 1;
 
@@ -779,10 +807,6 @@
 
   .featuredInfo {
     padding: 35px 28px;
-  }
-
-  .featuredInfo h3 {
-    font-size: 38px;
   }
 
   .albumGrid {
@@ -972,8 +996,6 @@
     max-width: 270px;
 
     margin-top: 12px;
-
-    font-size: 32px;
   }
 
   .featuredNumber {
@@ -1087,10 +1109,6 @@
     min-height: 135px;
 
     padding: 22px 17px;
-  }
-
-  .featuredInfo h3 {
-    font-size: 28px;
   }
 
   .featuredNumber {

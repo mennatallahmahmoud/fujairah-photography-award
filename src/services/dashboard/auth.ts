@@ -61,6 +61,7 @@ export type RegisterPayload = {
   pass_file: File;
   disability: string;
   disabilityNotes?: string;
+  reg_time: number;
 };
 
 export type ForgotPasswordResponse = {
@@ -122,9 +123,11 @@ export function loginRequest(
   );
 }
 
-export function getCountriesRequest() {
+export function getCountriesRequest(
+  lang: "en" | "ar" = "ar",
+) {
   return request<CountriesResponse>(
-    `${BASE_URL}/api/v1/countries`,
+    `${BASE_URL}/api/v1/countries?lang=${lang}`,
     {
       method: "GET",
       headers: {
@@ -151,6 +154,7 @@ export function registerRequest(
   formData.append("password", payload.password);
   formData.append("disability", payload.disability);
   formData.append("disabilityNotes", payload.disabilityNotes ?? "");
+  formData.append("reg_time", String(payload.reg_time));
 
   return request<RegisterResponse>(
     `${BASE_URL}/api/v1/auth/register?lang=${lang}`,

@@ -1,0 +1,421 @@
+
+@font-face {
+  font-family: "CertificateGE";
+  src: url("/fonts/GE-SS-Light/GE-SS-Light.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CertificateGE";
+  src: url("/fonts/GE-SS-Bold/GE-SS-Bold.otf") format("opentype");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.page {
+  --gold: #c39854;
+  --gold-light: #ffe586;
+  --gold-dark: #a77b37;
+  --ink: #111111;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 160px 24px 28px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #eeeeee;
+  color: var(--ink);
+  font-family: "CertificateGE", sans-serif;
+  box-sizing: border-box;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.printButton {
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid #a67b27;
+  border-radius: 999px;
+  background: #c29522;
+  color: #ffffff;
+  font-family: "CertificateGE", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgb(80 55 15 / 14%);
+  transition:
+    background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.printButton:hover {
+  background: #19154f;
+  box-shadow: 0 8px 22px rgb(80 55 15 / 20%);
+}
+
+.printButton:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 4px;
+}
+
+/* Responsive preview wrapper: its size follows the scaled certificate */
+.certificatePreview {
+  position: relative;
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+/* Keep the actual certificate at its original A4 landscape dimensions */
+.certificate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  flex: 0 0 auto;
+  width: 297mm;
+  height: 210mm;
+  overflow: hidden;
+  transform-origin: top left;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: "CertificateGE", sans-serif;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.outerFrame {
+  position: absolute;
+  inset: 8mm;
+  padding: 1.8px;
+  background: linear-gradient(
+    135deg,
+    #ca9f58 0%,
+    #ffe586 24%,
+    #c39854 50%,
+    #f4d77c 74%,
+    #b88743 100%
+  );
+}
+
+.innerFrame {
+  position: absolute;
+  inset: 1.8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+
+
+/* Fujairah Photography Award — Signature Pattern */
+
+.pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: white;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    );
+  background-size: 120px 120px;
+}
+
+.cornerOrnament {
+  position: absolute;
+  width: 238mm;
+  height: 238mm;
+  right: -125mm;
+  bottom: -135mm;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid rgba(25, 21, 79, 0.09);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 21mm rgba(25, 21, 79, 0.035),
+    0 0 0 42mm rgba(25, 21, 79, 0.025),
+    0 0 0 63mm rgba(25, 21, 79, 0.018),
+    0 0 0 84mm rgba(25, 21, 79, 0.012);
+  opacity: 0.5;
+}
+
+.pattern::after {
+  content: "";
+  position: absolute;
+  width: 172mm;
+  height: 172mm;
+  left: -76mm;
+  top: 0;
+  transform: translateY(-50%);
+  border: 1px solid rgba(238, 108, 77, 0.1);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18.5mm rgba(238, 108, 77, 0.035),
+    0 0 0 37mm rgba(238, 108, 77, 0.022),
+    0 0 0 55.5mm rgba(238, 108, 77, 0.014);
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+
+
+.header {
+  position: absolute;
+  inset: 4mm 19mm auto;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 39mm;
+  direction: ltr;
+}
+
+.awardLogoSlot,
+.partnerLogoSlot {
+  display: flex;
+  width: 48mm;
+  height: 36mm;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.awardLogo {
+  display: block;
+  width: auto;
+  max-width: 40mm;
+  max-height: 35mm;
+  object-fit: contain;
+}
+
+.partnerLogo {
+  display: block;
+  width: auto;
+  max-width: 62mm;
+  max-height: 35mm;
+  object-fit: contain;
+}
+
+.headingSlot {
+  position: absolute;
+  top: 43mm;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  width: 110mm;
+  height: 34mm;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+}
+
+.headingImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.content {
+  position: absolute;
+  top: 82mm;
+  right: 15mm;
+  left: 15mm;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.awardDescription {
+  max-width: 250mm;
+  margin: 0;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.appreciationText {
+  margin: 6mm 0 0;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.recipientName {
+  max-width: 250mm;
+  margin: 5mm 0 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.activity {
+  margin: 4mm 0 0;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.organizer {
+  max-width: 250mm;
+  margin: 4mm 0 0;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.signatures {
+  position: absolute;
+  right: 21mm;
+  bottom: 7mm;
+  left: 21mm;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20mm;
+  direction: ltr;
+}
+
+.signature {
+  display: flex;
+  width: 70mm;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  direction: rtl;
+}
+
+.signerName {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.signerTitle {
+  margin: 1mm 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+@media screen and (max-width: 1100px) {
+  .page {
+    align-items: flex-start;
+    padding: 82px 12px 28px;
+  }
+
+  .certificatePreview {
+    align-self: flex-start;
+    margin-inline: auto;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .page {
+    padding: 78px 8px 20px;
+  }
+
+  .printButton {
+    top: 14px;
+    min-height: 42px;
+    padding: 0 20px;
+    font-size: 14px;
+  }
+}
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  :global(html),
+  :global(body) {
+    width: 297mm !important;
+    height: 210mm !important;
+    min-width: 297mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+  }
+
+  :global(body *) {
+    visibility: hidden !important;
+  }
+
+  .page,
+  .page * {
+    visibility: visible !important;
+  }
+
+  .page {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    display: block !important;
+    width: 297mm !important;
+    height: 210mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+  }
+
+  .printButton {
+    display: none !important;
+  }
+
+  .certificatePreview {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 297mm !important;
+    height: 210mm !important;
+    max-width: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .certificate {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 297mm !important;
+    height: 210mm !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    transform: none !important;
+    box-shadow: none !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+}

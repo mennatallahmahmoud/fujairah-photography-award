@@ -106,8 +106,8 @@ export default function ForgotPasswordPage() {
               <Image
                 src={
                   isArabic
-                    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
-                    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png"
+                    ? "/images/Fujairah Photography Award-02-ar.png"
+                    : "/images/Fujairah Photography Award-02.png"
                 }
                 alt="Fujairah Photography Award"
                 width={225}

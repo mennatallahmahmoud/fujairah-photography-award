@@ -3,7 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogIn, LogOut, LoaderCircle } from "lucide-react";
+import {
+  LogIn,
+  LogOut,
+  LoaderCircle,
+  LayoutDashboard,
+  UserRound,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -68,6 +74,10 @@ const navItems: NavItem[] = [
     ],
   },
   {
+    label: "AI Award",
+    href: "/ai-award",
+  },
+  {
     label: "Jury",
     href: "/jury",
   },
@@ -101,10 +111,10 @@ const navItems: NavItem[] = [
       },
     ],
   },
-  {
-    label: "Sponsors",
-    href: "/sponsors",
-  },
+  // {
+  //   label: "Sponsors",
+  //   href: "/sponsors",
+  // },
   {
     label: "Contact Us",
     href: "/contact",
@@ -120,25 +130,27 @@ type NavbarTranslationKey = keyof typeof enMessages.navbar;
 
 function getNavTranslationKey(label: string): NavbarTranslationKey {
   const keys: Record<string, NavbarTranslationKey> = {
-    Home: "home",
-    About: "about",
+    "Home": "home",
+    "About": "about",
     "About Us": "aboutUs",
     "Chairman's Message": "chairmanMessage",
     "Executive Director's Message": "executiveDirectorMessage",
     "The Award": "theAward",
     "Award Timeline": "awardTimeline",
     "Award Categories": "awardCategories",
-    Jury: "jury",
-    Events: "events",
-    Workshops: "workshops",
-    Rounds: "rounds",
-    Media: "media",
-    News: "news",
+    "AI Award": "aiAward",
+    "Jury": "jury",
+    "Events": "events",
+    "Workshops": "workshops",
+    "Rounds": "rounds",
+    "Media": "media",
+    "News": "news",
     "Photo Gallery": "photoGallery",
     "Video Gallery": "videoGallery",
-    Sponsors: "sponsors",
+    // "Sponsors": "sponsors",
     "Contact Us": "contactUs",
-    Login: "login",
+    "Login": "login",
+    "Dashboard": "dashboard",
   };
 
   return keys[label];
@@ -148,6 +160,8 @@ const lightNavbarPaths = [
   "/about",
   "/about/chairman-message",
   "/about/executive-director-message",
+  "/certificate",
+  "/rating"
 ];
 
 /* =========================================================
@@ -695,6 +709,8 @@ const router = useRouter();
 
 const [isAuthenticated, setIsAuthenticated] = useState(false);
 const [isLoggingOut, setIsLoggingOut] = useState(false);
+const [isAccountDropdownOpen, setIsAccountDropdownOpen] = useState(false);
+
 
 useEffect(() => {
   const syncAuthState = () => {
@@ -823,6 +839,7 @@ const handleLogout = async () => {
     useState(false);
 
   const navRef = useRef<HTMLElement | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null); 
 
   /* =======================================================
      SCROLL STATE
@@ -889,59 +906,51 @@ const handleLogout = async () => {
 
   const logoSrc = isLightNavbar
   ? isArabic
-    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
-    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png"
+    ? "/images/Fujairah Photography Award-02-ar.png"
+    : "/images/Fujairah Photography Award-02.png"
   : isArabic
-    ? "/Menna/fujairah-photography-award/images/fujphotoaward-logo-white-ar.svg"
-    : "/Menna/fujairah-photography-award/images/fujphotoaward-logo-white.svg";
+    ? "/images/fujphotoaward-logo-white-ar.svg"
+    : "/images/fujphotoaward-logo-white.svg";
 
   /* =======================================================
      CLOSE DROPDOWN OUTSIDE / ESCAPE
      ======================================================= */
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (!navRef.current) {
-        return;
-      }
 
-      if (
-        !navRef.current.contains(
-          event.target as Node
-        )
-      ) {
-        setOpenDropdown(null);
-      }
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent | TouchEvent) => {
+      const target = event.target;
+
+      if (!(target instanceof Node)) return;
+
+      // Keep dropdowns open when clicking anywhere inside the navbar,
+      // including the mobile menu.
+      if (headerRef.current?.contains(target)) return;
+
+      setOpenDropdown(null);
+      setIsAccountDropdownOpen(false);
+      setIsMenuOpen(false);
     };
 
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpenDropdown(null);
-      }
+      if (event.key !== "Escape") return;
+
+      setOpenDropdown(null);
+      setIsAccountDropdownOpen(false);
+      setIsMenuOpen(false);
     };
 
-    document.addEventListener(
-      "mousedown",
-      handleClickOutside
-    );
-
-    document.addEventListener(
-      "keydown",
-      handleEscape
-    );
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.removeEventListener(
-        "mousedown",
-        handleClickOutside
-      );
-
-      document.removeEventListener(
-        "keydown",
-        handleEscape
-      );
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, []);
+
 
   /* =======================================================
      DROPDOWN
@@ -960,10 +969,12 @@ const handleLogout = async () => {
   const closeMenu = () => {
     setIsMenuOpen(false);
     setOpenDropdown(null);
+    setIsAccountDropdownOpen(false);
   };
 
   return (
     <header
+      ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         isLightNavbar
           ? "border-b border-[#19154f]/10 shadow-[0_8px_35px_rgba(25,21,79,0.06)]"
@@ -1013,7 +1024,12 @@ const handleLogout = async () => {
 
           <Link
             href="/"
-            onClick={closeMenu}
+            onClick={(e) => {
+              if (window.location.pathname === "/") {
+                e.preventDefault();
+                window.location.reload();
+              }
+            }}
             className="group relative z-[60] flex h-[58px] w-[225px] shrink-0 items-center"
           >
             <Image
@@ -1084,6 +1100,7 @@ const handleLogout = async () => {
                     ) : (
                       <Link
                         href={item.href ?? "/"}
+                        onClick={closeMenu}
                         className={`group relative block whitespace-nowrap py-2 text-[12px] font-medium uppercase tracking-[0.08em] transition-colors duration-300 ${
                           isLightNavbar
                             ? isActive
@@ -1215,14 +1232,133 @@ const handleLogout = async () => {
             </div>
 
           {/* LOGIN */}
+
+            {/* AUTHENTICATED USER ACTIONS */}
+
+            {/* ACCOUNT / LOGIN */}
             <div className="ms-5 border-s border-current/10 ps-5">
-              <LoginButton
-                isLight={isLightNavbar}
-                isAuthenticated={isAuthenticated}
-                isLoggingOut={isLoggingOut}
-                onLogout={handleLogout}
-              />
+              {!isAuthenticated ? (
+                <LoginButton
+                  isLight={isLightNavbar}
+                  isAuthenticated={false}
+                  isLoggingOut={false}
+                  onLogout={handleLogout}
+                />
+              ) : (
+                <div className="relative">
+                  <button
+                    type="button"
+                    aria-expanded={isAccountDropdownOpen}
+                    aria-haspopup="menu"
+                    onClick={() =>
+                      setIsAccountDropdownOpen((current) => !current)
+                    }
+                    className="group relative flex h-[36px] items-center gap-2 overflow-hidden rounded-full border border-[#ee6c4d] bg-[#ee6c4d] px-3 text-white transition-all duration-500 ease-out hover:border-[#d9573a] hover:bg-[#d9573a] hover:shadow-[0_8px_24px_rgba(217,87,58,0.30)]"
+                  >
+                    {/* Hover Shine Effect */}
+                    <span className="absolute inset-0 -translate-x-full bg-white/[0.12] transition-transform duration-500 group-hover:translate-x-full" />
+
+                    <UserRound
+                      size={15}
+                      strokeWidth={1.7}
+                      className="relative z-10 shrink-0"
+                    />
+
+                    <span className="relative z-10 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.08em]">
+                      {t("myAccount")}
+                    </span>
+
+                    <span
+                      className={`relative z-10 transition-transform duration-300 ${
+                        isAccountDropdownOpen ? "rotate-180" : ""
+                      }`}
+                    >
+                      <ChevronDown isOpen={isAccountDropdownOpen} />
+                    </span>
+                  </button>
+                  <div
+                    role="menu"
+                    className={`absolute end-0 top-full z-[80] w-[205px] pt-3 transition-all duration-200 ${
+                      isAccountDropdownOpen
+                        ? "visible translate-y-0 opacity-100"
+                        : "pointer-events-none invisible -translate-y-2 opacity-0"
+                    }`}
+                  >
+                    <div
+                      className={`relative overflow-hidden rounded-xl border p-2 shadow-[0_18px_45px_rgba(8,8,12,0.16)] ${
+                        isLightNavbar
+                          ? "border-white/10 bg-[#19154f]"
+                          : "border-[#19154f]/10 bg-white"
+                      }`}
+                    >
+                      <span className="absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-[#ee6c4d] to-transparent" />
+
+                      <Link
+                        href="/dashboard"
+                        role="menuitem"
+                        onClick={() => setIsAccountDropdownOpen(false)}
+                        className={`group flex items-center gap-3 rounded-lg px-3 py-3 text-[12px] transition-colors duration-200 ${
+                          isLightNavbar
+                            ? "text-white/75 hover:bg-white/[0.06] hover:text-[#ee6c4d]"
+                            : "text-[#19154f]/75 hover:bg-[#ee6c4d]/[0.08] hover:text-[#ee6c4d]"
+                        }`}
+                      >
+                        <LayoutDashboard
+                          size={15}
+                          strokeWidth={1.7}
+                          className="shrink-0 text-[#ee6c4d]"
+                        />
+                        <span>{t("dashboard")}</span>
+                      </Link>
+
+                      <div
+                        className={`mx-2 h-px ${
+                          isLightNavbar ? "bg-white/[0.09]" : "bg-[#19154f]/[0.08]"
+                        }`}
+                      />
+
+                      <button
+                        type="button"
+                        role="menuitem"
+                        disabled={isLoggingOut}
+                        onClick={() => {
+                          setIsAccountDropdownOpen(false);
+                          void handleLogout();
+                        }}
+                        className={`group flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start text-[12px] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${
+                          isLightNavbar
+                            ? "text-white/75 hover:bg-white/[0.06] hover:text-[#ee6c4d]"
+                            : "text-[#19154f]/75 hover:bg-[#ee6c4d]/[0.08] hover:text-[#ee6c4d]"
+                        }`}
+                      >
+                        {isLoggingOut ? (
+                          <LoaderCircle
+                            size={15}
+                            className="shrink-0 animate-spin text-[#ee6c4d]"
+                          />
+                        ) : (
+                          <LogOut
+                            size={15}
+                            strokeWidth={1.7}
+                            className="shrink-0 text-[#ee6c4d] ltr:scale-x-[-1]"
+                          />
+                        )}
+
+                        <span>
+                          {isLoggingOut
+                            ? locale === "ar"
+                              ? "جارٍ تسجيل الخروج..."
+                              : "Logging out..."
+                            : t("logout")}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
+
+
           </div>
 
           {/* =============================================
@@ -1452,15 +1588,129 @@ const handleLogout = async () => {
               MOBILE LOGIN
               ============================================= */}
 
-          <div className="mt-8">
-            <LoginButton
-              isLight={isLightNavbar}
-              mobile
-              isAuthenticated={isAuthenticated}
-              isLoggingOut={isLoggingOut}
-              onLogout={handleLogout}
-            />
-          </div>
+
+              {/* MOBILE AUTHENTICATED USER ACTIONS */}
+
+              {/* MOBILE ACCOUNT / LOGIN */}
+              <div className="mt-8 flex flex-col gap-3">
+                {!isAuthenticated ? (
+                  <LoginButton
+                    isLight={isLightNavbar}
+                    mobile
+                    isAuthenticated={false}
+                    isLoggingOut={false}
+                    onLogout={handleLogout}
+                  />
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      aria-expanded={isAccountDropdownOpen}
+                      aria-haspopup="menu"
+                      onClick={() =>
+                        setIsAccountDropdownOpen((current) => !current)
+                      }
+                      className={`flex h-[46px] w-full items-center justify-center gap-3 rounded-full border transition-all duration-300 ${
+                        isAccountDropdownOpen
+                          ? "border-[#ee6c4d] bg-[#ee6c4d]/[0.07] text-[#ee6c4d]"
+                          : isLightNavbar
+                            ? "border-[#19154f]/15 text-[#19154f] hover:border-[#ee6c4d] hover:text-[#ee6c4d]"
+                            : "border-white/20 text-white hover:border-[#ee6c4d] hover:text-[#ee6c4d]"
+                      }`}
+                    >
+                      <UserRound size={17} strokeWidth={1.6} />
+
+                      <span className="text-[11px] font-medium uppercase tracking-[0.12em]">
+                        {t("myAccount")}
+                      </span>
+
+                      <span
+                        className={`transition-transform duration-300 ${
+                          isAccountDropdownOpen ? "rotate-180" : ""
+                        }`}
+                      >
+                        <ChevronDown isOpen={isAccountDropdownOpen} />
+                      </span>
+                    </button>
+
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ${
+                        isAccountDropdownOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div
+                          className={`overflow-hidden rounded-xl border p-2 ${
+                            isLightNavbar
+                              ? "border-[#19154f]/10 bg-white"
+                              : "border-white/10 bg-white/[0.04]"
+                          }`}
+                        >
+                          <Link
+                            href="/dashboard"
+                            onClick={closeMenu}
+                            className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition-colors duration-200 ${
+                              isLightNavbar
+                                ? "text-[#19154f]/80 hover:bg-[#ee6c4d]/[0.08] hover:text-[#ee6c4d]"
+                                : "text-white/80 hover:bg-white/[0.06] hover:text-[#ee6c4d]"
+                            }`}
+                          >
+                            <LayoutDashboard
+                              size={17}
+                              className="text-[#ee6c4d]"
+                              strokeWidth={1.6}
+                            />
+                            {t("dashboard")}
+                          </Link>
+
+                          <div
+                            className={`mx-2 h-px ${
+                              isLightNavbar ? "bg-[#19154f]/[0.08]" : "bg-white/[0.09]"
+                            }`}
+                          />
+
+                          <button
+                            type="button"
+                            disabled={isLoggingOut}
+                            onClick={() => {
+                              setIsAccountDropdownOpen(false);
+                              void handleLogout();
+                            }}
+                            className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 text-start text-sm transition-colors duration-200 disabled:opacity-60 ${
+                              isLightNavbar
+                                ? "text-[#19154f]/80 hover:bg-[#ee6c4d]/[0.08] hover:text-[#ee6c4d]"
+                                : "text-white/80 hover:bg-white/[0.06] hover:text-[#ee6c4d]"
+                            }`}
+                          >
+                            {isLoggingOut ? (
+                              <LoaderCircle
+                                size={17}
+                                className="animate-spin text-[#ee6c4d]"
+                              />
+                            ) : (
+                              <LogOut
+                                size={17}
+                                strokeWidth={1.6}
+                                className="text-[#ee6c4d]"
+                              />
+                            )}
+
+                            {isLoggingOut
+                              ? locale === "ar"
+                                ? "جارٍ تسجيل الخروج..."
+                                : "Logging out..."
+                              : t("logout")}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+
+
 
           {/* =============================================
               MOBILE FOOTER LABEL

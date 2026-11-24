@@ -1,6 +1,11 @@
 
 "use client";
 
+const UAE_PASS_CLIENT_ID = "fpa_webr_stage";
+
+const UAE_PASS_AUTHORIZE_URL =
+  "https://stg-id.uaepass.ae/idshub/authorize";
+
 import { useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -107,6 +112,38 @@ export default function LoginPage() {
     }
   }
 
+
+
+
+  function handleUAEPassLogin() {
+    const stateBytes = new Uint8Array(32);
+    window.crypto.getRandomValues(stateBytes);
+
+    const state = Array.from(stateBytes)
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+
+    const redirectUri = "https://fujphotoaward.ae/uaepassback/";
+
+    sessionStorage.setItem("uaepass_oauth_state", state);
+
+    const params = new URLSearchParams({
+      response_type: "code",
+      client_id: UAE_PASS_CLIENT_ID,
+      redirect_uri: redirectUri,
+      scope: "urn:uae:digitalid:profile:general",
+      state,
+      acr_values:
+        "urn:safelayer:tws:policies:authentication:level:low",
+      ui_locales: isArabic ? "ar" : "en",
+    });
+
+    window.location.assign(
+      `https://stg-id.uaepass.ae/idshub/authorize?${params.toString()}`
+    );
+  }
+
+
   return (
     <section
       className={styles.loginPage}
@@ -149,8 +186,8 @@ export default function LoginPage() {
               <Image
                 src={
                   isArabic
-                    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
-                    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png"
+                    ? "/images/Fujairah Photography Award-02-ar.png"
+                    : "/images/Fujairah Photography Award-02.png"
                 }
                 alt="Fujairah Photography Award"
                 width={225}
@@ -301,21 +338,40 @@ export default function LoginPage() {
                 </p>
               )}
 
-              <button
-                type="submit"
-                className={styles.mainButton}
-                disabled={isLoading}
-                aria-busy={isLoading}
-              >
-                <span className={styles.topKey} />
+              <div className={styles.loginButtons}>
+              
+                <button
+                  type="submit"
+                  className={styles.mainButton}
+                  disabled={isLoading}
+                  aria-busy={isLoading}
+                >
+                  <span className={styles.topKey} />
 
-                <span className={styles.buttonText}>
-                  {isLoading ? t.loading : t.submit}
-                </span>
+                  <span className={styles.buttonText}>
+                    {isLoading ? t.loading : t.submit}
+                  </span>
 
-                <span className={styles.bottomKey1} />
-                <span className={styles.bottomKey2} />
-              </button>
+                  <span className={styles.bottomKey1} />
+                  <span className={styles.bottomKey2} />
+                </button>
+
+                <button
+                  type="button"
+                  className={styles.uaePassButton}
+                  onClick={handleUAEPassLogin}
+                  aria-label="Sign in with UAE Pass"
+                >
+                  <Image
+                    src="/images/uaepassbutton.png"
+                    alt="UAE Pass"
+                    width={220}
+                    height={56}
+                    className={styles.uaePassImage}
+                  />
+                </button>
+
+              </div>
             </form>
 
             <div className={styles.registerPrompt}>
@@ -333,6 +389,7 @@ export default function LoginPage() {
                   aria-hidden="true"
                 />
               </Link>
+              
             </div>
           </div>
         </div>

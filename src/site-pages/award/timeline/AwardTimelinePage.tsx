@@ -7,16 +7,43 @@ import styles from "./AwardTimelinePage.module.css";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
-import { getTimeline, type TimelineItem } from "@/services/site/timeline";
+import {
+  getTimeline,
+  type Season,
+} from "@/services/site/timeline";
+
+type TimelineMessages = {
+  eyebrow: string;
+  title: string;
+  home: string;
+  introLine1: string;
+  introHighlight1: string;
+  introLine2: string;
+  introHighlight2: string;
+  introLine3: string;
+  introHighlight3: string;
+  error: string;
+  retry: string;
+  empty: string;
+  stages: string[];
+  stageTitles: string[];
+};
+
+type TimelineItem = {
+  id: number;
+  date: string;
+  label: string;
+  title: string;
+};
 
 export default function AwardTimelinePage() {
   const { locale } = useLanguage();
 
   const messages = locale === "ar" ? arMessages : enMessages;
-  const t = messages.timeline;
+  const t = messages.timeline as TimelineMessages;
   const isArabic = locale === "ar";
 
-  const [timelineItems, setTimelineItems] = useState<TimelineItem[]>([]);
+  const [season, setSeason] = useState<Season | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
@@ -32,12 +59,13 @@ export default function AwardTimelinePage() {
         const data = await getTimeline(locale);
 
         if (isMounted) {
-          setTimelineItems(data);
+          setSeason(data);
         }
       } catch (err) {
         console.error("Failed to load timeline:", err);
 
         if (isMounted) {
+          setSeason(null);
           setError(true);
         }
       } finally {
@@ -47,7 +75,7 @@ export default function AwardTimelinePage() {
       }
     }
 
-    fetchTimeline();
+    void fetchTimeline();
 
     return () => {
       isMounted = false;
@@ -58,9 +86,74 @@ export default function AwardTimelinePage() {
     setRetryKey((current) => current + 1);
   };
 
+  const formatDate = (date: string) => {
+    if (!date) return null;
+
+    const match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(date);
+
+    if (!match) return null;
+
+    const [, year, month, day] = match;
+
+    const parsedDate = new Date(
+      Number(year),
+      Number(month) - 1,
+      Number(day),
+    );
+
+    if (
+      Number.isNaN(parsedDate.getTime()) ||
+      parsedDate.getFullYear() !== Number(year) ||
+      parsedDate.getMonth() !== Number(month) - 1 ||
+      parsedDate.getDate() !== Number(day)
+    ) {
+      return null;
+    }
+
+    return {
+      day: new Intl.DateTimeFormat(
+        isArabic ? "ar" : "en",
+        { day: "2-digit" },
+      ).format(parsedDate),
+      month: new Intl.DateTimeFormat(
+        isArabic ? "ar" : "en",
+        { month: "long" },
+      ).format(parsedDate),
+      year: new Intl.DateTimeFormat(
+        isArabic ? "ar" : "en",
+        {
+          year: "numeric",
+          calendar: "gregory",
+        },
+      ).format(parsedDate),
+    };
+  };
+
+  const timelineItems: TimelineItem[] = season
+    ? [
+      {
+        id: 1,
+        date: season.startDate,
+        label: t.stages?.[0] ?? "",
+        title: t.stageTitles?.[0] ?? "",
+      },
+      {
+        id: 2,
+        date: season.endDate,
+        label: t.stages?.[1] ?? "",
+        title: t.stageTitles?.[1] ?? "",
+      },
+      {
+        id: 3,
+        date: season.closeDate,
+        label: t.stages?.[2] ?? "",
+        title: t.stageTitles?.[2] ?? "",
+      },
+    ].filter((item) => Boolean(item.date))
+  : [];
+
   return (
     <main className={styles.page} dir={isArabic ? "rtl" : "ltr"}>
-      {/* Page Header */}
       <section className={styles.pageHeader}>
         <div className={styles.headerPattern} />
 
@@ -82,7 +175,6 @@ export default function AwardTimelinePage() {
         </div>
       </section>
 
-      {/* Intro */}
       <section className={styles.intro}>
         <div className={styles.introInner}>
           {isLoading ? (
@@ -96,23 +188,12 @@ export default function AwardTimelinePage() {
             </div>
           ) : (
             <div className={styles.introStatement}>
-              <p>
-                {t.introLine1} <span>{t.introHighlight1}</span>
-              </p>
-
-              <p>
-                {t.introLine2} <span>{t.introHighlight2}</span>
-              </p>
-
-              <p>
-                {t.introLine3} <span>{t.introHighlight3}</span>
-              </p>
+              {season?.name && <p>{season.name}</p>}
             </div>
           )}
         </div>
       </section>
 
-      {/* Timeline */}
       <section className={styles.timelineSection}>
         <div className={styles.timelineInner}>
           {isLoading ? (
@@ -124,10 +205,6 @@ export default function AwardTimelinePage() {
                 } ${styles.milestoneSkeleton}`}
                 aria-hidden="true"
               >
-                <div className={styles.milestoneNumber}>
-                  <span className={styles.skeletonBlock} />
-                </div>
-
                 <div className={styles.milestoneDate}>
                   <span
                     className={`${styles.skeletonBlock} ${styles.skeletonMonth}`}
@@ -154,7 +231,7 @@ export default function AwardTimelinePage() {
               </article>
             ))
           ) : error ? (
-            <div className={styles.timelineError}>
+            <div className={styles.timelineError} role="alert">
               <p>{t.error}</p>
 
               <button type="button" onClick={retry}>
@@ -162,15 +239,14 @@ export default function AwardTimelinePage() {
               </button>
             </div>
           ) : timelineItems.length === 0 ? (
-            <div className={styles.timelineError}>
+            <div className={styles.timelineError} role="status">
               <p>{t.empty}</p>
             </div>
           ) : (
             timelineItems.map((item, index) => {
-              const day =
-                item.day && item.day !== "0"
-                  ? item.day.padStart(2, "0")
-                  : "";
+              const dateParts = formatDate(item.date);
+
+              if (!dateParts) return null;
 
               return (
                 <article
@@ -179,13 +255,18 @@ export default function AwardTimelinePage() {
                     index % 2 === 1 ? styles.milestoneReverse : ""
                   }`}
                 >
-
                   <div className={styles.milestoneDate}>
-                    {day && <span className={styles.day}>{day}</span>}
+                    <span className={styles.day}>
+                      {dateParts.day}
+                    </span>
 
-                    <span className={styles.month}>{item.month}</span>
+                    <span className={styles.month}>
+                      {dateParts.month}
+                    </span>
 
-                    <span className={styles.year}>{item.year}</span>
+                    <span className={styles.year}>
+                      {dateParts.year}
+                    </span>
                   </div>
 
                   <div className={styles.milestoneContent}>

@@ -21,6 +21,14 @@ export default function SponsorsPage() {
       ? arMessages.sponsors
       : enMessages.sponsors;
 
+  const formatPageNumber = (page: number) => {
+    if (locale !== "ar") return String(page);
+
+    return String(page).replace(/[0-9]/g, (digit) =>
+      "٠١٢٣٤٥٦٧٨٩"[Number(digit)]
+    );
+  };
+
   const [sponsors, setSponsors] = useState<Sponsor[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -259,7 +267,7 @@ export default function SponsorsPage() {
               disabled={currentPage <= 1}
               aria-label={t.previousPage}
             >
-              ←
+              {locale === "ar" ? "→" : "←"}
             </button>
 
             <div className={styles.paginationPages}>
@@ -284,7 +292,7 @@ export default function SponsorsPage() {
                       currentPage === page ? "page" : undefined
                     }
                   >
-                    {String(page).padStart(2, "0")}
+                    {formatPageNumber(page)}
                   </button>
                 );
               })}
@@ -297,7 +305,7 @@ export default function SponsorsPage() {
               disabled={currentPage >= totalPages}
               aria-label={t.nextPage}
             >
-              →
+              {locale === "ar" ? "←" : "→"}
             </button>
           </nav>
         )}

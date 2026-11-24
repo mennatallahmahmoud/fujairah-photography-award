@@ -119,6 +119,8 @@ type ProfileMessages = {
   saveError: string;
   validationError: string;
   sessionExpired: string;
+  passwordRequired: string;
+  passwordInvalid: string;
 };
 
 const EMPTY_FORM: ProfileFormValues = {
@@ -490,6 +492,7 @@ type CustomDropdownProps = {
   onChange: (value: string) => void;
 };
 
+
 function CustomDropdown({
   id,
   value,
@@ -500,8 +503,24 @@ function CustomDropdown({
   onChange,
 }: CustomDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [search, setSearch] = useState("");
+
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const selectedOption = options.find((option) => option.value === value);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  const selectedOption = options.find(
+    (option) => option.value === value,
+  );
+
+  const filteredOptions = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    if (!query) return options;
+
+    return options.filter((option) =>
+      option.label.toLowerCase().includes(query),
+    );
+  }, [options, search]);
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
@@ -510,11 +529,15 @@ function CustomDropdown({
         !dropdownRef.current.contains(event.target as Node)
       ) {
         setIsOpen(false);
+        setSearch("");
       }
     }
 
     function handleEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        setSearch("");
+      }
     }
 
     document.addEventListener("mousedown", handleOutsideClick);
@@ -525,6 +548,12 @@ function CustomDropdown({
       document.removeEventListener("keydown", handleEscape);
     };
   }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      searchRef.current?.focus();
+    }
+  }, [isOpen]);
 
   return (
     <div
@@ -538,10 +567,16 @@ function CustomDropdown({
         className={`${styles.selectTrigger} ${
           isOpen ? styles.selectTriggerOpen : ""
         }`}
-        onClick={() => !disabled && setIsOpen((current) => !current)}
+        onClick={() => {
+          if (disabled) return;
+
+          setIsOpen((current) => !current);
+          setSearch("");
+        }}
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-controls={`${id}-menu`}
       >
         <span
           className={`${styles.selectValue} ${
@@ -562,46 +597,84 @@ function CustomDropdown({
 
       {isOpen && !disabled && (
         <div
+          id={`${id}-menu`}
           className={styles.selectMenu}
-          role="listbox"
-          aria-labelledby={id}
         >
-          {options.map((option) => {
-            const isSelected = option.value === value;
+          <div className={styles.countrySearchWrap}>
+            <Search size={15} aria-hidden="true" />
 
-            return (
-              <button
-                key={option.value}
-                type="button"
-                role="option"
-                aria-selected={isSelected}
-                className={`${styles.selectOption} ${
-                  isSelected ? styles.selectOptionActive : ""
-                }`}
-                onClick={() => {
-                  onChange(option.value);
-                  setIsOpen(false);
-                }}
-              >
-                <span className={styles.optionContent}>
-                  <span className={styles.optionLabel}>{option.label}</span>
-                </span>
+            <input
+              ref={searchRef}
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder={
+                isArabic
+                  ? "ابحث عن الجنسية..."
+                  : "Search nationalities..."
+              }
+              aria-label={
+                isArabic
+                  ? "البحث عن الجنسية"
+                  : "Search nationalities"
+              }
+            />
+          </div>
 
-                {isSelected && (
-                  <Check
-                    size={16}
-                    aria-hidden="true"
-                    className={styles.optionCheck}
-                  />
-                )}
-              </button>
-            );
-          })}
+          <div
+            className={styles.countryCodeOptions}
+            role="listbox"
+            aria-labelledby={id}
+          >
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map((option) => {
+                const isSelected = option.value === value;
+
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    className={`${styles.selectOption} ${
+                      isSelected ? styles.selectOptionActive : ""
+                    }`}
+                    onClick={() => {
+                      onChange(option.value);
+                      setIsOpen(false);
+                      setSearch("");
+                    }}
+                  >
+                    <span className={styles.optionContent}>
+                      <span className={styles.optionLabel}>
+                        {option.label}
+                      </span>
+                    </span>
+
+                    {isSelected && (
+                      <Check
+                        size={16}
+                        aria-hidden="true"
+                        className={styles.optionCheck}
+                      />
+                    )}
+                  </button>
+                );
+              })
+            ) : (
+              <p className={styles.countrySearchEmpty}>
+                {isArabic
+                  ? "لا توجد جنسية مطابقة"
+                  : "No matching nationality"}
+              </p>
+            )}
+          </div>
         </div>
       )}
     </div>
   );
 }
+
 
 /* PROFILE PAGE */
 
@@ -710,7 +783,7 @@ export default function ProfilePage() {
       setHasCountryError(false);
 
       try {
-        const result = await getCountriesRequest();
+        const result = await getCountriesRequest(locale);
 
         if (!isMounted) return;
 
@@ -801,6 +874,26 @@ export default function ProfilePage() {
       setNotice(messages.passwordPairRequired);
       setNoticeType("error");
       return;
+    }
+
+    // Validate new password only when changing password
+    if (currentPassword.trim() && newPassword.trim()) {
+      if (!newPassword) {
+        setNotice(messages.passwordRequired);
+        setNoticeType("error");
+        return;
+      }
+
+      if (
+        newPassword.length < 8 ||
+        !/[A-Za-z\u00C0-\u024F\u0600-\u06FF]/.test(newPassword) ||
+        !/\d/.test(newPassword) ||
+        !/[^A-Za-z0-9\u00C0-\u024F\u0600-\u06FF]/.test(newPassword)
+      ) {
+        setNotice(messages.passwordInvalid);
+        setNoticeType("error");
+        return;
+      }
     }
 
     if (!formValues.name.trim() || !formValues.email.trim()) {
@@ -1101,9 +1194,34 @@ export default function ProfilePage() {
                 </div>
               </div>
 
-              {/* Row 3: Country Code + Phone Number */}
+              {/* Row 3: Phone Number + Country Code */}
               <div className={styles.phoneFieldsRow}>
-                <div className={`${styles.field} ${styles.countryCodeField}`}>
+                <div className={styles.field}>
+                  <label htmlFor="profile-phone">
+                    {messages.phoneNumber}
+                  </label>
+
+                  <div className={styles.inputWrap}>
+                    <Phone size={17} aria-hidden="true" />
+
+                    <input
+                      id="profile-phone"
+                      name="phoneNumber"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel-national"
+                      maxLength={20}
+                      value={formValues.phoneNumber}
+                      onChange={(event) =>
+                        updateField("phoneNumber", event.target.value.slice(0, 20))
+                      }
+                    />
+                  </div>
+                </div>
+
+                <div
+                  className={`${styles.field} ${styles.countryCodeField}`}
+                >
                   <label htmlFor="profile-country-code">
                     {messages.countryCode}
                   </label>
@@ -1115,27 +1233,6 @@ export default function ProfilePage() {
                     isArabic={isArabic}
                     onChange={(value) => updateField("countryCode", value)}
                   />
-                </div>
-
-                <div className={styles.field}>
-                  <label htmlFor="profile-phone">
-                    {messages.phoneNumber}
-                  </label>
-
-                  <div className={styles.inputWrap}>
-                    <Phone size={17} aria-hidden="true" />
-                    <input
-                      id="profile-phone"
-                      name="phoneNumber"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel-national"
-                      value={formValues.phoneNumber}
-                      onChange={(event) =>
-                        updateField("phoneNumber", event.target.value)
-                      }
-                    />
-                  </div>
                 </div>
               </div>
 

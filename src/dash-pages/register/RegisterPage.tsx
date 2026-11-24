@@ -87,10 +87,19 @@ function CustomDropdown({
   onChange,
 }: CustomDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [search, setSearch] = useState("");
+
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
 
   const selectedOption = options.find(
     (option) => option.value === value,
+  );
+
+  const normalizedSearch = search.trim().toLowerCase();
+
+  const filteredOptions = options.filter((option) =>
+    option.label.toLowerCase().includes(normalizedSearch),
   );
 
   useEffect(() => {
@@ -100,12 +109,14 @@ function CustomDropdown({
         !dropdownRef.current.contains(event.target as Node)
       ) {
         setIsOpen(false);
+        setSearch("");
       }
     }
 
     function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsOpen(false);
+        setSearch("");
       }
     }
 
@@ -117,6 +128,12 @@ function CustomDropdown({
       document.removeEventListener("keydown", handleEscape);
     };
   }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      searchRef.current?.focus();
+    }
+  }, [isOpen]);
 
   return (
     <div
@@ -133,8 +150,10 @@ function CustomDropdown({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={`${id}-menu`}
-        aria-invalid={Boolean(error)}
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={() => {
+          setIsOpen((current) => !current);
+          setSearch("");
+        }}
       >
         <span className={styles.selectIcon}>{icon}</span>
 
@@ -166,42 +185,77 @@ function CustomDropdown({
         <div
           id={`${id}-menu`}
           className={styles.selectMenu}
-          role="listbox"
-          aria-labelledby={id}
         >
-          {options.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              className={`${styles.selectOption} ${
-                value === option.value
-                  ? styles.selectOptionActive
-                  : ""
-              }`}
-              role="option"
-              aria-selected={value === option.value}
-              onClick={() => {
-                onChange(option.value);
-                setIsOpen(false);
-              }}
-            >
-              <span>{option.label}</span>
+          <div className={styles.countryCodeSearchWrap}>
+            <input
+              ref={searchRef}
+              type="search"
+              className={styles.countryCodeSearch}
+              placeholder={
+                isArabic
+                  ? "ابحث عن جنسية..."
+                  : "Search nationalities..."
+              }
+              value={search}
+              onChange={(event) =>
+                setSearch(event.target.value)
+              }
+              aria-label={
+                isArabic
+                  ? "البحث عن جنسية"
+                  : "Search nationalities"
+              }
+            />
+          </div>
 
-              {option.detail && (
-                <span className={styles.optionDetail}>
-                  {option.detail}
-                </span>
-              )}
+          <div
+            className={styles.countryCodeOptions}
+            role="listbox"
+            aria-labelledby={id}
+          >
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  className={`${styles.selectOption} ${
+                    value === option.value
+                      ? styles.selectOptionActive
+                      : ""
+                  }`}
+                  role="option"
+                  aria-selected={value === option.value}
+                  onClick={() => {
+                    onChange(option.value);
+                    setIsOpen(false);
+                    setSearch("");
+                  }}
+                >
+                  <span>{option.label}</span>
 
-              {value === option.value && (
-                <Check
-                  className={styles.optionCheck}
-                  size={15}
-                  aria-hidden="true"
-                />
-              )}
-            </button>
-          ))}
+                  {option.detail && (
+                    <span className={styles.optionDetail}>
+                      {option.detail}
+                    </span>
+                  )}
+
+                  {value === option.value && (
+                    <Check
+                      className={styles.optionCheck}
+                      size={15}
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              ))
+            ) : (
+              <p className={styles.countryCodeEmpty}>
+                {isArabic
+                  ? "لا توجد جنسية مطابقة"
+                  : "No matching nationality"}
+              </p>
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -457,6 +511,7 @@ export default function RegisterPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const isSubmittingRef = useRef(false);
+  const registrationStartedAt = useRef<number | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -466,7 +521,7 @@ export default function RegisterPage() {
       setCountriesLoadError(false);
 
       try {
-        const result = await getCountriesRequest();
+        const result = await getCountriesRequest(lang);
 
         if (!result.ok || !Array.isArray(result.data?.data)) {
           throw new Error("Unable to load countries");
@@ -493,6 +548,12 @@ export default function RegisterPage() {
     return () => {
       isMounted = false;
     };
+  }, [lang]);
+
+  useEffect(() => {
+    if (registrationStartedAt.current === null) {
+      registrationStartedAt.current = Date.now();
+    }
   }, []);
 
   const normalizedCountryCode = countryCode
@@ -667,7 +728,8 @@ export default function RegisterPage() {
     } else if (
       password.length < 8 ||
       !/[A-Za-z\u00C0-\u024F\u0600-\u06FF]/.test(password) ||
-      !/\d/.test(password)
+      !/\d/.test(password) ||
+      !/[^A-Za-z0-9\u00C0-\u024F\u0600-\u06FF]/.test(password)
     ) {
       nextErrors.password = t.passwordInvalid;
     }
@@ -742,6 +804,15 @@ export default function RegisterPage() {
     setNotice("");
 
     try {
+
+      const regTimeSeconds = Math.max(
+        1,
+        Math.floor(
+          (Date.now() -
+            (registrationStartedAt.current ?? Date.now())) /
+            1000,
+        ),
+      );
       const normalizedPhone = phone.replace(/[\s\-().]/g, "");
       const phoneDigits = normalizedPhone.replace(/\D/g, "");
 
@@ -773,6 +844,7 @@ export default function RegisterPage() {
             peopleOfDetermination === "yes"
               ? determinationDetails.trim()
               : "",
+          reg_time: regTimeSeconds,
         },
         lang,
       );
@@ -861,8 +933,8 @@ export default function RegisterPage() {
               <Image
                 src={
                   isArabic
-                    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
-                    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png"
+                    ? "/images/Fujairah Photography Award-02-ar.png"
+                    : "/images/Fujairah Photography Award-02.png"
                 }
                 alt="Fujairah Photography Award"
                 width={225}
@@ -906,6 +978,7 @@ export default function RegisterPage() {
                   >
                     <label htmlFor="register-name">
                       {t.name}
+                      <span className={styles.requiredMark} aria-hidden="true">*</span>
                     </label>
 
                     <div
@@ -944,6 +1017,7 @@ export default function RegisterPage() {
                   <div className={styles.field}>
                     <label htmlFor="register-dob">
                       {isArabic ? "تاريخ الميلاد" : "Date of birth"}
+                      <span className={styles.requiredMark} aria-hidden="true">*</span>
                     </label>
 
                     <div
@@ -992,6 +1066,7 @@ export default function RegisterPage() {
                   <div className={styles.field}>
                     <label htmlFor="register-nationality">
                       {t.nationality}
+                      <span className={styles.requiredMark} aria-hidden="true">*</span>
                     </label>
 
                     <CustomDropdown
@@ -1031,37 +1106,11 @@ export default function RegisterPage() {
                 {/* Country calling code and phone number */}
                 <div className={styles.phoneFieldsRow}>
                   <div
-                    className={`${styles.field} ${styles.countryCodeField}`}
-                  >
-                    <label htmlFor="register-country-code">
-                      {t.countryCode}
-                    </label>
-
-                    <CountryCodeDropdown
-                      id="register-country-code"
-                      value={countryCodeDigits}
-                      placeholder={t.countryCodePlaceholder}
-                      isArabic={isArabic}
-                      error={errors.countryCode}
-                      onChange={(value) => {
-                        setCountryCode(value);
-                        clearFieldError("countryCode");
-                        clearFieldError("phone");
-                      }}
-                    />
-
-                    {errors.countryCode && (
-                      <p className={styles.fieldError}>
-                        {errors.countryCode}
-                      </p>
-                    )}
-                  </div>
-
-                  <div
                     className={`${styles.field} ${styles.phoneField}`}
                   >
                     <label htmlFor="register-phone">
                       {t.phone}
+                      <span className={styles.requiredMark} aria-hidden="true">*</span>
                     </label>
 
                     <div
@@ -1085,10 +1134,11 @@ export default function RegisterPage() {
                             ? "05XXXXXXXX"
                             : t.phonePlaceholder
                         }
+                        maxLength={20}
                         value={phone}
                         aria-invalid={Boolean(errors.phone)}
                         onChange={(event) => {
-                          setPhone(event.target.value);
+                          setPhone(event.target.value.slice(0, 20));
                           clearFieldError("phone");
                         }}
                       />
@@ -1097,6 +1147,33 @@ export default function RegisterPage() {
                     {errors.phone && (
                       <p className={styles.fieldError}>
                         {errors.phone}
+                      </p>
+                    )}
+                  </div>
+                  <div
+                    className={`${styles.field} ${styles.countryCodeField}`}
+                  >
+                    <label htmlFor="register-country-code">
+                      {t.countryCode}
+                      <span className={styles.requiredMark} aria-hidden="true">*</span>
+                    </label>
+
+                    <CountryCodeDropdown
+                      id="register-country-code"
+                      value={countryCodeDigits}
+                      placeholder={t.countryCodePlaceholder}
+                      isArabic={isArabic}
+                      error={errors.countryCode}
+                      onChange={(value) => {
+                        setCountryCode(value);
+                        clearFieldError("countryCode");
+                        clearFieldError("phone");
+                      }}
+                    />
+
+                    {errors.countryCode && (
+                      <p className={styles.fieldError}>
+                        {errors.countryCode}
                       </p>
                     )}
                   </div>
@@ -1109,7 +1186,12 @@ export default function RegisterPage() {
                       errors.gender ? "register-gender-error" : undefined
                     }
                   >
-                    <legend>{t.gender}</legend>
+                    <legend>
+                      {t.gender}
+                      <span className={styles.requiredMark} aria-hidden="true">
+                        *
+                      </span>
+                    </legend>
 
                     <div
                       className={styles.radioGroup}
@@ -1225,6 +1307,7 @@ export default function RegisterPage() {
                   >
                     <label htmlFor="register-email">
                       {t.email}
+                      <span className={styles.requiredMark} aria-hidden="true">*</span>
                     </label>
 
                     <div
@@ -1264,6 +1347,7 @@ export default function RegisterPage() {
                   >
                     <label htmlFor="register-password">
                       {t.password}
+                      <span className={styles.requiredMark} aria-hidden="true">*</span>
                     </label>
 
                     <div
@@ -1312,6 +1396,7 @@ export default function RegisterPage() {
 
                     <p className={styles.fieldHint}>
                       {t.passwordHint}
+                      <span className={styles.requiredMark} aria-hidden="true">*</span>
                     </p>
 
                     {errors.password && (
@@ -1339,6 +1424,7 @@ export default function RegisterPage() {
                 <div className={styles.field}>
                   <label htmlFor="register-passport">
                     {t.passport}
+                    <span className={styles.requiredMark} aria-hidden="true">*</span>
                   </label>
 
                   <label
@@ -1419,15 +1505,22 @@ export default function RegisterPage() {
 
               {notice && (
                 <p
-                  className={`${styles.notice} ${
-                    noticeType === "info" ? styles.infoNotice : ""
-                  }`}
-                  role="status"
-                  aria-live="polite"
-                >
-                  {notice}
+                    className={`${styles.notice} ${
+                      noticeType === "info" ? styles.infoNotice : ""
+                    }`}
+                    role="status"
+                    aria-live="polite"
+                  >
+                    {notice}
                 </p>
-              )}
+                )}
+
+                <p className={styles.requiredNote}>
+                <span className={styles.requiredMark} aria-hidden="true">
+                  *
+                </span>{" "}
+                {t.requiredNote}
+              </p>
 
               <button
                 type="submit"

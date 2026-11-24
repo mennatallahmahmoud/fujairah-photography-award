@@ -262,10 +262,7 @@ export default function DashboardSidebar({
 
         {/* Navigation */}
         <nav className="flex-1 px-3 py-5 sm:px-4">
-          <p className="mb-3 px-3 text-[9px] font-semibold tracking-[0.16em] text-[#8f8d96]">
-            {t.navigation}
-          </p>
-
+          
           <div className="space-y-1">
             {navigationItems.map((item) => {
               const Icon = item.icon;
@@ -311,7 +308,7 @@ export default function DashboardSidebar({
                       ${
                         isActive
                           ? "text-white"
-                          : "text-[#8f8d96] group-hover:text-[#ee6c4d]"
+                          : "text-[#8f8d96] group-hover:text-white"
                       }
                     `}
                     aria-hidden="true"

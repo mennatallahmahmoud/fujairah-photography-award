@@ -172,14 +172,6 @@ export default function AboutPage() {
                       setActiveId(item.id)
                     }
                   >
-                    <span className="about-tab__title">
-                      {isLoading ? (
-                        <span className="about-skeleton about-skeleton--tab" />
-                      ) : (
-                        item.title
-                      )}
-                    </span>
-
                     <span
                       className="about-tab__mark"
                       aria-hidden="true"
@@ -189,6 +181,15 @@ export default function AboutPage() {
                         strokeWidth={1}
                       />
                     </span>
+                    
+                    <span className="about-tab__title">
+                      {isLoading ? (
+                        <span className="about-skeleton about-skeleton--tab" />
+                      ) : (
+                        item.title
+                      )}
+                    </span>
+
                   </button>
                 );
               })}

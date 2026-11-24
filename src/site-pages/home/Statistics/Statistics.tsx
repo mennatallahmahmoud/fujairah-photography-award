@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./Statistics.module.css";
 
 import {
@@ -9,44 +9,63 @@ import {
   Globe2,
   MapPin,
   UsersRound,
-  ArrowUpRight,
 } from "lucide-react";
 import gsap from "gsap";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
+import {
+  getSettings,
+  type SettingsStats,
+} from "@/services/site/settings";
 
 const statistics = [
   {
-    value: "17",
-    suffix: "YEARS",
     key: "years",
     icon: Award,
+    suffix: true,
   },
   {
-    value: "+1200",
-    suffix: "",
     key: "participants",
     icon: Globe2,
+    suffix: false,
   },
   {
-    value: "+75",
-    suffix: "",
     key: "countries",
     icon: MapPin,
+    suffix: false,
   },
   {
-    value: "+500",
-    suffix: "",
     key: "uaeParticipants",
     icon: UsersRound,
+    suffix: false,
   },
 ] as const;
 
 export default function Statistics() {
   const { locale } = useLanguage();
   const isArabic = locale === "ar";
+
+  const [stats, setStats] = useState<SettingsStats | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getSettings(locale)
+      .then((settings) => {
+        if (!cancelled) {
+          setStats(settings.stats);
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to load statistics:", error);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
 
   const content =
     locale === "ar"
@@ -146,58 +165,61 @@ export default function Statistics() {
               {content.eyebrow}
             </span>
 
-            <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-white md:text-4xl lg:text-5xl">
+            <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-[#19154f] md:text-4xl lg:text-5xl">
               {content.title}
             </h2>
           </div>
-
-          <p className="max-w-sm text-xs leading-6 text-[#ffffff52] md:text-sm md:leading-7">
-            {content.description}
-          </p>
         </div>
 
         {/* Statistics */}
-        <div className="grid grid-cols-1 border-y border-white/15 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 relative bg-[#19154f] rounded-[22px] px-4 shadow-xl">
+          <div className={styles.containerNoise} />
+          <div className={styles.grid} />
           {statistics.map((stat, index) => {
             const Icon = stat.icon;
             const item = content.items[stat.key];
+            const rawValue = stats?.[
+              stat.key === "uaeParticipants"
+                ? "uae_participants"
+                : stat.key
+            ];
+
+            const value = rawValue
+              ? `${stat.key === "years" ? "" : "+"}${rawValue}`
+              : "—";
 
             return (
               <article
                 key={stat.key}
-                className={`group relative flex min-h-[390px] flex-col px-0 py-10 sm:px-8 lg:min-h-[430px] lg:px-8 lg:py-12
+                className={`group relative flex min-h-[150px] flex-col px-0 py-10 sm:px-8 lg:min-h-[200px] lg:px-8 lg:py-12
                   ${
                     index !== 0
-                      ? `border-t border-white/15 sm:border-t-0 ${
+                      ? `border-t border-white/10 sm:border-t-0 ${
                           isArabic ? "sm:border-r" : "sm:border-l"
                         }`
                       : ""
                   }
                   ${
                     index === 2
-                      ? "sm:border-t sm:border-white/15 lg:border-t-0"
+                      ? "sm:border-t sm:border-white/10 lg:border-t-0"
                       : ""
                   }
                 `}
               >
                 {/* Top Row */}
                 <div className="flex items-start justify-between">
-                  <div
-                    className="flex h-16 w-16 items-center justify-center rounded-full border border-white/20 text-[#ee6c4d] transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:border-[#ee6c4d]"
-                  >
-                    <Icon size={29} strokeWidth={1.5} />
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/10 text-white transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:border-[#ee6c4d]">
+                    <Icon
+                      size={29}
+                      strokeWidth={1.5}
+                      className="text-white transition-colors duration-300 group-hover:text-[#ee6c4d]"
+                    />
                   </div>
 
-                  <span
-                    dir="ltr"
-                    className="font-mono text-[10px] tracking-[0.3em] text-white/30"
-                  >
-                    0{index + 1}
-                  </span>
-                </div>
+                  </div>
 
                 {/* Number */}
-                <div className="mt-auto">
+                <div>
                   <div
                     dir="ltr"
                     className={`flex items-end gap-3 ${
@@ -212,7 +234,7 @@ export default function Statistics() {
                       }}
                       className="block text-[60px] font-medium leading-none tracking-[-0.075em] sm:text-[92px] lg:text-[95px]"
                     >
-                      {stat.value}
+                      {value}
                     </span>
 
                     {stat.suffix && (
@@ -222,54 +244,18 @@ export default function Statistics() {
                     )}
                   </div>
 
-                  {/* Accent line */}
-                  <div className="mt-6 flex items-center gap-3">
-                    <span className="h-[2px] w-10 bg-white/25 transition-all duration-500 group-hover:w-16 group-hover:bg-[#ee6c4d]" />
-
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-white/35">
-                      {content.awardName}
-                    </span>
-                  </div>
-
                   {/* Text */}
                   <div className="mt-7 max-w-[300px]">
-                    <h3 className="text-lg font-medium leading-tight tracking-[-0.015em]">
+                    <h3 className="text-lg font-bold leading-tight tracking-[-0.015em]">
                       {item.label}
 
                       <span className="block text-[#ee6c4d]">
                         {item.highlight}
                       </span>
                     </h3>
-
-                    <p className="mt-4 text-[13px] leading-6 text-white/50">
-                      {item.description}
-                    </p>
                   </div>
                 </div>
 
-                {/* Corner Arrow */}
-                <div
-                  className={`
-                    absolute bottom-10
-                    ${
-                      isArabic
-                        ? "left-6 lg:left-8"
-                        : "right-6 lg:right-8"
-                    }
-                    flex h-8 w-8 items-center justify-center
-                    rounded-full border border-white/10
-                    text-white/30
-                    transition-all duration-500
-                    group-hover:border-[#ee6c4d]/50
-                    group-hover:text-[#ee6c4d]
-                  `}
-                >
-                  <ArrowUpRight
-                    size={15}
-                    strokeWidth={1.5}
-                    className={isArabic ? "scale-x-[-1]" : ""}
-                  />
-                </div>
               </article>
             );
           })}

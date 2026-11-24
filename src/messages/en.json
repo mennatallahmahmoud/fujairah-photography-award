@@ -9,7 +9,7 @@
       "timeline": "Timeline",
       "categories": "Categories",
       "jury": "Jury",
-      "upcomingEvents": "Upcoming Events",
+      "events": "Workshops & Events",
       "news": "Latest News",
       "statistics": "Statistics"
     }
@@ -23,6 +23,7 @@
     "theAward": "The Award",
     "awardTimeline": "Award Timeline",
     "awardCategories": "Award Categories",
+    "aiAward": "AI Award",
     "jury": "Jury",
     "events": "Events",
     "workshops": "Workshops & Events",
@@ -33,7 +34,10 @@
     "videoGallery": "Video Gallery",
     "sponsors": "Sponsors",
     "contactUs": "Contact Us",
-    "login": "Login"
+    "login": "Login",
+    "myAccount": "My Account",
+    "dashboard": "Dashboard",
+    "logout": "Logout"
   },
   "footer": {
     "explore": "Explore",
@@ -96,7 +100,12 @@
     "loading": "Loading award timeline",
     "error": "Unable to load the award timeline. Please try again.",
     "retry": "Try Again",
-    "empty": "No timeline events are available yet."
+    "empty": "No timeline events are available yet.",
+    "stages": [
+      "Season Begins",
+      "Registration Closes",
+      "Awards Ceremony"
+    ]
   },
   "homeCategories": {
     "backgroundText": "CATEGORIES",
@@ -120,15 +129,15 @@
     "noImage": "No image available",
     "more": "Read more"
   },
-  "homeUpcomingEvents": {
+  "homeEvents": {
     "backgroundText": "EVENTS",
     "eyebrow": "WHAT'S NEXT",
-    "title": "Upcoming Events",
-    "description": "Discover upcoming workshops, creative gatherings, and photography experiences designed to inspire new perspectives, develop your skills, and bring the photography community together.",
-    "viewEventsLabel": "Explore upcoming workshops",
+    "title": "Workshops & Events",
+    "description": "Discover workshops, creative gatherings, and photography experiences designed to inspire new perspectives, develop your skills, and bring the photography community together.",
+    "viewEventsLabel": "Explore Workshops",
     "status": "EVENT UPDATE",
     "emptyTitle": "A New Chapter Awaits.",
-    "emptyDescription": "There are no upcoming events at the moment. Stay tuned for new experiences and opportunities coming your way.",
+    "emptyDescription": "There are no events at the moment. Stay tuned for new experiences and opportunities coming your way.",
     "footerText": "Stay connected. More to come."
   },
   "homeNews": {
@@ -148,30 +157,25 @@
   "homeStatistics": {
     "backgroundText": "STATISTICS",
     "eyebrow": "OUR JOURNEY",
-    "title": "More than numbers",
+    "title": "More Than Numbers",
     "description": "Seventeen years of bringing photographers, cultures and creative perspectives together through the power of photography.",
     "yearsSuffix": "YEARS",
-    "awardName": "Fuj Photo Award",
     "items": {
       "years": {
-        "label": "Recognizing",
-        "highlight": "Creative Excellence",
-        "description": "A journey dedicated to celebrating exceptional photography and creative vision."
+        "label": "Of Recognizing",
+        "highlight": "Creative Excellence"
       },
       "participants": {
         "label": "Participants",
-        "highlight": "From Around The World",
-        "description": "Creative voices from different cultures and backgrounds brought together through photography."
+        "highlight": "From Around The World"
       },
       "countries": {
         "label": "Countries",
-        "highlight": "Participated",
-        "description": "An international community connecting photographers across borders and perspectives."
+        "highlight": "Participated In The Past"
       },
       "uaeParticipants": {
         "label": "Participants",
-        "highlight": "From United Arab Emirates",
-        "description": "A growing local creative community shaping the story of photography in the UAE."
+        "highlight": "From United Arab Emirates"
       }
     }
   },
@@ -206,13 +210,105 @@
     "introHighlight3": "distribution of awards.",
     "error": "We couldn't load the timeline. Please try again.",
     "retry": "Try Again",
-    "empty": "No timeline events are available yet."
+    "empty": "No timeline events are available yet.",
+    "stageTitles": [
+      "Season Begins",
+      "Registration Closes",
+      "Awards Ceremony"
+    ]
   },
   "awardCategories": {
     "eyebrow": "THE COMPETITION",
     "title": "Award Categories",
     "home": "Home",
-    "sectionTitle": "AWARD CATEGORIES"
+    "sectionTitle": "AWARD CATEGORIES",
+    "viewDetails": "VIEW DETAILS"
+  },
+  "categoryDetails": {
+    "eyebrow": "FUJAIRAH PHOTOGRAPHY AWARD",
+    "pageTitle": "Category Details",
+    "home": "Home",
+    "categories": "Award Categories",
+    "prizes": "PRIZES",
+    "prizeAmount": "AMOUNT",
+    "descriptionLabel": "EXPLORE THE CATEGORY",
+    "descriptionTitle": "About This Category",
+    "imageUnavailable": "Category image unavailable",
+    "noPrizes": "Prize information is currently unavailable.",
+    "noDescription": "Category details are currently unavailable.",
+    "errorTitle": "Something Went Wrong",
+    "errorMessage": "We couldn't load the category details. Please try again.",
+    "retry": "Try Again",
+    "notFoundTitle": "Category Not Found",
+    "notFoundMessage": "The category you're looking for may no longer be available.",
+    "backToCategories": "BACK TO ALL CATEGORIES"
+  },
+  "aiAward": {
+    "eyebrow": "A NEW ERA OF CREATIVITY",
+    "title": "Artificial Intelligence Award",
+    "home": "Home",
+    "imageEyebrow": "Fujairah Photography Award",
+    "imageTitle": "AI & Innovation",
+    "visualCaption": "Where Creativity Meets Technology",
+    "contentEyebrow": "About The Award",
+    "joinNow": "Join"
+  },
+  "aiRegistration": {
+    "eyebrow": "A NEW ERA OF CREATIVITY",
+    "home": "Home",
+    "prevPageTitle": "Artificial Intelligence Award",
+    "title": "AI Award Participation",
+    "description": "Please complete your personal information and upload the required documents.",
+    "personalInfo": "Personal Information",
+    "personalInfoDescription": "Enter your personal details as shown on your official documents.",
+    "dateOfBirth": "Date of birth",
+    "attachments": "Attachments",
+    "attachmentsDescription": "Upload your passport copy and the required video.",
+    "passport": "Passport",
+    "video": "Video",
+    "chooseFile": "Choose a file",
+    "passportFormats": "JPG, PNG or PDF — up to 5 MB",
+    "videoFormats": "Video files MP4 — up to 80 MB",
+    "submit": "Submit",
+    "success": "Your information has been validated. Participation will be enabled soon.",
+    "videoRequired": "Video is required",
+    "invalidVideo": "Please select a valid video file",
+    "videoTooLarge": "The video must be an MP4 file and must not exceed 80 MB.",
+    "invalidPassportType": "This file type is not allowed",
+    "passportTooLarge": "File size must not exceed 5 MB",
+    "invalidDate": "Please enter a valid date of birth",
+    "dateRequired": "Date of birth is required",
+    "searchNationalities": "Search nationalities...",
+    "searchCountries": "Search countries...",
+    "noNationality": "No matching nationality",
+    "noCountry": "No matching countries",
+    "countryCode": "Country Code",
+    "removeFile": "Remove file",
+    "popupSuccessTitle": "Participation submitted successfully",
+    "popupErrorTitle": "Unable to submit participation",
+    "popupClose": "Close",
+    "submitting": "Submitting...",
+    "submitSuccessFallback": "Your participation has been submitted successfully.",
+    "submitErrorFallback": "We couldn't submit your participation. Please check your connection and try again.",
+    "termsAgreement": "I have read and agree to the Terms and Conditions",
+    "declarationTitle": "Declaration",
+    "declarationDescription": "Complete and sign the declaration form after entering the required information, then upload the signed document below.",
+    "declarationAgreement": "I confirm the declaration",
+    "declarationRequired": "You must agree to the declaration",
+    "downloadDeclaration": "Download Declaration PDF",
+    "declarationFile": "Upload Signed Declaration",
+    "declarationFileHint": "Upload the completed and signed declaration",
+    "declarationFileRequired": "Please upload the signed declaration",
+    "invalidDeclarationFile": "Please upload a valid PDF file",
+    "termsDownload": "Click here",
+    "termsRequired": "You must accept the Terms and Conditions",
+    "declarationText": "Please read the declaration carefully, download the document, sign it, and upload the signed copy.",
+    "declarationFileTitle": "AI Award Declaration",
+    "declarationFileDescription": "Download the declaration document, sign it, and upload the signed PDF.",
+    "termsFileTitle": "AI Award Terms & Conditions",
+    "termsFileDescription": "Please review the terms and conditions before accepting.",
+    "confirmations": "Declaration and Terms",
+    "confirmationsDescription": "Review the declaration and accept the terms and conditions before submitting."
   },
   "jury": {
     "eyebrow": "THE CREATIVE EYE",
@@ -271,7 +367,18 @@
   "photoAlbums": {
     "eyebrow": "THROUGH THE LENS",
     "title": "Photo Albums",
-    "home": "Home"
+    "home": "Home",
+    "viewAlbum": "VIEW ALBUM",
+    "featuredAlbum": "FEATURED ALBUM",
+    "view": "VIEW",
+    "photoArchive": "PHOTO ARCHIVE",
+    "somethingWentWrong": "Something went wrong.",
+    "noAlbumsAvailable": "No albums available.",
+    "emptyDescription": "There are currently no photo albums available in the gallery.",
+    "loadError": "Unable to load photo albums.",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "goToPage": "Go to page {page}"
   },
   "photoGallery": {
     "eyebrow": "THROUGH THE LENS",
@@ -396,6 +503,8 @@
       "previousPage": "Previous page",
       "nextPage": "Next page",
       "goToPage": "Go to page {page}",
+      "participate": "Participate",
+      "registrationClosed": "Registration is currently unavailable",
       "details": {
         "loading": "Loading event details...",
         "noImages": "No images available",
@@ -425,7 +534,8 @@
         "copyLink": "Copy workshop link",
         "linkCopied": "Link copied",
         "emailSubject": "Workshop details",
-        "emailBody": "I thought you might be interested in this workshop:"
+        "emailBody": "I thought you might be interested in this workshop:",
+        "registrationClosed": "Registration is currently unavailable"
       }
     },
     "rounds": {
@@ -456,6 +566,8 @@
       "previousPage": "Previous page",
       "nextPage": "Next page",
       "goToPage": "Go to page {page}",
+      "participate": "Participate",
+      "registrationClosed": "Registration is currently unavailable",
       "details": {
         "loading": "Loading event details...",
         "noImages": "No images available",
@@ -485,7 +597,8 @@
         "copyLink": "Copy round link",
         "linkCopied": "Link copied",
         "emailSubject": "Round details",
-        "emailBody": "I thought you might be interested in this round:"
+        "emailBody": "I thought you might be interested in this round:",
+        "registrationClosed": "Registration is currently unavailable"
       }
     },
     "participation" : {
@@ -538,7 +651,7 @@
       "successEyebrow": "REGISTRATION RECEIVED",
       "successTitle": "You're",
       "successTitleHighlight": "Registered.",
-      "successDescription": "Your registration has been received successfully.",
+      "successDescription": "Your registration has been received successfully. Your participation will be confirmed via SMS.",
       "referenceLabel": "REGISTRATION NUMBER",
       "eventIdLabel": "EVENT ID",
       "backToWorkshopsButton": "BACK TO WORKSHOPS",
@@ -578,6 +691,7 @@
       "success": "Logged in successfully."
     },
     "register": {
+      "requiredNote": "Required Fields",
       "visualEyebrow": "JOIN THE AWARD",
       "visualHeading": "Your Story Deserves to Be Seen.",
       "visualDescription": "Become part of a creative community that celebrates photography, culture, and extraordinary perspectives.",
@@ -594,7 +708,7 @@
       "phone": "Phone Number",
       "phonePlaceholder": "Enter your phone number",
       "countryCode": "Country Code",
-      "countryCodePlaceholder": "Select country code",
+      "countryCodePlaceholder": "country code",
       "gender": "Gender",
       "genderPlaceholder": "Select your gender",
       "male": "Male",
@@ -635,7 +749,7 @@
       "emailRequired": "Please enter your email address.",
       "emailInvalid": "Enter a valid email address.",
       "passwordRequired": "Please enter a password.",
-      "passwordInvalid": "Password must be at least 8 characters and include a letter and a number.",
+      "passwordInvalid": "Password must be at least 8 characters and include a letter, a number, and a special character.",
       "passportRequired": "Please upload a copy of your passport.",
       "fileTypeInvalid": "Only JPG, PNG, and PDF files are accepted.",
       "fileSizeInvalid": "The file size must not exceed 5 MB.",
@@ -689,7 +803,8 @@
       "success": "Your password has been reset successfully. You can now sign in.",
       "error": "Unable to reset your password. Check your details and try again.",
       "networkError": "Could not connect to the server. Please try again.",
-      "backToLogin": "Back to Login"
+      "backToLogin": "Back to Login",
+      "passwordInvalid": "Password must be at least 8 characters and contain at letters, numbers, and special characters."
     },
     "navbar": {
     "welcome": "Welcome back",
@@ -776,7 +891,9 @@
       "saveSuccess": "Your profile has been updated successfully.",
       "saveError": "We couldn't update your profile. Please try again.",
       "validationError": "Please review the information you entered.",
-      "sessionExpired": "Your session has expired. Please sign in again."
+      "sessionExpired": "Your session has expired. Please sign in again.",
+      "passwordRequired": "Please enter your new password.",
+      "passwordInvalid": "Password must be at least 8 characters and contain at letters, numbers, and special characters."
     },
     "participation": {
       "eyebrow": "Create with Your Vision",
@@ -787,6 +904,7 @@
       "networkError": "A network error occurred. Please check your connection and try again.",
       "submitError": "Unable to submit your application. Please try again.",
       "success": "Your competition registration request has been submitted successfully.",
+      "updateSuccess": "Your participation has been updated successfully.",
       "required": "This field is required.",
       "declarationRequired": "You must confirm the declaration.",
       "termsRequired": "You must accept the terms and conditions.",
@@ -799,7 +917,9 @@
       "topic": "Competition Category",
       "selectTopic": "Select a category",
       "previousParticipation": "Have you participated in this competition before?",
-      "amateur": "Are you an amateur photographer?",
+      "amateur": "Are you?",
+      "amateurOption": "Amateur",
+      "professionalOption": "Professional",
       "yes": "Yes",
       "no": "No",
       "attachments": "Photograph Attachments",
@@ -819,9 +939,17 @@
       "declarationFile": "Signed Declaration File",
       "declarationFileHint": "Upload the completed and signed declaration",
       "termsLabel": "I have read and agree to the terms and conditions.",
-      "requiredNote": "All fields marked with * are required.",
+      "requiredNote": "Required Fields",
       "submitting": "Submitting...",
-      "submit": "Submit"
+      "submit": "Submit",
+      "topicAlreadySelected": "You have already registered for this category. Please choose another category.",
+      "invalidTopic": "Please select a valid competition category.",
+      "update": "Update",
+      "replacementHint": "Click to choose a replacement",
+      "termsFileTitle": "Declaration Form",
+      "termsFileDescription": "Please download the declaration form, complete and sign it, then upload the signed document below.",
+      "downloadTermsFile": "Download PDF",
+      "termsDownload": "Click here"
     },
     "allParticipation": {
       "title": "All Participation",
@@ -840,7 +968,8 @@
       "pending": "Pending",
       "approved": "Approved",
       "rejected": "Rejected",
-      "unavailable": "Not available"
+      "unavailable": "Not available",
+      "edit": "Edit"
     },
     "participationDetails": {
       "title": "Participation Details",
@@ -859,9 +988,9 @@
       "yes": "Yes",
       "no": "No",
       "attachments": "Attachments & Photos",
-      "image1": "First Photo",
-      "image2": "Second Photo",
-      "image3": "Third Photo",
+      "image1": "First Attachment",
+      "image2": "Second Attachment",
+      "image3": "Third Attachment",
       "profilePicture": "Profile Picture",
       "loading": "Loading participation details...",
       "error": "Unable to load participation details. Please try again.",
@@ -888,9 +1017,10 @@
       "unavailable": "Not available",
       "noParticipations": "No participations found.",
       "results": {
-        "pending": "Under Review",
-        "shortlisted": "Shortlisted",
-        "winner": "Winner",
+        "firstPlace": "First Place",
+        "firstPlaceBestWork": "First Place – Best Work",
+        "secondPlace": "Second Place",
+        "thirdPlace": "Third Place",
         "notSelected": "Not Selected"
       }
     },
@@ -919,7 +1049,67 @@
       "empty": "No documents have been uploaded yet.",
       "error": "Unable to load documents. Please try again.",
       "retry": "Try Again",
-      "unavailable": "Not available"
+      "unavailable": "Not available",
+      "duplicateDocument": "A document with the same title and file name already exists.",
+      "duplicateFile": "This file has already been uploaded with the name \"{fileName}\"."
     }
+  },
+
+  "rating": {
+    "checkingTitle": "Verifying rating link",
+    "checkingDescription": "Please wait while we verify your link.",
+    "invalidTitle": "Invalid rating link",
+    "invalidDescription": "The rating link is invalid or unavailable.",
+    "invalidHint": "Please make sure you are using the correct link.",
+    "description": "Choose the rating that best describes your experience.",
+    "question": "How would you rate your experience",
+    "chooseRating": "Choose from 1 to 5",
+    "labels": {
+      "veryBad": "Very poor",
+      "bad": "Poor",
+      "average": "Average",
+      "good": "Good",
+      "excellent": "Excellent"
+    },
+    "ratingAriaLabel": "{value} out of 5: {label}",
+    "submit": "Submit",
+    "submitting": "Submitting rating...",
+    "submitted": "Rating submitted",
+    "successMessage": "Thank you! Your rating has been submitted successfully.",
+    "footer": "Thank you for sharing your feedback",
+    "errors": {
+      "invalidLink": "The rating link is invalid or unavailable.",
+      "submitFailed": "An error occurred while submitting your rating. Please try again.",
+      "confirmationFailed": "We couldn't confirm your rating. Please try again.",
+      "connectionFailed": "A connection error occurred. Please try again."
+    }
+  },
+
+  "chatbot": {
+    "title": "Virtual Assistant",
+    "subtitle": "How can we help you?",
+    "welcomeMessage": "Welcome to Fujairah Photography Award. How can we help you?",
+    "introMessage": "Choose one of the following questions or type your own.",
+    "inputPlaceholder": "Type your question here...",
+    "send": "Send",
+    "loadingError": "Something went wrong while loading the chat. Please try again.",
+    "suggestionsError": "Unable to load suggested questions.",
+    "closeChat": "Close chat",
+    "openChat": "Open chat",
+    "launcherHint": "Need any help?",
+    "shortQuestion": "Your question is too short. Please enter a longer question.",
+    "error": "Something went wrong while sending your question. Please try again.",
+    "noMatch": "Sorry, I couldn't find an answer to your question. Try rephrasing it or choose from the suggested questions.",
+    "feedbackQuestion": "Was this answer helpful?",
+    "thankYou": "Thank you for your feedback!",
+    "notHelpful": "Thank you for your feedback. You can choose one of the following questions for further assistance.",
+    "yes": "Yes",
+    "no": "No"
+  },
+
+  "uaePass": {
+    "cancelledFromApp": "You cancelled the authentication through the UAE PASS app.",
+    "cancelledFromWeb": "You cancelled the authentication through the UAE PASS website.",
+    "authenticationFailed": "UAE PASS authentication failed. Please try again."
   }
 }

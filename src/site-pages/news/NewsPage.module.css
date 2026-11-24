@@ -1710,15 +1710,6 @@
   letter-spacing: normal;
 }
 
-/* Pagination */
-
-[dir="rtl"] .pagination {
-  direction: rtl;
-}
-
-[dir="rtl"] .pagination .paginationArrow{
-  transform: scaleX(-1);
-}
 
 /* Skeleton */
 

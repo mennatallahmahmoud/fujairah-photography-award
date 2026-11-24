@@ -83,7 +83,7 @@ export default function AccountFooter() {
             className="flex items-center"
           >
             <Image
-              src="/Menna/fujairah-photography-award/images/sv-logo.png"
+              src="/images/sv-logo.png"
               alt="Smart Vision"
               width={80}
               height={40}

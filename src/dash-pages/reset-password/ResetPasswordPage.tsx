@@ -44,6 +44,18 @@ export default function ResetPasswordPage() {
 
     setNotice("");
     setIsSuccess(false);
+
+    // Validate password before sending the reset request
+    if (
+      password.length < 8 ||
+      !/[A-Za-z\u00C0-\u024F\u0600-\u06FF]/.test(password) ||
+      !/\d/.test(password) ||
+      !/[^A-Za-z0-9\u00C0-\u024F\u0600-\u06FF]/.test(password)
+    ) {
+      setNotice(t.passwordInvalid);
+      return;
+    }
+
     setIsLoading(true);
 
     try {
@@ -54,25 +66,11 @@ export default function ResetPasswordPage() {
 
       if (result.ok) {
         setIsSuccess(true);
-        setNotice(
-          isArabic
-            ? result.data.message || t.success
-            : t.success,
-        );
+        setNotice(t.success);
         return;
       }
 
-      const validationMessage = result.data.errors
-        ? Object.values(result.data.errors).flat()[0]
-        : undefined;
-
-      setNotice(
-        isArabic
-          ? validationMessage ||
-              result.data.message ||
-              t.error
-          : t.error,
-      );
+      setNotice(t.error);
     } catch {
       setNotice(t.networkError);
     } finally {
@@ -122,8 +120,8 @@ export default function ResetPasswordPage() {
               <Image
                 src={
                   isArabic
-                    ? "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02-ar.png"
-                    : "/Menna/fujairah-photography-award/images/Fujairah Photography Award-02.png"
+                    ? "/images/Fujairah Photography Award-02-ar.png"
+                    : "/images/Fujairah Photography Award-02.png"
                 }
                 alt="Fujairah Photography Award"
                 width={225}

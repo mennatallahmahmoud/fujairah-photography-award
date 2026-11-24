@@ -406,30 +406,6 @@
   overflow: hidden;
 }
 
-/* Decorative circle behind the logo */
-
-.sponsorLogo::after {
-  content: "";
-
-  position: absolute;
-
-  width: 80%;
-  height: 80%;
-
-  left: 50%;
-  top: 50%;
-
-  transform: translate(-50%, -50%);
-
-  border: 1px solid rgba(25, 21, 79, 0.055);
-  border-radius: 24px;
-
-  pointer-events: none;
-
-  transition:
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.45s ease;
-}
 
 /* Actual sponsor logo */
 
@@ -1230,14 +1206,6 @@
 
 [dir="rtl"] .sponsorCard:hover .sponsorArrow {
   transform: scaleX(-1) translateY(-2px);
-}
-
-[dir="rtl"] .pagination {
-  direction: rtl;
-}
-
-[dir="rtl"] .pagination .paginationArrow{
-  transform: scaleX(-1);
 }
 
 [dir="rtl"] .retryButton {

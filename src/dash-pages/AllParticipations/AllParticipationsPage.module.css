@@ -236,17 +236,22 @@
   color: #aaa8b0;
 }
 
-/* DETAILS BUTTON */
+/* ACTION BUTTONS */
+
+.actionsCell {
+  width: 120px;
+  text-align: center;
+  white-space: nowrap;
+}
 
 .detailsButton {
   display: inline-grid;
   width: 36px;
   height: 36px;
+  margin-inline: 5px;
   place-items: center;
-  border: 1px solid rgba(25, 21, 79, 0.12);
+  border: 1px solid transparent;
   border-radius: 9px;
-  background: #fff;
-  color: #19154f;
   cursor: pointer;
   transition:
     border-color 160ms ease,
@@ -261,12 +266,42 @@
   opacity: 0.65;
 }
 
-.detailsButton:not(:disabled):hover {
-  transform: translateY(-1px);
-  border-color: rgba(238, 108, 77, 0.65);
-  background: #fff7f4;
-  color: #c9583e;
-  box-shadow: 0 3px 9px rgba(238, 108, 77, 0.08);
+/* VIEW BUTTON */
+
+.viewButton {
+  border-color: rgba(25, 21, 79, 0.15);
+  background: #f1f0f7;
+  color: #19154f;
+}
+
+.viewButton:not(:disabled):hover {
+  transform: translateY(-2px);
+  border-color: #19154f;
+  background: #19154f;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(25, 21, 79, 0.16);
+}
+
+/* EDIT BUTTON */
+
+.editButton {
+  border-color: rgba(40, 116, 76, 0.18);
+  background: #f0f7f2;
+  color: #28744c;
+}
+
+.editButton:not(:disabled):hover {
+  transform: translateY(-2px);
+  border-color: #28744c;
+  background: #28744c;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(40, 116, 76, 0.16);
+}
+
+.editButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .detailsButton:focus-visible {

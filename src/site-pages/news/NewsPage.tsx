@@ -32,6 +32,14 @@ export default function NewsPage() {
   const messages = locale === "ar" ? arMessages : enMessages;
   const t = messages.news;
 
+  const formatPageNumber = (page: number) => {
+    if (locale !== "ar") return String(page);
+
+    return String(page).replace(/[0-9]/g, (digit) =>
+      "٠١٢٣٤٥٦٧٨٩"[Number(digit)]
+    );
+  };
+
   /* =====================================================
      SEARCH / FILTER UI STATE
      ===================================================== */
@@ -154,6 +162,16 @@ export default function NewsPage() {
   const totalPages = Math.max(
     1,
     pagination?.last_page ?? 1,
+  );
+
+  const startPage = Math.min(
+    currentPage,
+    Math.max(1, totalPages - 3)
+  );
+
+  const visiblePages = Array.from(
+    { length: Math.min(4, totalPages) },
+    (_, index) => startPage + index
   );
 
   const goToPage = (page: number) => {
@@ -504,42 +522,31 @@ export default function NewsPage() {
               disabled={currentPage <= 1 || isLoading}
               aria-label={t.previousPage}
             >
-              ←
+              {locale === "ar" ? "→" : "←"}
             </button>
 
             <div className={styles.paginationPages}>
-              {Array.from(
-                {
-                  length: totalPages,
-                },
-                (_, index) => {
-                  const page = index + 1;
-
-                  return (
-                    <button
-                      key={page}
-                      type="button"
-                      className={`${
-                        styles.paginationPage
-                      } ${
-                        currentPage === page
-                          ? styles.paginationPageActive
-                          : ""
-                      }`}
-                      onClick={() => goToPage(page)}
-                      disabled={isLoading}
-                      aria-label={`${t.goToPage} ${page}`}
-                      aria-current={
-                        currentPage === page
-                          ? "page"
-                          : undefined
-                      }
-                    >
-                      {String(page).padStart(2, "0")}
-                    </button>
-                  );
-                },
-              )}
+              {visiblePages.map((page) => (
+                <button
+                  key={page}
+                  type="button"
+                  className={`${
+                    styles.paginationPage
+                  } ${
+                    currentPage === page
+                      ? styles.paginationPageActive
+                      : ""
+                  }`}
+                  onClick={() => goToPage(page)}
+                  disabled={isLoading}
+                  aria-label={`${t.goToPage} ${page}`}
+                  aria-current={
+                    currentPage === page ? "page" : undefined
+                  }
+                >
+                  {formatPageNumber(page)}
+                </button>
+              ))}
             </div>
 
             <button
@@ -551,7 +558,7 @@ export default function NewsPage() {
               }
               aria-label={t.nextPage}
             >
-              →
+              {locale === "ar" ? "←" : "→"}
             </button>
           </div>
         )}

@@ -85,9 +85,8 @@ export default function AwardCategories() {
   // Adapt the desktop layout to the actual API response.
   const desktopColumns = Math.max(categories.length, 1);
   const desktopCardWidth =
-    categories.length === 2 ? "48%" : "31%";
+    categories.length === 2 ? "48%" : "calc(100% / 3)";
 
-  // Fetch categories from the API.
   useEffect(() => {
     const controller = new AbortController();
 
@@ -210,15 +209,27 @@ export default function AwardCategories() {
     };
   }, [categories, isLoading, error]);
 
+  function truncateDescription(description: string, maxLength = 60) {
+    const doc = new DOMParser().parseFromString(description, "text/html");
+    const text = doc.body.textContent?.trim() ?? "";
+
+    if (text.length <= maxLength) return text;
+
+    const truncated = text.slice(0, maxLength);
+    const lastSpace = truncated.lastIndexOf(" ");
+
+    return `${truncated.slice(0, lastSpace > 0 ? lastSpace : maxLength).trimEnd()}...`;
+  }
+
   return (
     <section
       ref={sectionRef}
       id="award-categories"
       className={styles.section}
     >
-      <div className={styles.noise} />
-      <div className={styles.grid} />
-      <div className={styles.glow} />
+      <div className={styles.noise} aria-hidden="true" />
+      <div className={styles.grid} aria-hidden="true" />
+      <div className={styles.glow} aria-hidden="true" />
 
       <div className={styles.backgroundText}>
         {t.backgroundText}
@@ -254,7 +265,7 @@ export default function AwardCategories() {
               <div className={styles.skeletonImageOnly} />
             </div>
 
-            <div className="relative z-10 mx-auto -mt-8 flex w-[92%] max-w-[1400px] items-stretch justify-center gap-[10px] px-[40px]">
+            <div className="relative z-10 mx-auto -mt-8 flex w-full max-w-[1400px] items-stretch justify-center gap-[10px] px-[40px]">
               <CategorySkeleton />
               <CategorySkeleton />
               <CategorySkeleton />
@@ -302,7 +313,7 @@ export default function AwardCategories() {
                       desktopImageRefs.current[index] = element;
                     }
                   }}
-                  className="group relative h-[240px] overflow-hidden lg:h-[280px]"
+                  className="group relative h-[200px] overflow-hidden lg:h-[230px]"
                 >
                   {category.image ? (
                     <Image
@@ -408,10 +419,11 @@ export default function AwardCategories() {
                       </div>
 
                       <div className="flex items-start justify-between gap-3">
-                        <h3 className="text-2xl font-semibold leading-none tracking-[-0.035em]">
-                          {category.title}
-                        </h3>
-
+                        <Link href="/award/categories">
+                          <h3 className="text-2xl font-semibold leading-none tracking-[-0.035em]">
+                            {category.title}
+                          </h3>
+                        </Link>
                         <span
                           className={`mt-0.5 text-[12px] font-semibold tracking-[0.16em] ${
                             isMain || isGlobal
@@ -431,13 +443,10 @@ export default function AwardCategories() {
                           ? "text-white/65"
                           : "text-slate-500"
                       }`}
-                      dangerouslySetInnerHTML={{
-                        __html: category.description,
-                      }}
-                    />
+                    > {truncateDescription(category.description)}</div>
 
                     {/* Prizes */}
-                    <div className="mt-auto">
+                    <div>
                       <div
                         className={`mb-2 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] ${
                           isMain || isGlobal
@@ -535,7 +544,7 @@ export default function AwardCategories() {
           </div>
 
           {/* Desktop Information Panels */}
-          <div className="relative z-10 mx-auto -mt-20 hidden w-[92%] max-w-[1400px] items-stretch justify-center gap-[10px] px-[40px] md:flex">
+          <div className="relative z-10 mx-auto -mt-20 hidden w-full max-w-[1400px] items-stretch justify-center gap-[10px] px-[40px] md:flex">
             {categories.map((category, index) => {
               const isMain = index === 0;
               const isGlobal =
@@ -553,11 +562,11 @@ export default function AwardCategories() {
                   style={{
                     width: desktopCardWidth,
                   }}
-                  className={`group relative flex min-h-[250px] flex-col rounded-[1.35rem] p-5 shadow-xl transition-transform duration-500 hover:-translate-y-2 sm:p-6 ${
+                  className={`group relative flex min-h-[250px] flex-col rounded-[1.35rem] p-5 shadow-xl transition-transform duration-500 sm:p-6 ${
                     isMain
-                      ? "translate-x-[1%] bg-[#19154f] text-white"
+                      ? "bg-[#19154f] text-white"
                       : isGlobal
-                        ? "-translate-x-[1%] bg-[#ee6c4d] text-white"
+                        ? "bg-[#ee6c4d] text-white"
                         : "border border-[#19154f]/10 bg-[#f7f5f3] text-[#19154f]"
                   }`}
                 >
@@ -574,9 +583,11 @@ export default function AwardCategories() {
                     </div>
 
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-2xl font-semibold leading-none tracking-[-0.035em]">
-                        {category.title}
-                      </h3>
+                      <Link href="/award/categories">
+                        <h3 className="text-2xl font-semibold leading-none tracking-[-0.035em]">
+                          {category.title}
+                        </h3>
+                      </Link>
 
                       <span
                         className={`mt-0.5 text-[12px] font-semibold tracking-[0.16em] ${
@@ -597,13 +608,11 @@ export default function AwardCategories() {
                         ? "text-white/65"
                         : "text-slate-500"
                     }`}
-                    dangerouslySetInnerHTML={{
-                      __html: category.description,
-                    }}
-                  />
+                  > {truncateDescription(category.description)}</div>
+
 
                   {/* Prizes */}
-                  <div className="mt-auto">
+                  <div>
                     <div
                       className={`mb-2 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] ${
                         isMain || isGlobal

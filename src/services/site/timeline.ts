@@ -1,48 +1,38 @@
 
 import { BASE_URL } from "../api";
 
-export type TimelineItem = {
-  id: number;
-  title: string;
-  label: string;
-  month: string;
-  day: string | null;
-  year: string;
+export type Season = {
+  name: string;
+  startDate: string;
+  endDate: string;
+  closeDate: string;
 };
 
-type TimelineResponse = {
-  data: TimelineItem[];
-  links?: {
-    first: string | null;
-    last: string | null;
-    prev: string | null;
-    next: string | null;
-  };
-  meta?: {
-    current_page: number;
-    last_page: number;
-    per_page: number;
-    total: number;
-  };
+export type SeasonResponse = {
+  data: Season;
 };
 
 export async function getTimeline(
   locale: "en" | "ar",
-): Promise<TimelineItem[]> {
+): Promise<Season> {
   const url =
     locale === "en"
-      ? `${BASE_URL}/api/v1/timeline?lang=en`
-      : `${BASE_URL}/api/v1/timeline`;
+      ? `${BASE_URL}/api/v1/season?lang=en`
+      : `${BASE_URL}/api/v1/season`;
 
   const response = await fetch(url);
 
   if (!response.ok) {
     throw new Error(
-      `Failed to fetch timeline: ${response.status}`,
+      `Failed to fetch season: ${response.status}`,
     );
   }
 
-  const result: TimelineResponse = await response.json();
+  const result: SeasonResponse = await response.json();
+
+  if (!result.data) {
+    throw new Error("Season data is missing");
+  }
 
   return result.data;
 }

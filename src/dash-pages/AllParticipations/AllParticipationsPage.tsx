@@ -4,12 +4,18 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
-import { Eye, FileText, RefreshCw } from "lucide-react";
+import { Eye, FileText, RefreshCw, Pencil } from "lucide-react";
 
 import {
   getAllParticipationRequest,
   type AllParticipationItem,
 } from "@/services/dashboard/all-participation";
+import { getTimeline } from "@/services/site/timeline";
+
+import {
+  getParticipationStatus,
+  type ParticipationStatusItem,
+} from "@/services/dashboard/participation-status";
 
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
@@ -36,7 +42,27 @@ type Messages = {
   approved: string;
   rejected: string;
   unavailable: string;
+  edit: string;
 };
+
+type ResultMessages = {
+  unavailable: string;
+  results: {
+    firstPlace: string;
+    firstPlaceBestWork: string;
+    secondPlace: string;
+    thirdPlace: string;
+    notSelected: string;
+  };
+};
+
+type ParticipationOutcome =
+  | "unavailable"
+  | "notSelected"
+  | "firstPlace"
+  | "firstPlaceBestWork"
+  | "secondPlace"
+  | "thirdPlace";
 
 function getParticipationList(
   responseData: {
@@ -61,8 +87,6 @@ function getParticipationDate(item: AllParticipationItem): string {
 function formatDate(value: string, locale: Locale): string {
   if (!value) return "";
 
-  // The API returns dates like "2026-10-12 13:21:16".
-  // Convert the space separator to ISO format for consistent parsing.
   const normalizedValue = value.includes(" ") && !value.includes("T")
     ? value.replace(" ", "T")
     : value;
@@ -81,6 +105,26 @@ function formatDate(value: string, locale: Locale): string {
       year: "numeric",
     },
   ).format(date);
+}
+
+function isBeforeCloseDate(closeDate: string): boolean {
+  if (!closeDate) return false;
+
+  const closeDateOnly = closeDate.trim().slice(0, 10);
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(closeDateOnly)) {
+    return false;
+  }
+
+  const today = new Date();
+
+  const todayDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
+  ].join("-");
+
+  return todayDate < closeDateOnly;
 }
 
 function getStatusClass(status: string): string {
@@ -142,8 +186,31 @@ function translateStatus(status: string, messages: Messages): string {
     return messages.submitted;
   }
 
-  // Preserve unknown API statuses rather than guessing their meaning.
   return status;
+}
+
+function isActiveFlag(value: string | null | undefined): boolean {
+  return value?.trim().toLowerCase() === "yes";
+}
+
+function getParticipationOutcome(
+  item: ParticipationStatusItem | undefined,
+): ParticipationOutcome {
+  if (!item || !isActiveFlag(item.winnersConfirmed)) {
+    return "unavailable";
+  }
+
+  const position = Number(item.porder);
+  const hasBestWork = Boolean(item.winners?.trim());
+
+  if (position === 1) {
+    return hasBestWork ? "firstPlaceBestWork" : "firstPlace";
+  }
+
+  if (position === 2) return "secondPlace";
+  if (position === 3) return "thirdPlace";
+
+  return "notSelected";
 }
 
 export default function AllParticipation() {
@@ -158,12 +225,22 @@ export default function AllParticipation() {
       : enMessages.dashboard.allParticipation
   ) as Messages;
 
+  const resultMessages = (
+    locale === "ar"
+      ? arMessages.dashboard.participationStatus
+      : enMessages.dashboard.participationStatus
+  ) as ResultMessages;
+
   const [participations, setParticipations] = useState<
     AllParticipationItem[]
   >([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [retryKey, setRetryKey] = useState(0);
+  const [isEditAllowed, setIsEditAllowed] = useState(false);
+  const [participationStatuses, setParticipationStatuses] = useState<
+    ParticipationStatusItem[]
+  >([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -237,6 +314,61 @@ export default function AllParticipation() {
     };
   }, [locale, router, retryKey, messages.error]);
 
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadParticipationStatuses() {
+      try {
+        const data = await getParticipationStatus(locale);
+
+        if (!cancelled) {
+          setParticipationStatuses(data);
+        }
+      } catch (error) {
+        console.error(
+          "[AllParticipation] Failed to fetch participation statuses:",
+          error,
+        );
+
+        if (!cancelled) {
+          setParticipationStatuses([]);
+        }
+      }
+    }
+
+    void loadParticipationStatuses();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadSeason() {
+      try {
+        const season = await getTimeline(locale);
+
+        if (cancelled) return;
+
+        setIsEditAllowed(isBeforeCloseDate(season.closeDate));
+      } catch (error) {
+        console.error("[AllParticipation] Failed to fetch season:", error);
+
+        if (!cancelled) {
+          setIsEditAllowed(false);
+        }
+      }
+    }
+
+    void loadSeason();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
+
   return (
     <main className={styles.page} dir={locale === "ar" ? "rtl" : "ltr"}>
       <div className={styles.container}>
@@ -299,6 +431,16 @@ export default function AllParticipation() {
                   {participations.map((item) => {
                     const topicName = getTopicName(item);
                     const date = getParticipationDate(item);
+                    const participationStatus = participationStatuses.find(
+                      (statusItem) => statusItem.id === item.id,
+                    );
+
+                    const outcome = getParticipationOutcome(participationStatus);
+
+                    const resultMessage =
+                      outcome === "unavailable"
+                        ? resultMessages.unavailable
+                        : resultMessages.results[outcome];
 
                     const status =
                       typeof item.status === "string"
@@ -322,16 +464,20 @@ export default function AllParticipation() {
                         </td>
 
                         <td>
-                          {status ? (
-                            <span
-                              className={`${styles.status} ${getStatusClass(status)}`}
-                            >
-                              <span className={styles.statusDot} />
-                              {translateStatus(status, messages)}
+                          {outcome === "unavailable" ? (
+                            <span className={styles.unavailable}>
+                              {resultMessage}
                             </span>
                           ) : (
-                            <span className={styles.unavailable}>
-                              {messages.unavailable}
+                            <span
+                              className={`${styles.status} ${
+                                outcome === "notSelected"
+                                  ? styles.statusRejected
+                                  : styles.statusApproved
+                              }`}
+                            >
+                              <span className={styles.statusDot} />
+                              {resultMessage}
                             </span>
                           )}
                         </td>
@@ -339,7 +485,7 @@ export default function AllParticipation() {
                         <td className={styles.actionsCell}>
                           <button
                             type="button"
-                            className={styles.detailsButton}
+                            className={`${styles.detailsButton} ${styles.viewButton}`}
                             aria-label={`${messages.details}: ${item.code}`}
                             title={messages.details}
                             onClick={() =>
@@ -349,6 +495,19 @@ export default function AllParticipation() {
                             }
                           >
                             <Eye size={17} strokeWidth={1.8} />
+                          </button>
+
+                          <button
+                            type="button"
+                            className={`${styles.detailsButton} ${styles.editButton}`}
+                            aria-label={`${messages.edit}: ${item.code}`}
+                            title={messages.edit}
+                            disabled={!isEditAllowed}
+                            onClick={() =>
+                              router.push(`/dashboard/participation/?id=${item.id}`)
+                            }
+                          >
+                            <Pencil size={17} strokeWidth={1.8} />
                           </button>
                         </td>
                       </tr>

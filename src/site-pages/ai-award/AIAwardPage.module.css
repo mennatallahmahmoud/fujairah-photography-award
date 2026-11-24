@@ -1,0 +1,1270 @@
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.aiAwardPage {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #f8f6f2;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    );
+  background-size: 120px 120px;
+  color: #19154f;
+}
+
+.aiAwardPage::before,
+.aiAwardPage::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.aiAwardPage::before {
+  width: 900px;
+  height: 900px;
+  top: 40px;
+  right: -470px;
+  border: 1px solid rgba(25, 21, 79, 0.09);
+  box-shadow:
+    0 0 0 80px rgba(25, 21, 79, 0.035),
+    0 0 0 160px rgba(25, 21, 79, 0.025),
+    0 0 0 240px rgba(25, 21, 79, 0.018),
+    0 0 0 320px rgba(25, 21, 79, 0.012);
+}
+
+.aiAwardPage::after {
+  width: 650px;
+  height: 650px;
+  left: -430px;
+  top: 48%;
+  border: 1px solid rgba(238, 108, 77, 0.1);
+  box-shadow:
+    0 0 0 70px rgba(238, 108, 77, 0.035),
+    0 0 0 140px rgba(238, 108, 77, 0.022),
+    0 0 0 210px rgba(238, 108, 77, 0.014);
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.pageHeader {
+  position: relative;
+  z-index: 2;
+  min-height: 390px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #19154f;
+}
+
+.headerPattern {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.7%,
+      rgba(255, 255, 255, 0.025) 50%,
+      transparent 50.3%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.7%,
+      rgba(255, 255, 255, 0.025) 50%,
+      transparent 50.3%
+    );
+
+  background-size: 65px 65px;
+}
+
+.headerPattern::before {
+  content: "";
+  position: absolute;
+  width: 580px;
+  height: 580px;
+  right: -260px;
+  top: -320px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 65px rgba(255, 255, 255, 0.022),
+    0 0 0 130px rgba(255, 255, 255, 0.015),
+    0 0 0 195px rgba(238, 108, 77, 0.025);
+}
+
+.headerPattern::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  left: 8%;
+  bottom: -240px;
+  border: 1px solid rgba(238, 108, 77, 0.18);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 55px rgba(238, 108, 77, 0.035),
+    0 0 0 110px rgba(238, 108, 77, 0.02);
+}
+
+/* =========================================================
+   AI BRAIN VISUAL
+========================================================= */
+
+.aiVisual {
+  position: absolute;
+  width: 495px;
+  height: 495px;
+  right: 6%;
+  top: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.95;
+}
+
+.aiGlow {
+  position: absolute;
+  width: 295px;
+  height: 295px;
+  border-radius: 50%;
+  background: rgba(238, 108, 77, 0.17);
+  filter: blur(85px);
+}
+
+.aiGrid {
+  position: absolute;
+  width: 355px;
+  height: 355px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 35px rgba(255, 255, 255, 0.025),
+    0 0 0 75px rgba(255, 255, 255, 0.018);
+}
+
+.aiOrbit {
+  position: absolute;
+  width: 375px;
+  height: 375px;
+  border: 1px solid rgba(238, 108, 77, 0.35);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.aiOrbit::before,
+.aiOrbit::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+}
+
+.aiOrbit::before {
+  inset: 28px;
+}
+
+.aiOrbit::after {
+  inset: 65px;
+  border-color: rgba(238, 108, 77, 0.2);
+}
+
+.orbitDot {
+  position: absolute;
+  top: 48px;
+  right: 62px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ee6c4d;
+
+  box-shadow:
+    0 0 12px rgba(238, 108, 77, 0.9),
+    0 0 28px rgba(238, 108, 77, 0.5);
+}
+
+.aiOrbitInner {
+  position: absolute;
+  width: 255px;
+  height: 255px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+.aiBrain {
+  position: relative;
+  z-index: 2;
+  width: 200px;
+  height: 200px;
+  stroke: #ee6c4d;
+  stroke-width: 0.9;
+  opacity: 0.95;
+
+  filter:
+    drop-shadow(0 0 12px rgba(238, 108, 77, 0.4))
+    drop-shadow(0 0 30px rgba(238, 108, 77, 0.16));
+}
+
+.aiNode {
+  position: absolute;
+  z-index: 3;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ee6c4d;
+
+  box-shadow:
+    0 0 12px rgba(238, 108, 77, 0.8),
+    0 0 25px rgba(238, 108, 77, 0.4);
+}
+
+.nodeOne {
+  top: 75px;
+  right: 130px;
+}
+
+.nodeTwo {
+  bottom: 95px;
+  right: 75px;
+}
+
+.nodeThree {
+  top: 155px;
+  left: 65px;
+}
+
+.nodeFour {
+  bottom: 80px;
+  left: 155px;
+}
+
+
+/* =========================================================
+   HEADER CONTENT
+   ========================================================= */
+
+.headerInner {
+  position: relative;
+  z-index: 2;
+  width: min(1380px, calc(100% - 100px));
+  margin: 0 auto;
+  padding: 0 0 40px;
+}
+
+.headerContent {
+  max-width: 800px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  color: #ee6c4d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.eyebrowLine {
+  width: 32px;
+  height: 1px;
+  flex-shrink: 0;
+  background: #ee6c4d;
+}
+
+.headerContent h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(40px, 5.2vw, 80px);
+  line-height: 0.9;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 30px;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.breadcrumb a {
+  color: rgba(255, 255, 255, 0.8);
+  transition: color 0.25s ease;
+}
+
+.breadcrumb a:hover {
+  color: #ee6c4d;
+}
+
+/* =========================================================
+   HEADER RTL
+   ========================================================= */
+
+:global([dir="rtl"]) .headerPattern::before {
+  right: auto;
+  left: -260px;
+}
+
+:global([dir="rtl"]) .headerPattern::after {
+  left: auto;
+  right: 8%;
+}
+
+:global([dir="rtl"]) .headerContent {
+  margin-left: auto;
+}
+
+:global([dir="rtl"]) .eyebrow,
+:global([dir="rtl"]) .breadcrumb {
+  letter-spacing: 0;
+}
+
+/* =========================================================
+   HEADER RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .pageHeader {
+    min-height: 420px;
+  }
+
+  .headerInner {
+    width: calc(100% - 70px);
+  }
+}
+
+@media (max-width: 768px) {
+  .pageHeader {
+    min-height: 370px;
+    margin-bottom: 38px;
+  }
+
+  .headerInner {
+    width: calc(100% - 40px);
+    padding: 50px 0;
+  }
+
+  .headerContent {
+    max-width: 100%;
+  }
+
+  .headerContent h1 {
+    max-width: 620px;
+    font-size: clamp(42px, 9vw, 64px);
+    line-height: 1.08;
+  }
+
+  .eyebrow {
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 9px;
+    letter-spacing: 0.17em;
+  }
+
+  .eyebrowLine {
+    width: 25px;
+  }
+
+  .breadcrumb {
+    margin-top: 24px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageHeader {
+    min-height: 330px;
+    margin-bottom: 28px;
+  }
+
+  .headerInner {
+    width: calc(100% - 36px);
+    padding: 65px 0;
+  }
+
+  .headerContent h1 {
+    font-size: 43px;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+    gap: 9px;
+  }
+
+  .eyebrowLine {
+    width: 22px;
+  }
+
+  .breadcrumb {
+    margin-top: 20px;
+    font-size: 8px;
+    gap: 8px;
+  }
+}
+
+/* =========================================================
+   MAIN SECTION
+   ========================================================= */
+
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 60px 0;
+}
+
+.container {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  width: min(1380px, calc(100% - 100px));
+  min-height: 680px;
+  margin: 0 auto;
+  padding: 65px;
+  overflow: hidden;
+  border-radius: 18px;
+  background-color: #19154f;
+  color: #fff;
+}
+
+/* =========================================================
+   CONTAINER DECORATIVE PATTERN
+   ========================================================= */
+
+.containerPattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.containerPattern::before,
+.containerPattern::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.containerPattern::before {
+  width: 720px;
+  height: 720px;
+  left: -330px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid #ffffff1c;
+  box-shadow:
+    0 0 0 70px rgba(255, 255, 255, 0.018),
+    0 0 0 140px rgba(255, 255, 255, 0.012),
+    0 0 0 210px rgba(255, 255, 255, 0.008);
+}
+
+.containerPattern::after {
+  width: 500px;
+  height: 500px;
+  right: -250px;
+  bottom: -260px;
+  border: 1px solid #ee6c4d33;
+  box-shadow:
+    0 0 0 65px rgba(238, 108, 77, 0.025),
+    0 0 0 130px rgba(238, 108, 77, 0.015);
+}
+
+/* =========================================================
+   VISUAL SIDE
+   ========================================================= */
+
+.visual {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  animation: fadeIn 0.8s ease both;
+}
+
+.visualFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.visualBackground {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(238, 108, 77, 0.2),
+      transparent 42%
+    ),
+    linear-gradient(145deg, #24205d, #111039);
+}
+
+.awardImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s ease;
+}
+
+.visualBackground:hover .awardImage {
+  transform: scale(1.04);
+}
+
+.imageCaption {
+  position: absolute;
+  z-index: 2;
+  left: 30px;
+  right: 30px;
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.imageCaption span {
+  color: #ee6c4d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.imageCaption strong {
+  color: #fff;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 500;
+}
+
+.corner {
+  position: absolute;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border-color: #ee6c4d;
+  border-style: solid;
+}
+
+.cornerTop {
+  top: 18px;
+  left: 18px;
+  border-width: 1px 0 0 1px;
+}
+
+.cornerBottom {
+  right: 18px;
+  bottom: 18px;
+  border-width: 0 1px 1px 0;
+}
+
+.visualMeta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.content {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 1;
+  animation: slideIn 0.8s ease both;
+}
+
+.contentHeading {
+  position: relative;
+}
+
+.contentEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: #ee6c4d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.contentEyebrow::before {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 1px;
+  background-color: #ee6c4d;
+}
+
+.contentLine {
+  display: none;
+}
+
+.content h2 {
+  margin: 0 0 26px;
+  color: #fff;
+  font-size: clamp(30px, 3vw, 46px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.short {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 2;
+  margin-bottom: 12px;
+}
+
+.description {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 2;
+}
+
+.description p {
+  margin: 0 0 18px;
+}
+
+.description p:last-child {
+  margin-bottom: 0;
+}
+
+.contentFooter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+}
+
+.footerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ee6c4d;
+}
+
+.bottomActions {
+  margin-top: 35px;
+}
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+
+.mainButton {
+  width: 100%;
+  position: relative;
+  z-index: 20;
+  display: inline-block;
+  align-self: flex-start;
+  box-sizing: border-box;
+  padding: 0.8em 1.5em;
+  margin-top: auto;
+  border: 2px solid #ee6c4d;
+  border-radius: 0;
+  background: #ee6c4d;
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  outline: none;
+  overflow: visible;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  transition: all 0.3s ease-in-out;
+}
+
+.mainButton::before {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 27.5%;
+  width: 1.5625rem;
+  height: 2px;
+  background: #fff;
+  content: "";
+  transform: translateY(-50%);
+  transform-origin: center;
+
+  transition:
+    background 0.3s linear,
+    width 0.3s linear;
+}
+
+.buttonText {
+  display: block;
+  padding-inline-start: 2em;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.33333em;
+  text-align: center;
+  text-transform: uppercase;
+  transition: all 0.3s ease-in-out;
+}
+
+.mainButton .topKey {
+  position: absolute;
+  top: -3px;
+  left: 0.625rem;
+  width: 1.5625rem;
+  height: 2px;
+  background: #19154f;
+
+  transition:
+    width 0.5s ease-out,
+    left 0.3s ease-out;
+}
+
+.mainButton .bottomKey1 {
+  position: absolute;
+  right: 1.875rem;
+  bottom: -3px;
+  width: 1.5625rem;
+  height: 2px;
+  background: #19154f;
+
+  transition:
+    width 0.5s ease-out,
+    right 0.3s ease-out;
+}
+
+.mainButton .bottomKey2 {
+  position: absolute;
+  right: 0.625rem;
+  bottom: -3px;
+  width: 0.625rem;
+  height: 2px;
+  background: #19154f;
+
+  transition:
+    width 0.5s ease-out,
+    right 0.3s ease-out;
+}
+
+.mainButton:hover {
+  background: #fff;
+  color: #19154f;
+}
+
+.mainButton:hover::before {
+  width: 0.9375rem;
+  background: #19154f;
+}
+
+.mainButton:hover .buttonText {
+  padding-inline-start: 1.5em;
+  color: #19154f;
+}
+
+.mainButton:hover .topKey {
+  left: -2px;
+  width: 0;
+}
+
+.mainButton:hover .bottomKey1,
+.mainButton:hover .bottomKey2 {
+  right: 0;
+  width: 0;
+}
+
+.mainButton:focus-visible {
+  outline: 2px solid var(--ai-navy);
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   API IMAGE
+   ========================================================= */
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.08);
+  animation: fadeIn 0.8s ease both;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.imageWrapper:hover .image {
+  transform: scale(1.04);
+}
+
+/* =========================================================
+   LOADING SKELETON
+   ========================================================= */
+
+.skeletonBlock {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 5px;
+}
+
+.skeletonBlock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 100%
+  );
+  animation: aiAwardSkeletonShimmer 1.6s ease-in-out infinite;
+}
+
+:global([dir="rtl"]) .skeletonBlock::after {
+  animation-name: aiAwardSkeletonShimmerRtl;
+}
+
+/* IMAGE SKELETON */
+
+.skeletonImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* CONTENT SKELETON */
+
+.skeletonContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  width: 100%;
+  min-height: 350px;
+}
+
+.skeletonEyebrow {
+  width: 115px;
+  height: 12px;
+  margin-bottom: 25px;
+  border-radius: 999px;
+}
+
+.skeletonTitle {
+  width: 78%;
+  height: 38px;
+  margin-bottom: 32px;
+  border-radius: 4px;
+}
+
+.skeletonDescription {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.skeletonDescription .skeletonBlock,
+.skeletonDescriptionSecondary .skeletonBlock {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+}
+
+.skeletonDescription .skeletonBlock:nth-child(2) {
+  width: 94%;
+}
+
+.skeletonDescription .skeletonBlock:nth-child(3) {
+  width: 88%;
+}
+
+.skeletonDescription .skeletonShort {
+  width: 58%;
+}
+
+.skeletonDescriptionSecondary {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  margin-top: 25px;
+}
+
+.skeletonDescriptionSecondary .skeletonBlock:nth-child(2) {
+  width: 92%;
+}
+
+.skeletonDescriptionSecondary .skeletonMedium {
+  width: 68%;
+}
+
+/* =========================================================
+   SKELETON ANIMATIONS
+   ========================================================= */
+
+@keyframes aiAwardSkeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes aiAwardSkeletonShimmerRtl {
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* =========================================================
+   SKELETON RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .skeletonContent {
+    min-height: 320px;
+  }
+
+  .skeletonTitle {
+    height: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .skeletonContent {
+    min-height: 280px;
+  }
+
+  .skeletonEyebrow {
+    margin-bottom: 20px;
+  }
+
+  .skeletonTitle {
+    width: 85%;
+    height: 30px;
+    margin-bottom: 25px;
+  }
+
+  .skeletonDescription,
+  .skeletonDescriptionSecondary {
+    gap: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skeletonContent {
+    min-height: 250px;
+  }
+
+  .skeletonEyebrow {
+    width: 95px;
+    height: 10px;
+  }
+
+  .skeletonTitle {
+    width: 90%;
+    height: 26px;
+  }
+
+  .skeletonDescription .skeletonBlock,
+  .skeletonDescriptionSecondary .skeletonBlock {
+    height: 10px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonBlock::after {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRtl {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* =========================================================
+   RTL
+   ========================================================= */
+
+:global([dir="rtl"]) .visual {
+  grid-column: 2;
+}
+
+:global([dir="rtl"]) .aiVisual {
+  right: auto;
+  left: 6%;
+}
+
+:global([dir="rtl"]) .content {
+  grid-column: 1;
+  animation-name: slideInRtl;
+}
+
+:global([dir="rtl"]) .containerPattern::before {
+  left: auto;
+  right: -330px;
+}
+
+:global([dir="rtl"]) .containerPattern::after {
+  right: auto;
+  left: -250px;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    padding: 45px;
+    min-height: 600px;
+  }
+
+  .imageWrapper,
+  .skeletonImage {
+    height: 360px;
+  }
+
+  .content h2 {
+    font-size: 34px;
+  }
+
+  .visualFrame {
+    aspect-ratio: 1 / 1.1;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .section {
+    padding-bottom: 80px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    width: calc(100% - 50px);
+    min-height: auto;
+    padding: 35px;
+  }
+
+  .visual,
+  :global([dir="rtl"]) .visual {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .aiVisual {
+    width: 460px;
+    height: 460px;
+    right: -200px;
+    opacity: 0.32;
+  }
+
+  :global([dir="rtl"]) .aiVisual {
+    right: auto;
+    left: -200px;
+  }
+
+  .content,
+  :global([dir="rtl"]) .content {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .imageWrapper,
+  .skeletonImage {
+    height: 360px;
+  }
+
+  .content {
+    padding: 0;
+  }
+
+  .content h2 {
+    font-size: 32px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .visualFrame {
+    aspect-ratio: 1 / 0.85;
+  }
+  
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .section {
+    padding-bottom: 60px;
+  }
+
+  .container {
+    width: calc(100% - 36px);
+    gap: 28px;
+    padding: 22px;
+    border-radius: 12px;
+  }
+
+  .imageWrapper,
+  .skeletonImage {
+    height: 260px;
+  }
+
+  .visualFrame {
+    aspect-ratio: 1 / 0.9;
+    padding: 8px;
+  }
+
+  .aiVisual {
+    right: -245px;
+    opacity: 0.25;
+  }
+
+  :global([dir="rtl"]) .aiVisual {
+    right: auto;
+    left: -245px;
+  }
+
+  .imageCaption {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+  }
+
+  .contentEyebrow {
+    margin-bottom: 16px;
+    font-size: 10px;
+  }
+
+  .content h2 {
+    margin-bottom: 18px;
+    font-size: 28px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .contentFooter {
+    font-size: 12px;
+  }
+
+  .bottomActions {
+    margin-top: 28px;
+  }
+
+}

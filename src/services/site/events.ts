@@ -19,6 +19,7 @@ export type EventItem = {
   lecturer: string | null;
   place: string | null;
   eventTime: string | null;
+  closed: boolean;
   images: string[];
   season: EventSeason | null;
 };

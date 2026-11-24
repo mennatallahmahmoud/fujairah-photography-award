@@ -3,25 +3,30 @@
 import {
   useEffect,
   useRef,
+  useMemo,
   useState,
   type ChangeEvent,
   type FormEvent,
 } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Eye, Search, Download, FileText } from "lucide-react";
 
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 
 import {
   getParticipationFormDataRequest,
+  getParticipationDetailsRequest,
   submitParticipationRequest,
+  updateParticipationRequest,
   type ParticipationFormData,
   type ParticipationPayload,
+  type ExistingParticipationFile,
 } from "@/services/dashboard/participation";
 
 import styles from "./ParticipationPage.module.css";
+import Image from "next/image";
 
 type Locale = "en" | "ar";
 
@@ -51,7 +56,12 @@ type FormValues = {
   terms: boolean;
 };
 
-type UploadName = "pic1" | "pic2" | "pic3" | "profile_pic" | "dec_file";
+type UploadName =
+  | "pic1"
+  | "pic2"
+  | "pic3"
+  | "profile_pic"
+  | "dec_file";
 
 type Uploads = Record<UploadName, File | null>;
 
@@ -73,6 +83,11 @@ type CustomSelectProps = {
   disabled?: boolean;
 };
 
+type PreviewFile = {
+  url: string;
+  type: "image" | "pdf";
+};
+
 const initialValues: FormValues = {
   country: "",
   city: "",
@@ -92,6 +107,7 @@ const initialUploads: Uploads = {
   dec_file: null,
 };
 
+
 function CustomSelect({
   id,
   value,
@@ -102,12 +118,36 @@ function CustomSelect({
   disabled = false,
 }: CustomSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [search, setSearch] = useState("");
 
-  const selectedOption = options.find((option) => option.value === value);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  const currentLocale = useLocale();
+  const isArabic = currentLocale === "ar";
+
+  const selectedOption = options.find(
+    (option) => option.value === value,
+  );
+
+  const filteredOptions = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase(
+      isArabic ? "ar" : "en",
+    );
+
+    if (!query) return options;
+
+    return options.filter((option) =>
+      option.label
+        .toLocaleLowerCase(isArabic ? "ar" : "en")
+        .includes(query),
+    );
+  }, [options, search, isArabic]);
 
   useEffect(() => {
     if (!isOpen) return;
+
+    searchRef.current?.focus();
 
     function handleOutsideClick(event: MouseEvent) {
       if (
@@ -115,12 +155,14 @@ function CustomSelect({
         !containerRef.current.contains(event.target as Node)
       ) {
         setIsOpen(false);
+        setSearch("");
       }
     }
 
     function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsOpen(false);
+        setSearch("");
       }
     }
 
@@ -150,7 +192,12 @@ function CustomSelect({
         aria-expanded={isOpen}
         aria-controls={`${id}-menu`}
         aria-labelledby={`${id}-label`}
-        onClick={() => setIsOpen((previous) => !previous)}
+        onClick={() => {
+          if (disabled) return;
+
+          setIsOpen((previous) => !previous);
+          setSearch("");
+        }}
         disabled={disabled}
       >
         <span
@@ -170,42 +217,84 @@ function CustomSelect({
         />
       </button>
 
-      {isOpen && (
-        <div
-          id={`${id}-menu`}
-          className={styles.selectMenu}
-          role="listbox"
-          aria-labelledby={`${id}-label`}
-        >
-          {options.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              className={`${styles.selectOption} ${
-                value === option.value ? styles.selectOptionActive : ""
-              }`}
-              role="option"
-              aria-selected={value === option.value}
-              onClick={() => {
-                onChange(option.value);
-                setIsOpen(false);
-              }}
-            >
-              <span>{option.label}</span>
+      {isOpen && !disabled && (
+        <div id={`${id}-menu`} className={styles.selectMenu}>
+          <div
+            className={styles.countrySearchWrap}
+            dir={isArabic ? "rtl" : "ltr"}
+          >
+            <Search size={15} aria-hidden="true" />
 
-              {option.detail && (
-                <span className={styles.optionDetail}>{option.detail}</span>
-              )}
+            <input
+              ref={searchRef}
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder={
+                isArabic
+                  ? id === "country"
+                    ? "ابحث عن الدولة..."
+                    : "ابحث عن الموضوع..."
+                  : id === "country"
+                    ? "Search countries..."
+                    : "Search topics..."
+              }
+              aria-label={
+                isArabic ? "بحث في الخيارات" : "Search options"
+              }
+            />
+          </div>
 
-              {value === option.value && (
-                <Check
-                  className={styles.optionCheck}
-                  size={15}
-                  aria-hidden="true"
-                />
-              )}
-            </button>
-          ))}
+          <div
+            className={styles.countryCodeOptions}
+            role="listbox"
+            aria-labelledby={`${id}-label`}
+          >
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map((option) => {
+                const isSelected = value === option.value;
+
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    className={`${styles.selectOption} ${
+                      isSelected ? styles.selectOptionActive : ""
+                    }`}
+                    role="option"
+                    aria-selected={isSelected}
+                    onClick={() => {
+                      onChange(option.value);
+                      setIsOpen(false);
+                      setSearch("");
+                    }}
+                  >
+                    <span>{option.label}</span>
+
+                    {option.detail && (
+                      <span className={styles.optionDetail}>
+                        {option.detail}
+                      </span>
+                    )}
+
+                    {isSelected && (
+                      <Check
+                        className={styles.optionCheck}
+                        size={15}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                );
+              })
+            ) : (
+              <p className={styles.countrySearchEmpty}>
+                {isArabic
+                  ? "لا توجد نتائج مطابقة"
+                  : "No matching results"}
+              </p>
+            )}
+          </div>
         </div>
       )}
 
@@ -219,19 +308,43 @@ export default function ParticipationPage() {
   const currentLocale = useLocale();
   const locale: Locale = currentLocale === "ar" ? "ar" : "en";
 
+  const searchParams = useSearchParams();
+
+  const participationIdParam = searchParams.get("id");
+
+  const participationId =
+    participationIdParam && /^\d+$/.test(participationIdParam)
+      ? Number(participationIdParam)
+      : null;
+
+  const isEditMode = participationId !== null;
+
   const t: TranslationMessages =
     locale === "ar"
       ? arMessages.dashboard.participation
       : enMessages.dashboard.participation;
 
-  const [formData, setFormData] = useState<ParticipationFormData | null>(null);
+  const [formData, setFormData] =
+    useState<ParticipationFormData | null>(null);
   const [values, setValues] = useState<FormValues>(initialValues);
   const [uploads, setUploads] = useState<Uploads>(initialUploads);
-  const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
+  const [errors, setErrors] = useState<
+    Partial<Record<FieldName, string>>
+  >({});
   const [pageError, setPageError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [existingFiles, setExistingFiles] = useState<
+    Partial<Record<UploadName, ExistingParticipationFile | null>>
+  >({});
+  const [selectedPreview, setSelectedPreview] =
+    useState<PreviewFile | null>(null);
+
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const [previewError, setPreviewError] = useState("");
+
+  const hasTermsFile = Boolean(formData?.termsFile?.trim());
 
   useEffect(() => {
     if (!pageError && !successMessage) return;
@@ -239,12 +352,20 @@ export default function ParticipationPage() {
     const timeoutId = window.setTimeout(() => {
       setPageError("");
       setSuccessMessage("");
+
+      if (successMessage) {
+        router.push(
+          isEditMode
+            ? "/dashboard/all-participations/"
+            : "/dashboard/participation-status/"
+        );
+      }
     }, 3000);
 
     return () => {
       window.clearTimeout(timeoutId);
     };
-  }, [pageError, successMessage]);
+  }, [pageError, successMessage, isEditMode, router]);
 
   useEffect(() => {
     let cancelled = false;
@@ -258,44 +379,76 @@ export default function ParticipationPage() {
       }
 
       try {
-        const result = await getParticipationFormDataRequest(
+        const formResult = await getParticipationFormDataRequest(
           accessToken,
           locale,
         );
 
         if (cancelled) return;
 
-        if (result.status === 401 || result.status === 403) {
-          setPageError(
-            result.data && "message" in result.data
-              ? String(result.data.message || t.loadError)
-              : t.loadError,
-          );
-          return;
-        }
-
-        if (!result.ok) {
-          setPageError(
-            "message" in result.data && result.data.message
-              ? String(result.data.message)
-              : t.loadError,
-          );
+        if (
+          formResult.status === 401 ||
+          formResult.status === 403
+        ) {
+          router.replace("/login");
           return;
         }
 
         if (
-          !Array.isArray(result.data.countries) ||
-          !Array.isArray(result.data.topics)
+          !formResult.ok ||
+          !Array.isArray(formResult.data.countries) ||
+          !Array.isArray(formResult.data.topics)
         ) {
           setPageError(t.loadError);
           return;
         }
 
         setFormData({
-          countries: result.data.countries,
-          topics: result.data.topics,
+          countries: formResult.data.countries,
+          topics: formResult.data.topics,
+          termsFile: formResult.data.termsFile,
         });
-      } catch {
+
+        if (isEditMode && participationId !== null) {
+          const detailsResult = await getParticipationDetailsRequest(
+            participationId,
+            accessToken,
+            locale,
+          );
+
+          if (cancelled) return;
+
+          if (
+            detailsResult.status === 401 ||
+            detailsResult.status === 403
+          ) {
+            router.replace("/login");
+            return;
+          }
+
+          if (!detailsResult.ok || !detailsResult.data.data) {
+            setPageError(t.loadError);
+            return;
+          }
+
+          const participation = detailsResult.data.data;
+
+          setValues({
+            country: String(participation.country.id),
+            city: participation.city ?? "",
+            address: participation.address ?? "",
+            t_id: String(participation.topic.id),
+            is_part: participation.hasParticipatedBefore ? "yes" : "no",
+            amateur: participation.isAmateur ? "yes" : "no",
+            declaration: true,
+            terms: true,
+          });
+
+          setExistingFiles(participation.files ?? {});
+        }
+      } catch (error) {
+        console.error("[ParticipationPage] Load error:", error);
+
         if (!cancelled) {
           setPageError(t.networkError);
         }
@@ -311,7 +464,14 @@ export default function ParticipationPage() {
     return () => {
       cancelled = true;
     };
-  }, [locale, router, t.loadError, t.networkError]);
+  }, [
+    locale,
+    router,
+    t.loadError,
+    t.networkError,
+    isEditMode,
+    participationId,
+  ]);
 
   function updateValue<K extends keyof FormValues>(
     field: K,
@@ -335,6 +495,100 @@ export default function ParticipationPage() {
     setSuccessMessage("");
   }
 
+  async function handlePreview(file: ExistingParticipationFile) {
+    const accessToken = sessionStorage.getItem("fpa_access_token");
+
+    if (!accessToken) {
+      router.replace("/login");
+      return;
+    }
+
+    setPreviewLoading(true);
+    setPreviewError("");
+
+    try {
+      const response = await fetch(file.url, {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          Accept: "*/*",
+        },
+        cache: "no-store",
+      });
+
+      if (!response.ok) {
+        throw new Error("Preview request failed");
+      }
+
+      const blob = await response.blob();
+
+      const extension = file.name.split(".").pop()?.toLowerCase();
+
+      const isPdf =
+        blob.type === "application/pdf" || extension === "pdf";
+
+      const isImage =
+        blob.type.startsWith("image/") ||
+        ["jpg", "jpeg", "png", "gif", "webp", "bmp", "svg"].includes(
+          extension ?? "",
+        );
+
+      if (!isPdf && !isImage) {
+        throw new Error("Unsupported preview format");
+      }
+
+      const previewBlob = isPdf
+        ? new Blob([blob], { type: "application/pdf" })
+        : new Blob([blob], {
+            type: blob.type.startsWith("image/")
+              ? blob.type
+              : extension === "png"
+                ? "image/png"
+                : extension === "webp"
+                  ? "image/webp"
+                  : extension === "gif"
+                    ? "image/gif"
+                    : "image/jpeg",
+          });
+
+      const previewUrl = URL.createObjectURL(previewBlob);
+
+      setSelectedPreview({
+        url: previewUrl,
+        type: isPdf ? "pdf" : "image",
+      });
+    } catch (error) {
+      console.error("[ParticipationPage] Preview error:", error);
+
+      setPreviewError(
+        locale === "ar"
+          ? "تعذر فتح معاينة الملف"
+          : "Unable to preview this file",
+      );
+    } finally {
+      setPreviewLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!selectedPreview) return;
+
+    const previewUrl = selectedPreview.url;
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setSelectedPreview(null);
+        setPreviewError("");
+      }
+    }
+
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      URL.revokeObjectURL(previewUrl);
+    };
+  }, [selectedPreview]);
+
   function validate(): boolean {
     const nextErrors: Partial<Record<FieldName, string>> = {};
 
@@ -345,18 +599,32 @@ export default function ParticipationPage() {
     if (!values.is_part) nextErrors.is_part = t.required;
     if (!values.amateur) nextErrors.amateur = t.required;
 
-    if (!uploads.pic1) nextErrors.pic1 = t.required;
-    if (!uploads.pic2) nextErrors.pic2 = t.required;
-    if (!uploads.pic3) nextErrors.pic3 = t.required;
-    if (!uploads.profile_pic) nextErrors.profile_pic = t.required;
-    if (!uploads.dec_file) nextErrors.dec_file = t.required;
-
     if (!values.declaration) {
       nextErrors.declaration = t.declarationRequired;
     }
 
     if (!values.terms) {
       nextErrors.terms = t.termsRequired;
+    }
+
+    if (!uploads.pic1 && !existingFiles.pic1) {
+      nextErrors.pic1 = t.required;
+    }
+
+    if (!uploads.pic2 && !existingFiles.pic2) {
+      nextErrors.pic2 = t.required;
+    }
+
+    if (!uploads.pic3 && !existingFiles.pic3) {
+      nextErrors.pic3 = t.required;
+    }
+
+    if (!uploads.profile_pic && !existingFiles.profile_pic) {
+      nextErrors.profile_pic = t.required;
+    }
+
+    if (!uploads.dec_file && !existingFiles.dec_file) {
+      nextErrors.dec_file = t.required;
     }
 
     setErrors(nextErrors);
@@ -385,11 +653,11 @@ export default function ParticipationPage() {
       t_id: Number(values.t_id),
       is_part: values.is_part as "yes" | "no",
       amateur: values.amateur as "yes" | "no",
-      pic1: uploads.pic1!,
-      pic2: uploads.pic2!,
-      pic3: uploads.pic3!,
-      profile_pic: uploads.profile_pic!,
-      dec_file: uploads.dec_file!,
+      pic1: uploads.pic1,
+      pic2: uploads.pic2,
+      pic3: uploads.pic3,
+      profile_pic: uploads.profile_pic,
+      dec_file: uploads.dec_file,
       declaration: true,
       terms: true,
     };
@@ -397,40 +665,67 @@ export default function ParticipationPage() {
     setSubmitting(true);
 
     try {
-      const result = await submitParticipationRequest(
-        payload,
-        accessToken,
-        locale,
-      );
+      const result =
+        isEditMode && participationId
+          ? await updateParticipationRequest(
+              Number(participationId),
+              payload,
+              accessToken,
+              locale
+            )
+          : await submitParticipationRequest(
+              payload,
+              accessToken,
+              locale
+            );
 
       if (result.status === 401 || result.status === 403) {
-        setPageError(result.data.message || t.submitError);
+        setPageError(t.submitError);
         return;
       }
 
       if (!result.ok) {
         const apiErrors = result.data.errors;
+        const nextErrors: Partial<Record<FieldName, string>> = {};
 
         if (apiErrors) {
-          const nextErrors: Partial<Record<FieldName, string>> = {};
-
           (Object.keys(apiErrors) as FieldName[]).forEach((key) => {
-            const messages = apiErrors[key];
+            const fieldErrors = apiErrors[key];
 
-            if (messages?.length) {
-              nextErrors[key] = messages[0];
+            if (!fieldErrors?.length) return;
+
+            if (key === "t_id") {
+              nextErrors.t_id = t.topicAlreadySelected;
+            } else if (key === "declaration") {
+              nextErrors.declaration = t.declarationRequired;
+            } else if (key === "terms") {
+              nextErrors.terms = t.termsRequired;
+            } else {
+              nextErrors[key] = t.required;
             }
           });
-
-          setErrors((previous) => ({ ...previous, ...nextErrors }));
         }
 
-        setPageError(result.data.message || t.submitError);
+        setErrors((previous) => ({ ...previous, ...nextErrors }));
+
+        setPageError(
+          apiErrors?.t_id?.length
+            ? t.topicAlreadySelected
+            : t.submitError
+        );
+
         return;
       }
 
-      setSuccessMessage(result.data.message || t.success);
+      setSuccessMessage(isEditMode ? t.updateSuccess : t.success);
       setErrors({});
+      setPageError("");
+
+      // Reset the form only when creating a new participation.
+      if (!isEditMode) {
+        setValues({ ...initialValues });
+        setUploads({ ...initialUploads });
+      }
     } catch {
       setPageError(t.networkError);
     } finally {
@@ -446,6 +741,10 @@ export default function ParticipationPage() {
   ) {
     const file = uploads[field];
     const error = errors[field];
+    const existingFile = existingFiles[field];
+
+    const hasExistingFile = Boolean(existingFile);
+    const hasNewFile = Boolean(file);
 
     return (
       <div className={styles.field} key={field}>
@@ -454,31 +753,74 @@ export default function ParticipationPage() {
           <span className={styles.requiredMark}>*</span>
         </label>
 
-        <label
+        <div
           className={`${styles.uploadBox} ${
             error ? styles.uploadError : ""
           }`}
-          htmlFor={field}
         >
-          <span className={styles.uploadIcon} aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
+          <label
+            className={styles.uploadPicker}
+            htmlFor={field}
+          >
+            <span className={styles.uploadIcon} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
 
-          <span className={styles.uploadText}>
-            <strong>{file ? file.name : t.chooseFile}</strong>
-            <small>{file ? t.fileSelected : hint}</small>
-          </span>
+            <span className={styles.uploadText}>
+              <strong>
+                {file?.name ||
+                  (hasExistingFile
+                    ? locale === "ar"
+                      ? "تم إرفاق الملف مسبقًا"
+                      : "File already attached"
+                    : t.chooseFile)}
+              </strong>
 
-          <span className={styles.browseButton}>{t.browse}</span>
-        </label>
+              <small>
+                {hasNewFile
+                  ? t.fileSelected
+                  : hasExistingFile
+                    ? t.replacementHint
+                    : hint}
+              </small>
+            </span>
+
+            {!hasExistingFile && (
+              <span className={styles.browseButton}>
+                {t.browse}
+              </span>
+            )}
+          </label>
+
+          {isEditMode && existingFile && (
+            <button
+              type="button"
+              className={styles.previewButton}
+              onClick={() => void handlePreview(existingFile)}
+              disabled={previewLoading}
+              aria-label={
+                locale === "ar"
+                  ? "معاينة الملف المرفق"
+                  : "Preview attached file"
+              }
+              title={
+                locale === "ar"
+                  ? "معاينة الملف"
+                  : "Preview file"
+              }
+            >
+              <Eye size={19} aria-hidden="true" />
+            </button>
+          )}
+        </div>
 
         <input
           className={styles.fileInput}
@@ -496,7 +838,10 @@ export default function ParticipationPage() {
   }
 
   return (
-    <main className={styles.page} dir={locale === "ar" ? "rtl" : "ltr"}>
+    <main
+      className={styles.page}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+    >
       <div className={styles.container}>
         <header className={styles.pageHeader}>
           <h1 className={styles.title}>{t.title}</h1>
@@ -674,7 +1019,7 @@ export default function ParticipationPage() {
                           checked={values.amateur === answer}
                           onChange={() => updateValue("amateur", answer)}
                         />
-                        <span>{answer === "yes" ? t.yes : t.no}</span>
+                        <span>{answer === "yes" ? t.amateurOption : t.professionalOption}</span>
                       </label>
                     ))}
                   </div>
@@ -712,6 +1057,7 @@ export default function ParticipationPage() {
                 </div>
               </div>
 
+
               <div className={styles.declarationCard}>
                 <div className={styles.checkboxRow}>
                   <input
@@ -725,7 +1071,10 @@ export default function ParticipationPage() {
                     aria-invalid={Boolean(errors.declaration)}
                   />
 
-                  <label htmlFor="declaration">{t.declarationLabel}</label>
+                  <label htmlFor="declaration">
+                    {t.declarationLabel}
+                  </label>
+
                   <span className={styles.requiredMark}>*</span>
                 </div>
 
@@ -733,8 +1082,34 @@ export default function ParticipationPage() {
                   {t.declarationDescription}
                 </p>
 
+                {hasTermsFile && (
+                  <div className={styles.termsFileCard}>
+                    <div className={styles.termsFileIcon}>
+                      <FileText size={24} />
+                    </div>
+
+                    <div className={styles.termsFileInfo}>
+                      <strong>{t.termsFileTitle}</strong>
+                      <span>{t.termsFileDescription}</span>
+                    </div>
+
+                    <a
+                      href={formData.termsFile!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.termsFileDownload}
+                      download
+                    >
+                      <Download size={17} />
+                      <span>{t.downloadTermsFile}</span>
+                    </a>
+                  </div>
+                )}
+
                 {errors.declaration && (
-                  <p className={styles.fieldError}>{errors.declaration}</p>
+                  <p className={styles.fieldError}>
+                    {errors.declaration}
+                  </p>
                 )}
 
                 {renderUpload(
@@ -744,32 +1119,46 @@ export default function ParticipationPage() {
                 )}
               </div>
 
-              <div className={styles.checkboxRow}>
-                <input
-                  id="terms"
-                  name="terms"
-                  type="checkbox"
-                  checked={values.terms}
-                  onChange={(event) =>
-                    updateValue("terms", event.target.checked)
-                  }
-                  aria-invalid={Boolean(errors.terms)}
-                />
 
-                <label htmlFor="terms">{t.termsLabel}</label>
-                <span className={styles.requiredMark}>*</span>
+              <div className={styles.formNotes}>
+                <div className={styles.checkboxRow}>
+                  <input
+                    id="terms"
+                    name="terms"
+                    type="checkbox"
+                    checked={values.terms}
+                    onChange={(event) =>
+                      updateValue("terms", event.target.checked)
+                    }
+                    aria-invalid={Boolean(errors.terms)}
+                  />
+
+                  <label htmlFor="terms">{t.termsLabel}</label>
+                  <a
+                    href="/files/FPA_Terms_and_Standards_New_Design (2).pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download
+                    className={styles.termsLink}
+                  >
+                    {t.termsDownload}
+                  </a>
+                  <span className={styles.requiredMark}>*</span>
+                </div>
+
+                {errors.terms && (
+                  <p className={styles.fieldError}>{errors.terms}</p>
+                )}
+                <p className={styles.requiredNote}>
+                  <span className={styles.requiredMark}>*</span>{" "}
+                  {t.requiredNote}
+                </p>
+                
+
               </div>
-
-              {errors.terms && (
-                <p className={styles.fieldError}>{errors.terms}</p>
-              )}
             </section>
 
             <div className={styles.formFooter}>
-              <p className={styles.requiredNote}>
-                <span className={styles.requiredMark}>*</span>{" "}
-                {t.requiredNote}
-              </p>
 
               <button
                 type="submit"
@@ -780,7 +1169,7 @@ export default function ParticipationPage() {
                 <span className={styles.topKey} aria-hidden="true" />
 
                 <span className={styles.buttonText}>
-                  {submitting ? t.submitting : t.submit}
+                  {submitting ? t.submitting : isEditMode ? t.update : t.submit}
                 </span>
 
                 <span className={styles.bottomKey1} aria-hidden="true" />
@@ -794,6 +1183,72 @@ export default function ParticipationPage() {
           </div>
         )}
       </div>
+
+      {selectedPreview && (
+        <div
+          className={styles.imageModal}
+          onClick={() => setSelectedPreview(null)}
+          role="presentation"
+        >
+          <div
+            className={styles.imageModalContent}
+            role="dialog"
+            aria-modal="true"
+            aria-label={
+              locale === "ar" ? "معاينة الملف" : "File preview"
+            }
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className={styles.imageModalClose}
+              onClick={() => setSelectedPreview(null)}
+              aria-label={locale === "ar" ? "إغلاق" : "Close preview"}
+            >
+              ×
+            </button>
+
+            {selectedPreview.type === "image" ? (
+              <Image
+                src={selectedPreview.url}
+                alt={locale === "ar" ? "معاينة الملف" : "File preview"}
+                width={1200}
+                height={800}
+                unoptimized
+                className={styles.imageModalImage}
+              />
+            ) : (
+              <iframe
+                src={selectedPreview.url}
+                className={styles.imageModalPdf}
+                title={locale === "ar" ? "معاينة ملف PDF" : "PDF preview"}
+              />
+            )}
+          </div>
+        </div>
+      )}
+
+      {previewLoading && (
+        <div className={styles.previewLoading}>
+          <span className={styles.spinner} />
+          <p>
+            {locale === "ar" ? "جاري تحميل المعاينة..." : "Loading preview..."}
+          </p>
+        </div>
+      )}
+
+      {previewError && (
+        <div className={styles.previewError} role="alert">
+          {previewError}
+          <button
+            type="button"
+            onClick={() => setPreviewError("")}
+            aria-label={locale === "ar" ? "إغلاق" : "Close"}
+          >
+            ×
+          </button>
+        </div>
+      )}
     </main>
   );
 }

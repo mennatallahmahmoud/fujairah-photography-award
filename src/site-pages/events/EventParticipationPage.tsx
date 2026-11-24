@@ -142,12 +142,8 @@ export default function EventParticipationPage({
       });
 
       setRegistration(result);
-    } catch (error) {
-      setSubmitError(
-        error instanceof Error
-          ? error.message
-          : "Registration failed. Please try again.",
-      );
+    } catch  {
+      setSubmitError("error");
     } finally {
       setIsSubmitting(false);
     }
@@ -475,8 +471,9 @@ export default function EventParticipationPage({
                         type="tel"
                         autoComplete="tel"
                         value={formData.mobile}
+                        maxLength={20}
                         onChange={(e) =>
-                          handleChange("mobile", e.target.value)
+                          handleChange("mobile", e.target.value.slice(0, 20))
                         }
                         placeholder={t("mobilePlaceholder")}
                         required
@@ -579,7 +576,7 @@ export default function EventParticipationPage({
 
                   {submitError && (
                     <p role="alert" aria-live="polite">
-                      {submitError}
+                      {t("submitError")}
                     </p>
                   )}
 
@@ -605,38 +602,39 @@ export default function EventParticipationPage({
               </div>
             ) : (
               <div className={styles.successState}>
-                <div className={styles.successIcon}>
-                  <Check size={30} strokeWidth={1.3} />
+                <div className={styles.successHeader}>
+                  <div className={styles.successIcon}>
+                    <Check size={30} strokeWidth={1.3} />
+                  </div>
+
+                  <div className={styles.successHeading}>
+                    <span className={styles.successEyebrow}>
+                      {t("successEyebrow")}
+                    </span>
+
+                    <h2>
+                      {t("successTitle")}
+                      <br />
+                      <span>{t("successTitleHighlight")}</span>
+                    </h2>
+                  </div>
                 </div>
 
-                <span className={styles.successEyebrow}>
-                  {t("successEyebrow")}
-                </span>
+                <p>{t("successDescription")}</p>
 
-                <h2>
-                  {t("successTitle")}
-                  <br />
-                  <span>{t("successTitleHighlight")}</span>
-                </h2>
+                <div className={styles.registrationDetails}>
+                  <div className={styles.registrationReference}>
+                    <span>{t("referenceLabel")}</span>
+                    <strong>{registration.data.id}</strong>
+                  </div>
 
-                <p>
-                  {registration.message || t("successDescription")}
-                </p>
-
-                <div className={styles.registrationReference}>
-                  <span>{t("referenceLabel")}</span>
-                  <strong>{registration.data.id}</strong>
+                  <div className={styles.registrationReference}>
+                    <span>{t("eventIdLabel")}</span>
+                    <strong>{registration.data.eventId}</strong>
+                  </div>
                 </div>
 
-                <div className={styles.registrationReference}>
-                  <span>{t("eventIdLabel")}</span>
-                  <strong>{registration.data.eventId}</strong>
-                </div>
-
-                <Link
-                  href={categoryPath}
-                  className={styles.backToEvents}
-                >
+                <Link href={categoryPath} className={styles.backToEvents}>
                   <span>
                     {isWorkshop
                       ? t("backToWorkshopsButton")

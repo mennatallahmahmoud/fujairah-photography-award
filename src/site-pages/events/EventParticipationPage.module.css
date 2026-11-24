@@ -800,15 +800,28 @@
   color: #19154f;
 }
 
+.successHeader {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
 .successIcon {
   width: 64px;
   height: 64px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 27px;
+  margin-bottom: 0;
   border: 1px solid rgba(238, 108, 77, 0.5);
   color: #ee6c4d;
+}
+
+.successHeading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .successEyebrow {
@@ -819,9 +832,9 @@
 }
 
 .successState h2 {
-  margin: 20px 0 0;
-  font-size: clamp(46px, 5vw, 70px);
-  line-height: 0.95;
+  margin: 12px 0 0;
+  font-size: clamp(38px, 4vw, 58px);
+  line-height: 0.98;
   font-weight: 400;
   letter-spacing: -0.05em;
 }
@@ -838,14 +851,27 @@
   line-height: 1.8;
 }
 
+/* Registration details layout */
+.registrationDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-top: 32px;
+}
+
+/* Original registration card design */
 .registrationReference {
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 7px;
-  margin-top: 32px;
+  margin-top: 0;
   padding: 17px 20px;
   border-left: 2px solid #ee6c4d;
   background: #faf9f7;
+  overflow-wrap: anywhere;
 }
 
 .registrationReference span {
@@ -860,8 +886,10 @@
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
 }
 
+/* QR placeholder — retained */
 .qrPlaceholder {
   display: flex;
   align-items: center;
@@ -901,6 +929,10 @@
   transition:
     color 180ms ease,
     gap 180ms ease;
+}
+
+[dir="rtl"] .backToEvents svg {
+  transform: scaleX(-1);
 }
 
 .backToEvents:hover {
@@ -1140,8 +1172,24 @@
     padding: 50px 28px;
   }
 
+  .successHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 27px;
+  }
+
   .successState h2 {
+    margin-top: 20px;
     font-size: 52px;
+  }
+
+  .successState > p {
+    margin-top: 27px;
+  }
+
+  .registrationDetails {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 
@@ -1149,7 +1197,7 @@
    SMALL MOBILE
    ========================================================= */
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .page {
     background-size: 90px 90px;
   }

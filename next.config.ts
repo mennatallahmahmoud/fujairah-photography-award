@@ -6,12 +6,6 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   reactCompiler: true,
 
-  ...(process.env.NODE_ENV === "production"
-    ? {
-        basePath: "/Menna/fujairah-photography-award",
-      }
-    : {}),
-
   images: {
     unoptimized: true,
   },

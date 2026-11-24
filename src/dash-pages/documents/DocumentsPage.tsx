@@ -57,6 +57,8 @@ type Messages = {
   error: string;
   retry: string;
   unavailable: string;
+  duplicateDocument: string;
+  duplicateFile: string
 };
 
 function isAllowedFile(file: File): boolean {
@@ -247,6 +249,28 @@ export default function DocumentsPage() {
       return;
     }
 
+    
+    const normalizedTitle = trimmedTitle.trim().toLocaleLowerCase();
+    const normalizedFileName = selectedFile.name.trim().toLocaleLowerCase();
+
+    const isDuplicate = documents.some((document) => {
+      const existingTitle = document.title?.trim().toLocaleLowerCase();
+      const existingFileName = document.fileName
+        ?.trim()
+        .toLocaleLowerCase();
+
+      return (
+        existingTitle === normalizedTitle ||
+        existingFileName === normalizedFileName
+      );
+    });
+
+    if (isDuplicate) {
+      setFormError(messages.duplicateDocument);
+      return;
+    }
+
+
     const token = sessionStorage.getItem("fpa_access_token");
 
     if (!token) {
@@ -270,7 +294,28 @@ export default function DocumentsPage() {
 
       if (!result.ok) {
         console.error("Failed to upload document:", result.data);
-        setFormError(result.data.message || messages.uploadError);
+
+        const response = result.data as {
+          message?: string;
+          data?: {
+            title?: string;
+          };
+        };
+
+        if (
+          response.data?.title &&
+          response.message?.includes("الملف مرفوع بالفعل")
+        ) {
+          setFormError(
+            messages.duplicateFile.replace(
+              "{fileName}",
+              response.data.title
+            )
+          );
+        } else {
+          setFormError(messages.uploadError);
+        }
+
         return;
       }
 
@@ -582,12 +627,6 @@ export default function DocumentsPage() {
                             <span className={styles.documentTitle}>
                               {document.title || messages.unavailable}
                             </span>
-
-                            {document.fileName && (
-                              <span className={styles.fileNameHint}>
-                                {document.fileName}
-                              </span>
-                            )}
                           </div>
                         </div>
                       </td>

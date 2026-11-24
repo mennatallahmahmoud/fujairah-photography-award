@@ -40,7 +40,7 @@ const slideTitles = [
   content.sections.timeline,
   content.sections.categories,
   content.sections.jury,
-  content.sections.upcomingEvents,
+  content.sections.events,
   content.sections.news,
   content.sections.statistics,
 ];
@@ -58,6 +58,39 @@ const [isFooterVisible, setIsFooterVisible] = useState(false);
 
   const wheelTimerRef =
     useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 769px)");
+
+    const syncScrollLock = () => {
+      const shouldLock =
+        mediaQuery.matches &&
+        (currentIndex < slides.length - 1 || isTransitioning);
+
+      document.documentElement.style.overflow = shouldLock
+        ? "hidden"
+        : "";
+
+      document.body.style.overflow = shouldLock
+        ? "hidden"
+        : "";
+    };
+
+    syncScrollLock();
+
+    mediaQuery.addEventListener("change", syncScrollLock);
+
+    return () => {
+      mediaQuery.removeEventListener("change", syncScrollLock);
+
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    };
+  }, [currentIndex, isTransitioning, slides.length]);
+
+
 
 
   useEffect(() => {
@@ -143,6 +176,17 @@ const [isFooterVisible, setIsFooterVisible] = useState(false);
     const mediaQuery = window.matchMedia("(min-width: 769px)");
 
     const handleWheel = (event: WheelEvent) => {
+      
+      // Ignore wheel events coming from the chatbot.
+      const target = event.target;
+
+      if (
+        target instanceof Element &&
+        target.closest("[data-chatbot-root]")
+      ) {
+        return;
+      }
+
       if (!mediaQuery.matches) {
         return;
       }

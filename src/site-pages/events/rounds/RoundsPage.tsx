@@ -3,12 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import {
-  CalendarDays,
-  Search,
-  ArrowUpRight,
-  Clock3,
-} from "lucide-react";
+import { CalendarDays, Search, ArrowUpRight, Clock3 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import {
@@ -20,11 +15,51 @@ import { BASE_URL } from "@/services/api";
 import styles from "../EventsPage.module.css";
 
 function getImageUrl(image: string): string {
-  if (/^https?:\/\//i.test(image)) {
-    return image;
-  }
+  if (/^https?:\/\//i.test(image)) return image;
 
   return `${BASE_URL.replace(/\/+$/, "")}/${image.replace(/^\/+/, "")}`;
+}
+
+function getTodayDateOnly(): string {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function getDateOnly(value: string | null): string | null {
+  if (!value) return null;
+
+  const match = value.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:$|[T\s])/);
+  if (!match) return null;
+
+  const [, year, month, day] = match;
+  const parsed = new Date(
+    Number(year),
+    Number(month) - 1,
+    Number(day),
+  );
+
+  if (
+    parsed.getFullYear() !== Number(year) ||
+    parsed.getMonth() !== Number(month) - 1 ||
+    parsed.getDate() !== Number(day)
+  ) {
+    return null;
+  }
+
+  return `${year}-${month}-${day}`;
+}
+
+// الاشتراك متاح فقط قبل يوم بداية الجولة.
+function canSubscribe(dateFrom: string | null): boolean {
+  const eventDate = getDateOnly(dateFrom);
+
+  if (!eventDate) return false;
+
+  return eventDate > getTodayDateOnly();
 }
 
 const initialPagination: EventsPagination = {
@@ -39,6 +74,14 @@ const initialPagination: EventsPagination = {
 export default function RoundsPage() {
   const locale = useLocale();
   const t = useTranslations("events.rounds");
+  
+  const formatPageNumber = (page: number) => {
+    if (locale !== "ar") return String(page);
+
+    return String(page).replace(/[0-9]/g, (digit) =>
+      "٠١٢٣٤٥٦٧٨٩"[Number(digit)]
+    );
+  };
 
   const [rounds, setRounds] = useState<EventItem[]>([]);
   const [pagination, setPagination] =
@@ -50,6 +93,18 @@ export default function RoundsPage() {
   const [search, setSearch] = useState("");
   const [submittedSearch, setSubmittedSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+
+  // ترتيب الجولات من الأحدث إلى الأقدم حسب تاريخ البداية.
+  const sortedRounds = [...rounds].sort((a, b) => {
+    const dateA = getDateOnly(a.dateFrom);
+    const dateB = getDateOnly(b.dateFrom);
+
+    if (!dateA && !dateB) return 0;
+    if (!dateA) return 1;
+    if (!dateB) return -1;
+
+    return dateB.localeCompare(dateA);
+  });
 
   useEffect(() => {
     let isMounted = true;
@@ -79,9 +134,7 @@ export default function RoundsPage() {
           setApiError(true);
         }
       } finally {
-        if (isMounted) {
-          setIsLoading(false);
-        }
+        if (isMounted) setIsLoading(false);
       }
     }
 
@@ -91,10 +144,6 @@ export default function RoundsPage() {
       isMounted = false;
     };
   }, [locale, currentPage, submittedSearch]);
-
-  // Upcoming classification is not provided by the current API.
-  const upcomingRounds: EventItem[] = [];
-  const currentRounds = rounds;
 
   const handleSearch = () => {
     setCurrentPage(1);
@@ -111,15 +160,11 @@ export default function RoundsPage() {
 
     setCurrentPage(page);
 
-    const section = document.querySelector(
-      `.${styles.eventsSection}`,
-    );
+    const section = document.querySelector(`.${styles.eventsSection}`);
 
     if (section) {
       const top =
-        window.scrollY +
-        section.getBoundingClientRect().top -
-        40;
+        window.scrollY + section.getBoundingClientRect().top - 40;
 
       window.scrollTo({
         top,
@@ -128,9 +173,20 @@ export default function RoundsPage() {
     }
   };
 
+  const totalPages = Math.max(1, pagination.last_page);
+
+  const startPage = Math.min(
+    currentPage,
+    Math.max(1, totalPages - 3)
+  );
+
+  const visiblePages = Array.from(
+    { length: Math.min(4, totalPages) },
+    (_, index) => startPage + index
+  );
+
   return (
     <main className={styles.page}>
-      {/* PAGE HEADER */}
       <section className={styles.pageHeader}>
         <div className={styles.headerPattern} />
 
@@ -152,9 +208,7 @@ export default function RoundsPage() {
         </div>
       </section>
 
-      {/* ROUNDS */}
       <section className={styles.eventsSection}>
-        {/* SEARCH */}
         <div className={styles.filters}>
           <div className={styles.filterField}>
             <Search
@@ -168,9 +222,7 @@ export default function RoundsPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  handleSearch();
-                }
+                if (event.key === "Enter") handleSearch();
               }}
               placeholder={t("searchPlaceholder")}
               aria-label={t("searchPlaceholder")}
@@ -183,164 +235,100 @@ export default function RoundsPage() {
             onClick={handleSearch}
           >
             <span>{t("search")}</span>
-
             <span className={styles.searchButtonIcon}>
               <Search size={16} strokeWidth={1.5} />
             </span>
           </button>
         </div>
 
-        {/* UPCOMING */}
-        <section className={styles.eventsGroup}>
-          <div
-            className={styles.sectionHeading}
-            dir={locale === "ar" ? "rtl" : "ltr"}
-          >
-            <span>
-              {locale === "ar" ? t("sectionTitle") : t("upcoming")}
-            </span>
-
-            <h2>
-              {locale === "ar" ? t("upcoming") : t("sectionTitle")}
-            </h2>
+        {/* ALL ROUNDS */}
+        {isLoading ? (
+          <RoundSkeleton />
+        ) : apiError ? (
+          <div className={styles.emptyState} role="alert">
+            <div className={styles.emptyStateIcon}>
+              <Search size={22} strokeWidth={1.2} />
+            </div>
+            <span>{t("errorEyebrow")}</span>
+            <p className={styles.stateTitle}>{t("errorTitle")}</p>
+            <p>{t("errorDescription")}</p>
           </div>
-
-          {isLoading ? (
-            <RoundSkeleton />
-          ) : upcomingRounds.length > 0 ? (
-            <div className={styles.eventsGrid}>
-              {upcomingRounds.map((round) => (
-                <RoundCard key={round.id} round={round} />
-              ))}
-            </div>
-          ) : (
-            <div className={styles.emptyState}>
-              <div className={styles.emptyStateIcon}>
-                <Search size={22} strokeWidth={1.2} />
-              </div>
-
-              <span>{t("noUpcomingTitle")}</span>
-              <p>{t("noUpcomingDescription")}</p>
-            </div>
-          )}
-        </section>
-
-        {/* CURRENT */}
-        <section className={styles.eventsGroup}>
-          <div
-            className={styles.sectionHeading}
-            dir={locale === "ar" ? "rtl" : "ltr"}
-          >
-            <span>
-              {locale === "ar" ? t("sectionTitle") : t("current")}
-            </span>
-
-            <h2>
-              {locale === "ar" ? t("current") : t("sectionTitle")}
-            </h2>
+        ) : sortedRounds.length > 0 ? (
+          <div className={styles.eventsGrid}>
+            {sortedRounds.map((round) => (
+              <RoundCard
+                key={round.id}
+                round={round}
+                showSubscribe={canSubscribe(round.dateFrom)}
+              />
+            ))}
           </div>
-
-          {isLoading ? (
-            <RoundSkeleton />
-          ) : apiError ? (
-            <div className={styles.emptyState} role="alert">
-              <div className={styles.emptyStateIcon}>
-                <Search size={22} strokeWidth={1.2} />
-              </div>
-
-              <span>{t("errorEyebrow")}</span>
-              <p className={styles.stateTitle}>{t("errorTitle")}</p>
-              <p>{t("errorDescription")}</p>
+        ) : (
+          <div className={styles.emptyState}>
+            <div className={styles.emptyStateIcon}>
+              <Search size={22} strokeWidth={1.2} />
             </div>
-          ) : currentRounds.length > 0 ? (
-            <div className={styles.eventsGrid}>
-              {currentRounds.map((round) => (
-                <RoundCard key={round.id} round={round} />
-              ))}
-            </div>
-          ) : (
-            <div className={styles.emptyState}>
-              <div className={styles.emptyStateIcon}>
-                <Search size={22} strokeWidth={1.2} />
-              </div>
-
-              <span>
-                {submittedSearch
-                  ? t("noResultsTitle")
-                  : t("emptyEyebrow")}
-              </span>
-
-              <p>
-                {submittedSearch
-                  ? t("noResultsDescription")
-                  : t("emptyTitle")}
-              </p>
-
-              {!submittedSearch && (
-                <p>{t("emptyDescription")}</p>
-              )}
-            </div>
-          )}
-        </section>
+            <span>
+              {submittedSearch
+                ? t("noResultsTitle")
+                : t("emptyEyebrow")}
+            </span>
+            <p>
+              {submittedSearch
+                ? t("noResultsDescription")
+                : t("emptyTitle")}
+            </p>
+            {!submittedSearch && <p>{t("emptyDescription")}</p>}
+          </div>
+        )}
 
         {/* API PAGINATION */}
-        {!isLoading &&
-          !apiError &&
-          pagination.total > 0 && (
-            <div className={styles.pagination}>
-              <button
-                type="button"
-                className={styles.paginationArrow}
-                onClick={() => goToPage(pagination.current_page - 1)}
-                disabled={pagination.current_page <= 1}
-                aria-label={t("previousPage")}
-              >
-                ←
-              </button>
+        {!isLoading && !apiError && pagination.total > 0 && (
+          <div className={styles.pagination}>
+            <button
+              type="button"
+              className={styles.paginationArrow}
+              onClick={() => goToPage(pagination.current_page - 1)}
+              disabled={pagination.current_page <= 1}
+              aria-label={t("previousPage")}
+            >
+              {locale === "ar" ? "→" : "←"}
+            </button>
 
-              <div className={styles.paginationPages}>
-                {Array.from(
-                  { length: pagination.last_page },
-                  (_, index) => {
-                    const page = index + 1;
-
-                    return (
-                      <button
-                        key={page}
-                        type="button"
-                        className={`${styles.paginationPage} ${
-                          pagination.current_page === page
-                            ? styles.paginationPageActive
-                            : ""
-                        }`}
-                        onClick={() => goToPage(page)}
-                        aria-label={t("goToPage", { page })}
-                        aria-current={
-                          pagination.current_page === page
-                            ? "page"
-                            : undefined
-                        }
-                      >
-                        {String(page).padStart(2, "0")}
-                      </button>
-                    );
-                  },
-                )}
-              </div>
-
-              <button
-                type="button"
-                className={styles.paginationArrow}
-                onClick={() => goToPage(pagination.current_page + 1)}
-                disabled={
-                  pagination.current_page >= pagination.last_page
-                }
-                aria-label={t("nextPage")}
-              >
-                →
-              </button>
+            <div className={styles.paginationPages}>
+              {visiblePages.map((page) => (
+                <button
+                  key={page}
+                  type="button"
+                  className={`${styles.paginationPage} ${
+                    pagination.current_page === page
+                      ? styles.paginationPageActive
+                      : ""
+                  }`}
+                  onClick={() => goToPage(page)}
+                  aria-label={t("goToPage", { page })}
+                  aria-current={
+                    pagination.current_page === page
+                      ? "page"
+                      : undefined
+                  }
+                >
+                  {formatPageNumber(page)}
+                </button>
+              ))}
             </div>
-          )}
+
+            <button
+              type="button"
+              className={styles.paginationArrow}
+              onClick={() => goToPage(pagination.current_page + 1)}
+              disabled={pagination.current_page >= pagination.last_page}
+              aria-label={t("nextPage")}
+            >
+              {locale === "ar" ? "←" : "→"}
+            </button>
+          </div>
+        )}
       </section>
     </main>
   );
@@ -352,33 +340,22 @@ function RoundSkeleton() {
     <div className={styles.eventsGrid} aria-hidden="true">
       {Array.from({ length: 2 }, (_, index) => (
         <article className={styles.skeletonCard} key={index}>
-          <div
-            className={`${styles.skeleton} ${styles.skeletonImage}`}
-          />
+          <div className={`${styles.skeleton} ${styles.skeletonImage}`} />
 
           <div className={styles.skeletonContent}>
-            <div
-              className={`${styles.skeleton} ${styles.skeletonTitle}`}
-            />
+            <div className={`${styles.skeleton} ${styles.skeletonTitle}`} />
 
             <div className={styles.skeletonDates}>
-              <div>
-                <div
-                  className={`${styles.skeleton} ${styles.skeletonLabel}`}
-                />
-                <div
-                  className={`${styles.skeleton} ${styles.skeletonDate}`}
-                />
-              </div>
-
-              <div>
-                <div
-                  className={`${styles.skeleton} ${styles.skeletonLabel}`}
-                />
-                <div
-                  className={`${styles.skeleton} ${styles.skeletonDate}`}
-                />
-              </div>
+              {[0, 1].map((item) => (
+                <div key={item}>
+                  <div
+                    className={`${styles.skeleton} ${styles.skeletonLabel}`}
+                  />
+                  <div
+                    className={`${styles.skeleton} ${styles.skeletonDate}`}
+                  />
+                </div>
+              ))}
             </div>
 
             <div
@@ -394,8 +371,10 @@ function RoundSkeleton() {
 /* ROUND CARD */
 function RoundCard({
   round,
+  showSubscribe,
 }: {
   round: EventItem;
+  showSubscribe: boolean;
 }) {
   const t = useTranslations("events.rounds");
 
@@ -403,6 +382,7 @@ function RoundCard({
   const title = round.title?.trim() || t("missingValue");
 
   const detailsUrl = `/events/rounds/details/?id=${round.id}`;
+  const participateUrl = `/events/rounds/participate/?id=${round.id}`;
 
   return (
     <article className={styles.eventCard}>
@@ -436,16 +416,11 @@ function RoundCard({
           </Link>
         </div>
 
-        {/* DATE & TIME */}
         <div className={styles.eventDates}>
           <div className={styles.dateBlock}>
-            <span className={styles.dateLabel}>
-              {t("date")}
-            </span>
-
+            <span className={styles.dateLabel}>{t("date")}</span>
             <div className={styles.dateInfo}>
               <CalendarDays size={18} strokeWidth={1.25} />
-
               <div className={styles.dateText}>
                 <span className={styles.dateValue}>
                   {round.dateFrom ?? t("missingValue")}
@@ -457,13 +432,9 @@ function RoundCard({
           <div className={styles.dateDivider} />
 
           <div className={styles.dateBlock}>
-            <span className={styles.dateLabel}>
-              {t("time")}
-            </span>
-
+            <span className={styles.dateLabel}>{t("time")}</span>
             <div className={styles.dateInfo}>
               <Clock3 size={18} strokeWidth={1.25} />
-
               <div className={styles.dateText}>
                 <span className={styles.dateValue}>
                   {round.eventTime ?? t("missingValue")}
@@ -478,6 +449,36 @@ function RoundCard({
             <span>{t("viewDetails")}</span>
             <ArrowUpRight size={16} strokeWidth={1.3} />
           </Link>
+
+          {showSubscribe && (
+            <div className={styles.participateWrapper}>
+              {round.closed ? (
+                <button
+                  type="button"
+                  className={`${styles.mainButton} ${styles.mainButtonDisabled}`}
+                  disabled
+                >
+                  <span className={styles.text}>{t("participate")}</span>
+                  <span className={styles.topKey} />
+                  <span className={styles.bottomKey1} />
+                  <span className={styles.bottomKey2} />
+                </button>
+              ) : (
+                <Link href={participateUrl} className={styles.mainButton}>
+                  <span className={styles.text}>{t("participate")}</span>
+                  <span className={styles.topKey} />
+                  <span className={styles.bottomKey1} />
+                  <span className={styles.bottomKey2} />
+                </Link>
+              )}
+
+              {round.closed && (
+                <span className={styles.closedMessage}>
+                  {t("registrationClosed")}
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </article>

@@ -57,6 +57,43 @@ function formatDate(
   }).format(parsedDate);
 }
 
+function getTodayDateOnly(): string {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function getDateOnly(value: string | null): string | null {
+  if (!value) return null;
+
+  const match = value
+    .trim()
+    .match(/^(\d{4})-(\d{2})-(\d{2})(?:$|[T\s])/);
+
+  if (!match) return null;
+
+  const [, year, month, day] = match;
+
+  const parsed = new Date(
+    Number(year),
+    Number(month) - 1,
+    Number(day)
+  );
+
+  if (
+    parsed.getFullYear() !== Number(year) ||
+    parsed.getMonth() !== Number(month) - 1 ||
+    parsed.getDate() !== Number(day)
+  ) {
+    return null;
+  }
+
+  return `${year}-${month}-${day}`;
+}
+
 export default function EventDetailsPage({
   eventId,
   type,
@@ -121,15 +158,21 @@ export default function EventDetailsPage({
   const dateFrom = formatDate(event?.dateFrom ?? null, locale);
   const dateTo = formatDate(event?.dateTo ?? null, locale);
 
+  // Show registration only when the start date is in the future.
+  // If the date is missing or invalid, keep the button hidden.
+  const eventStartDate = getDateOnly(event?.dateFrom ?? null);
+
+  const showParticipateButton =
+    eventStartDate !== null &&
+    eventStartDate > getTodayDateOnly();
+
   const backUrl =
     type === "workshop" ? "/events/workshops" : "/events/rounds";
-
 
   const participateUrl =
     type === "workshop"
       ? `/events/workshops/participate/?id=${encodeURIComponent(eventId)}`
       : `/events/rounds/participate/?id=${encodeURIComponent(eventId)}`;
-
 
   const shareLabel =
     type === "workshop" ? t("shareWorkshop") : t("shareTour");
@@ -638,20 +681,44 @@ export default function EventDetailsPage({
 
             {/* PARTICIPATE */}
 
-            <div className={styles.actions}>
-              <Link
-                href={participateUrl}
-                className={styles.mainButton}
-              >
-                <span className={styles.text}>
-                  {t("participate")}
-                </span>
+            {showParticipateButton && (
+              <div className={styles.actions}>
+                {event.closed ? (
+                  <button
+                    type="button"
+                    className={`${styles.mainButton} ${styles.mainButtonDisabled}`}
+                    disabled
+                  >
+                    <span className={styles.text}>
+                      {t("participate")}
+                    </span>
 
-                <span className={styles.topKey} />
-                <span className={styles.bottomKey1} />
-                <span className={styles.bottomKey2} />
-              </Link>
-            </div>
+                    <span className={styles.topKey} />
+                    <span className={styles.bottomKey1} />
+                    <span className={styles.bottomKey2} />
+                  </button>
+                ) : (
+                  <Link
+                    href={participateUrl}
+                    className={styles.mainButton}
+                  >
+                    <span className={styles.text}>
+                      {t("participate")}
+                    </span>
+
+                    <span className={styles.topKey} />
+                    <span className={styles.bottomKey1} />
+                    <span className={styles.bottomKey2} />
+                  </Link>
+                )}
+
+                {event.closed && (
+                  <span className={styles.closedMessage}>
+                    {t("registrationClosed")}
+                  </span>
+                )}
+              </div>
+            )}
 
             {/* SHARE */}
 

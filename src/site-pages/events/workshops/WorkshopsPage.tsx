@@ -3,11 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import {
-  CalendarDays,
-  Search,
-  ArrowUpRight,
-} from "lucide-react";
+import { CalendarDays, Search, ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import {
@@ -19,11 +15,48 @@ import { BASE_URL } from "@/services/api";
 import styles from "../EventsPage.module.css";
 
 function getImageUrl(image: string): string {
-  if (/^https?:\/\//i.test(image)) {
-    return image;
-  }
+  if (/^https?:\/\//i.test(image)) return image;
 
   return `${BASE_URL.replace(/\/+$/, "")}/${image.replace(/^\/+/, "")}`;
+}
+
+function getDateOnly(value: string | null): string | null {
+  if (!value) return null;
+
+  const match = value.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:$|[T\s])/);
+  if (!match) return null;
+
+  const [, year, month, day] = match;
+  const parsed = new Date(
+    Number(year),
+    Number(month) - 1,
+    Number(day),
+  );
+
+  if (
+    parsed.getFullYear() !== Number(year) ||
+    parsed.getMonth() !== Number(month) - 1 ||
+    parsed.getDate() !== Number(day)
+  ) {
+    return null;
+  }
+
+  return `${year}-${month}-${day}`;
+}
+
+function canSubscribe(dateFrom: string | null): boolean {
+  const eventDate = getDateOnly(dateFrom);
+
+  if (!eventDate) return false;
+
+  const today = new Date();
+  const todayDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
+  ].join("-");
+
+  return eventDate > todayDate;
 }
 
 const initialPagination: EventsPagination = {
@@ -39,6 +72,14 @@ export default function WorkshopsPage() {
   const locale = useLocale();
   const t = useTranslations("events.workshops");
 
+  const formatPageNumber = (page: number) => {
+    if (locale !== "ar") return String(page);
+
+    return String(page).replace(/[0-9]/g, (digit) =>
+      "٠١٢٣٤٥٦٧٨٩"[Number(digit)]
+    );
+  };
+
   const [workshops, setWorkshops] = useState<EventItem[]>([]);
   const [pagination, setPagination] =
     useState<EventsPagination>(initialPagination);
@@ -49,6 +90,17 @@ export default function WorkshopsPage() {
   const [search, setSearch] = useState("");
   const [submittedSearch, setSubmittedSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+
+  const sortedWorkshops = [...workshops].sort((a, b) => {
+    const dateA = getDateOnly(a.dateFrom);
+    const dateB = getDateOnly(b.dateFrom);
+
+    if (!dateA && !dateB) return 0;
+    if (!dateA) return 1;
+    if (!dateB) return -1;
+
+    return dateB.localeCompare(dateA);
+  });
 
   useEffect(() => {
     let isMounted = true;
@@ -78,9 +130,7 @@ export default function WorkshopsPage() {
           setApiError(true);
         }
       } finally {
-        if (isMounted) {
-          setIsLoading(false);
-        }
+        if (isMounted) setIsLoading(false);
       }
     }
 
@@ -90,10 +140,6 @@ export default function WorkshopsPage() {
       isMounted = false;
     };
   }, [locale, currentPage, submittedSearch]);
-
-  // Upcoming classification is not provided by the current API.
-  const upcomingWorkshops: EventItem[] = [];
-  const currentWorkshops = workshops;
 
   const handleSearch = () => {
     setCurrentPage(1);
@@ -110,15 +156,11 @@ export default function WorkshopsPage() {
 
     setCurrentPage(page);
 
-    const section = document.querySelector(
-      `.${styles.eventsSection}`,
-    );
+    const section = document.querySelector(`.${styles.eventsSection}`);
 
     if (section) {
       const top =
-        window.scrollY +
-        section.getBoundingClientRect().top -
-        40;
+        window.scrollY + section.getBoundingClientRect().top - 40;
 
       window.scrollTo({
         top,
@@ -127,9 +169,20 @@ export default function WorkshopsPage() {
     }
   };
 
+  const totalPages = Math.max(1, pagination.last_page);
+
+  const startPage = Math.min(
+    currentPage,
+    Math.max(1, totalPages - 3)
+  );
+
+  const visiblePages = Array.from(
+    { length: Math.min(4, totalPages) },
+    (_, index) => startPage + index
+  );
+
   return (
     <main className={styles.page}>
-      {/* PAGE HEADER */}
       <section className={styles.pageHeader}>
         <div className={styles.headerPattern} />
 
@@ -151,9 +204,7 @@ export default function WorkshopsPage() {
         </div>
       </section>
 
-      {/* WORKSHOPS */}
       <section className={styles.eventsSection}>
-        {/* SEARCH */}
         <div className={styles.filters}>
           <div className={styles.filterField}>
             <Search
@@ -167,9 +218,7 @@ export default function WorkshopsPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  handleSearch();
-                }
+                if (event.key === "Enter") handleSearch();
               }}
               placeholder={t("searchPlaceholder")}
               aria-label={t("searchPlaceholder")}
@@ -182,170 +231,101 @@ export default function WorkshopsPage() {
             onClick={handleSearch}
           >
             <span>{t("search")}</span>
-
             <span className={styles.searchButtonIcon}>
               <Search size={16} strokeWidth={1.5} />
             </span>
           </button>
         </div>
 
-        {/* UPCOMING */}
-        <section className={styles.eventsGroup}>
-          <div
-            className={styles.sectionHeading}
-            dir={locale === "ar" ? "rtl" : "ltr"}
-          >
-            <span>
-              {locale === "ar" ? t("sectionTitle") : t("upcoming")}
-            </span>
-
-            <h2>
-              {locale === "ar" ? t("upcoming") : t("sectionTitle")}
-            </h2>
+        {/* ALL WORKSHOPS */}
+        {isLoading ? (
+          <WorkshopSkeleton />
+        ) : apiError ? (
+          <div className={styles.emptyState} role="alert">
+            <div className={styles.emptyStateIcon}>
+              <Search size={22} strokeWidth={1.2} />
+            </div>
+            <span>{t("errorEyebrow")}</span>
+            <p className={styles.stateTitle}>{t("errorTitle")}</p>
+            <p>{t("errorDescription")}</p>
           </div>
-
-          {isLoading ? (
-            <WorkshopSkeleton />
-          ) : upcomingWorkshops.length > 0 ? (
-            <div className={styles.eventsGrid}>
-              {upcomingWorkshops.map((workshop) => (
-                <WorkshopCard
-                  key={workshop.id}
-                  workshop={workshop}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className={styles.emptyState}>
-              <div className={styles.emptyStateIcon}>
-                <Search size={22} strokeWidth={1.2} />
-              </div>
-
-              <span>{t("noUpcomingTitle")}</span>
-              <p>{t("noUpcomingDescription")}</p>
-            </div>
-          )}
-        </section>
-
-        {/* CURRENT */}
-        <section className={styles.eventsGroup}>
-          <div
-            className={styles.sectionHeading}
-            dir={locale === "ar" ? "rtl" : "ltr"}
-          >
-            <span>
-              {locale === "ar" ? t("sectionTitle") : t("current")}
-            </span>
-
-            <h2>
-              {locale === "ar" ? t("current") : t("sectionTitle")}
-            </h2>
+        ) : sortedWorkshops.length > 0 ? (
+          <div className={styles.eventsGrid}>
+            {sortedWorkshops.map((workshop) => (
+              <WorkshopCard
+                key={workshop.id}
+                workshop={workshop}
+                showSubscribe={canSubscribe(workshop.dateFrom)}
+              />
+            ))}
           </div>
-
-          {isLoading ? (
-            <WorkshopSkeleton />
-          ) : apiError ? (
-            <div className={styles.emptyState} role="alert">
-              <div className={styles.emptyStateIcon}>
-                <Search size={22} strokeWidth={1.2} />
-              </div>
-
-              <span>{t("errorEyebrow")}</span>
-              <p className={styles.stateTitle}>{t("errorTitle")}</p>
-              <p>{t("errorDescription")}</p>
+        ) : (
+          <div className={styles.emptyState}>
+            <div className={styles.emptyStateIcon}>
+              <Search size={22} strokeWidth={1.2} />
             </div>
-          ) : currentWorkshops.length > 0 ? (
-            <div className={styles.eventsGrid}>
-              {currentWorkshops.map((workshop) => (
-                <WorkshopCard
-                  key={workshop.id}
-                  workshop={workshop}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className={styles.emptyState}>
-              <div className={styles.emptyStateIcon}>
-                <Search size={22} strokeWidth={1.2} />
-              </div>
-
-              <span>
-                {submittedSearch
-                  ? t("noResultsTitle")
-                  : t("emptyEyebrow")}
-              </span>
-
-              <p>
-                {submittedSearch
-                  ? t("noResultsDescription")
-                  : t("emptyTitle")}
-              </p>
-
-              {!submittedSearch && (
-                <p>{t("emptyDescription")}</p>
-              )}
-            </div>
-          )}
-        </section>
+            <span>
+              {submittedSearch
+                ? t("noResultsTitle")
+                : t("emptyEyebrow")}
+            </span>
+            <p>
+              {submittedSearch
+                ? t("noResultsDescription")
+                : t("emptyTitle")}
+            </p>
+            {!submittedSearch && <p>{t("emptyDescription")}</p>}
+          </div>
+        )}
 
         {/* API PAGINATION */}
-        {!isLoading &&
-          !apiError &&
-          pagination.total > 0 && (
-            <div className={styles.pagination}>
-              <button
-                type="button"
-                className={styles.paginationArrow}
-                onClick={() => goToPage(pagination.current_page - 1)}
-                disabled={pagination.current_page <= 1}
-                aria-label={t("previousPage")}
-              >
-                ←
-              </button>
+        {!isLoading && !apiError && pagination.total > 0 && (
+          <div
+            className={styles.pagination}
+            dir={locale === "ar" ? "rtl" : "ltr"}
+          >
+            <button
+              type="button"
+              className={styles.paginationArrow}
+              onClick={() => goToPage(pagination.current_page - 1)}
+              disabled={pagination.current_page <= 1}
+              aria-label={t("previousPage")}
+            >
+              {locale === "ar" ? "→" : "←"}
+            </button>
 
-              <div className={styles.paginationPages}>
-                {Array.from(
-                  { length: pagination.last_page },
-                  (_, index) => {
-                    const page = index + 1;
-
-                    return (
-                      <button
-                        key={page}
-                        type="button"
-                        className={`${styles.paginationPage} ${
-                          pagination.current_page === page
-                            ? styles.paginationPageActive
-                            : ""
-                        }`}
-                        onClick={() => goToPage(page)}
-                        aria-label={t("goToPage", { page })}
-                        aria-current={
-                          pagination.current_page === page
-                            ? "page"
-                            : undefined
-                        }
-                      >
-                        {String(page).padStart(2, "0")}
-                      </button>
-                    );
-                  },
-                )}
-              </div>
-
-              <button
-                type="button"
-                className={styles.paginationArrow}
-                onClick={() => goToPage(pagination.current_page + 1)}
-                disabled={
-                  pagination.current_page >= pagination.last_page
-                }
-                aria-label={t("nextPage")}
-              >
-                →
-              </button>
+            <div className={styles.paginationPages}>
+              {visiblePages.map((page) => (
+                <button
+                  key={page}
+                  type="button"
+                  className={`${styles.paginationPage} ${
+                    pagination.current_page === page
+                      ? styles.paginationPageActive
+                      : ""
+                  }`}
+                  onClick={() => goToPage(page)}
+                  aria-label={t("goToPage", { page })}
+                  aria-current={
+                    pagination.current_page === page ? "page" : undefined
+                  }
+                >
+                  {formatPageNumber(page)}
+                </button>
+              ))}
             </div>
-          )}
+
+            <button
+              type="button"
+              className={styles.paginationArrow}
+              onClick={() => goToPage(pagination.current_page + 1)}
+              disabled={pagination.current_page >= pagination.last_page}
+              aria-label={t("nextPage")}
+            >
+              {locale === "ar" ? "←" : "→"}
+            </button>
+          </div>
+        )}
       </section>
     </main>
   );
@@ -363,18 +343,21 @@ function WorkshopSkeleton() {
             <div className={`${styles.skeleton} ${styles.skeletonTitle}`} />
 
             <div className={styles.skeletonDates}>
-              <div>
-                <div className={`${styles.skeleton} ${styles.skeletonLabel}`} />
-                <div className={`${styles.skeleton} ${styles.skeletonDate}`} />
-              </div>
-
-              <div>
-                <div className={`${styles.skeleton} ${styles.skeletonLabel}`} />
-                <div className={`${styles.skeleton} ${styles.skeletonDate}`} />
-              </div>
+              {[0, 1].map((item) => (
+                <div key={item}>
+                  <div
+                    className={`${styles.skeleton} ${styles.skeletonLabel}`}
+                  />
+                  <div
+                    className={`${styles.skeleton} ${styles.skeletonDate}`}
+                  />
+                </div>
+              ))}
             </div>
 
-            <div className={`${styles.skeleton} ${styles.skeletonButton}`} />
+            <div
+              className={`${styles.skeleton} ${styles.skeletonButton}`}
+            />
           </div>
         </article>
       ))}
@@ -385,8 +368,10 @@ function WorkshopSkeleton() {
 /* WORKSHOP CARD */
 function WorkshopCard({
   workshop,
+  showSubscribe,
 }: {
   workshop: EventItem;
+  showSubscribe: boolean;
 }) {
   const t = useTranslations("events.workshops");
 
@@ -394,6 +379,7 @@ function WorkshopCard({
   const title = workshop.title?.trim() || t("missingValue");
 
   const detailsUrl = `/events/workshops/details/?id=${workshop.id}`;
+  const participateUrl = `/events/workshops/participate/?id=${workshop.id}`;
 
   return (
     <article className={styles.eventCard}>
@@ -429,13 +415,9 @@ function WorkshopCard({
 
         <div className={styles.eventDates}>
           <div className={styles.dateBlock}>
-            <span className={styles.dateLabel}>
-              {t("startDate")}
-            </span>
-
+            <span className={styles.dateLabel}>{t("startDate")}</span>
             <div className={styles.dateInfo}>
               <CalendarDays size={18} strokeWidth={1.25} />
-
               <div className={styles.dateText}>
                 <span className={styles.dateValue}>
                   {workshop.dateFrom ?? t("missingValue")}
@@ -447,13 +429,9 @@ function WorkshopCard({
           <div className={styles.dateDivider} />
 
           <div className={styles.dateBlock}>
-            <span className={styles.dateLabel}>
-              {t("endDate")}
-            </span>
-
+            <span className={styles.dateLabel}>{t("endDate")}</span>
             <div className={styles.dateInfo}>
               <CalendarDays size={18} strokeWidth={1.25} />
-
               <div className={styles.dateText}>
                 <span className={styles.dateValue}>
                   {workshop.dateTo ?? t("missingValue")}
@@ -468,6 +446,36 @@ function WorkshopCard({
             <span>{t("viewDetails")}</span>
             <ArrowUpRight size={16} strokeWidth={1.3} />
           </Link>
+
+          {showSubscribe && (
+            <div className={styles.participateWrapper}>
+              {workshop.closed ? (
+                <button
+                  type="button"
+                  className={`${styles.mainButton} ${styles.mainButtonDisabled}`}
+                  disabled
+                >
+                  <span className={styles.text}>{t("participate")}</span>
+                  <span className={styles.topKey} />
+                  <span className={styles.bottomKey1} />
+                  <span className={styles.bottomKey2} />
+                </button>
+              ) : (
+                <Link href={participateUrl} className={styles.mainButton}>
+                  <span className={styles.text}>{t("participate")}</span>
+                  <span className={styles.topKey} />
+                  <span className={styles.bottomKey1} />
+                  <span className={styles.bottomKey2} />
+                </Link>
+              )}
+
+              {workshop.closed && (
+                <span className={styles.closedMessage}>
+                  {t("registrationClosed")}
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </article>

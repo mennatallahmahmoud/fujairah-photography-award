@@ -1,10 +1,29 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
-import { Check, Clock3, FileText } from "lucide-react";
+import {
+  Award,
+  Check,
+  Clock3,
+  FileText,
+  Medal,
+  Trophy,
+  XCircle,
+} from "lucide-react";
 
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
+
+import {
+  getParticipationStatus,
+  type ParticipationStatusItem,
+} from "@/services/dashboard/participation-status";
+
+import {
+  getAwardProgress,
+  type AwardProgress,
+} from "@/services/dashboard/award-progress";
 
 import styles from "./ParticipationStatusPage.module.css";
 
@@ -23,48 +42,25 @@ type Messages = {
   unavailable: string;
   noParticipations: string;
   results: {
-    pending: string;
-    shortlisted: string;
-    winner: string;
+    firstPlace: string;
+    firstPlaceBestWork: string;
+    secondPlace: string;
+    thirdPlace: string;
     notSelected: string;
   };
 };
 
-type Participation = {
-  id: number;
-  number: string;
-  topic: string;
-  date: string;
-  result: "pending" | "shortlisted" | "winner" | "notSelected" | "";
-};
-
-/*
- * TEMPORARY PREVIEW DATA
- * Replace these values with the API response when the endpoint is ready.
- * currentStage: 1 = first stage, 5 = final stage.
- */
-const PREVIEW_CURRENT_STAGE = 2;
-
-const PREVIEW_PARTICIPATIONS: Participation[] = [
-  {
-    id: 1,
-    number: "FPA-2026-001",
-    topic: "Local",
-    date: "2026-10-12",
-    result: "pending",
-  },
-  {
-    id: 2,
-    number: "FPA-2026-002",
-    topic: "International",
-    date: "2026-10-14",
-    result: "pending",
-  },
-];
+type ParticipationOutcome =
+  | "unavailable"
+  | "notSelected"
+  | "firstPlace"
+  | "firstPlaceBestWork"
+  | "secondPlace"
+  | "thirdPlace";
 
 const STAGE_COUNT = 5;
 
-function formatDate(value: string, locale: Locale): string {
+function formatDate(value: string | null, locale: Locale): string {
   if (!value) return "";
 
   const normalizedValue =
@@ -74,9 +70,7 @@ function formatDate(value: string, locale: Locale): string {
 
   const date = new Date(normalizedValue);
 
-  if (Number.isNaN(date.getTime())) {
-    return value;
-  }
+  if (Number.isNaN(date.getTime())) return value;
 
   return new Intl.DateTimeFormat(
     locale === "ar" ? "ar-EG" : "en-GB",
@@ -88,27 +82,109 @@ function formatDate(value: string, locale: Locale): string {
   ).format(date);
 }
 
-function getResultLabel(
-  result: Participation["result"],
-  messages: Messages,
-): string {
-  if (!result) return messages.unavailable;
-
-  return messages.results[result];
+function isActiveFlag(value: string | null | undefined): boolean {
+  return value?.trim().toLowerCase() === "yes";
 }
 
-function getResultClass(result: Participation["result"]): string {
-  switch (result) {
-    case "winner":
-      return styles.resultWinner;
-    case "shortlisted":
-      return styles.resultShortlisted;
+function getCurrentStage(
+  progress: AwardProgress | null,
+): number | null {
+  if (!progress) return null;
+
+  if (isActiveFlag(progress.winners)) return 5;
+
+  if (isActiveFlag(progress.judging)) return 3;
+
+  if (isActiveFlag(progress.screening)) return 2;
+
+  return 1;
+}
+
+function getParticipationOutcome(
+  item: ParticipationStatusItem,
+): ParticipationOutcome {
+  const isConfirmed = isActiveFlag(item.winnersConfirmed);
+
+  if (!isConfirmed) {
+    return "unavailable";
+  }
+
+  const position = Number(item.porder);
+  const hasBestWork = Boolean(item.winners?.trim());
+
+  if (position === 1) {
+    return hasBestWork ? "firstPlaceBestWork" : "firstPlace";
+  }
+
+  if (position === 2) return "secondPlace";
+  if (position === 3) return "thirdPlace";
+
+  return "notSelected";
+}
+
+function getOutcomeMessage(
+  outcome: ParticipationOutcome,
+  messages: Messages,
+): string {
+  if (outcome === "unavailable") {
+    return messages.unavailable;
+  }
+
+  return messages.results[outcome];
+}
+
+function getOutcomeClass(outcome: ParticipationOutcome): string {
+  switch (outcome) {
+    case "firstPlace":
+    case "firstPlaceBestWork":
+      return styles.resultFirstPlace;
+
+    case "secondPlace":
+      return styles.resultSecondPlace;
+
+    case "thirdPlace":
+      return styles.resultThirdPlace;
+
+    case "unavailable":
     case "notSelected":
-      return styles.resultNotSelected;
-    case "pending":
-      return styles.resultPending;
     default:
-      return styles.resultDefault;
+      return styles.resultNotSelected;
+  }
+}
+
+function getOutcomeCardClass(outcome: ParticipationOutcome): string {
+  switch (outcome) {
+    case "firstPlace":
+    case "firstPlaceBestWork":
+      return styles.participationCardFirstPlace;
+
+    case "secondPlace":
+      return styles.participationCardSecondPlace;
+
+    case "thirdPlace":
+      return styles.participationCardThirdPlace;
+
+    default:
+      return "";
+  }
+}
+
+function OutcomeIcon({ outcome }: { outcome: ParticipationOutcome }) {
+  switch (outcome) {
+    case "firstPlace":
+    case "firstPlaceBestWork":
+      return <Trophy size={16} strokeWidth={2.2} aria-hidden="true" />;
+
+    case "secondPlace":
+      return <Medal size={15} strokeWidth={2.2} aria-hidden="true" />;
+
+    case "thirdPlace":
+      return <Award size={15} strokeWidth={2.2} aria-hidden="true" />;
+
+    case "unavailable":
+    case "notSelected":
+    default:
+      return <XCircle size={14} strokeWidth={2} aria-hidden="true" />;
   }
 }
 
@@ -122,11 +198,88 @@ export default function ParticipationStatusPage() {
       : enMessages.dashboard.participationStatus
   ) as Messages;
 
-  // Temporary values until the API is provided.
-  const currentStage = Math.min(
-    STAGE_COUNT,
-    Math.max(1, PREVIEW_CURRENT_STAGE),
-  );
+  // Individual participation data for the table.
+  const [participations, setParticipations] = useState<
+    ParticipationStatusItem[]
+  >([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  // General competition progress for the top progress bar.
+  const [awardProgress, setAwardProgress] =
+    useState<AwardProgress | null>(null);
+  const [progressLoading, setProgressLoading] = useState(true);
+  const [progressError, setProgressError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadAwardProgress() {
+      setProgressLoading(true);
+      setProgressError(false);
+
+      try {
+        const data = await getAwardProgress();
+
+        if (active) {
+          setAwardProgress(data);
+        }
+      } catch (err) {
+        console.error("Failed to load award progress:", err);
+
+        if (active) {
+          setAwardProgress(null);
+          setProgressError(true);
+        }
+      } finally {
+        if (active) {
+          setProgressLoading(false);
+        }
+      }
+    }
+
+    loadAwardProgress();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadParticipations() {
+      setLoading(true);
+      setError(false);
+
+      try {
+        const data = await getParticipationStatus(locale);
+
+        if (active) {
+          setParticipations(data);
+        }
+      } catch (err) {
+        console.error("Failed to load participation status:", err);
+
+        if (active) {
+          setError(true);
+          setParticipations([]);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadParticipations();
+
+    return () => {
+      active = false;
+    };
+  }, [locale]);
+
+  const currentStage = getCurrentStage(awardProgress);
 
   return (
     <main
@@ -137,16 +290,18 @@ export default function ParticipationStatusPage() {
         <header className={styles.pageHeader}>
           <div>
             <h1 className={styles.title}>{messages.title}</h1>
+
             <p className={styles.description}>
               {messages.description}
             </p>
           </div>
         </header>
 
-        {/* SUBSCRIPTION PROGRESS */}
+        {/* GENERAL COMPETITION PROGRESS */}
         <section
           className={styles.progressCard}
           aria-labelledby="subscription-progress-title"
+          aria-busy={progressLoading}
         >
           <h2
             id="subscription-progress-title"
@@ -155,12 +310,30 @@ export default function ParticipationStatusPage() {
             {messages.progressTitle}
           </h2>
 
+          {progressError && (
+            <p className={styles.description} role="alert">
+              {messages.unavailable}
+            </p>
+          )}
+
           <div className={styles.progressTrack}>
             {messages.stages.map((stage, index) => {
               const stageNumber = index + 1;
-              const isCompleted = stageNumber < currentStage;
-              const isCurrent = stageNumber === currentStage;
-              const isReached = stageNumber <= currentStage;
+
+              const hasProgress =
+                !progressLoading &&
+                !progressError &&
+                currentStage !== null;
+
+              const isCurrent =
+                hasProgress && stageNumber === currentStage;
+
+              const isCompleted =
+                hasProgress &&
+                currentStage !== null &&
+                stageNumber < currentStage;
+
+              const isReached = isCompleted || isCurrent;
 
               return (
                 <div
@@ -177,7 +350,7 @@ export default function ParticipationStatusPage() {
                       .filter(Boolean)
                       .join(" ")}
                   >
-                    {isCompleted ? (
+                    {isCompleted || isCurrent ? (
                       <Check size={16} strokeWidth={2.5} />
                     ) : (
                       <span>{stageNumber}</span>
@@ -200,24 +373,37 @@ export default function ParticipationStatusPage() {
             })}
 
             <div className={styles.progressLines} aria-hidden="true">
-              {Array.from({ length: STAGE_COUNT - 1 }, (_, index) => (
-                <span
-                  key={index}
-                  className={[
-                    styles.progressLine,
-                    index + 1 < currentStage
-                      ? styles.progressLineCompleted
-                      : "",
-                  ]
-                    .filter(Boolean)
-                    .join(" ")}
-                />
-              ))}
+              {Array.from(
+                { length: STAGE_COUNT - 1 },
+                (_, index) => {
+                  const nextStageNumber = index + 2;
+
+                  const completed =
+                    !progressLoading &&
+                    !progressError &&
+                    currentStage !== null &&
+                    nextStageNumber <= currentStage;
+
+                  return (
+                    <span
+                      key={index}
+                      className={[
+                        styles.progressLine,
+                        completed
+                          ? styles.progressLineCompleted
+                          : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
+                    />
+                  );
+                },
+              )}
             </div>
           </div>
         </section>
 
-        {/* PARTICIPATION DETAILS */}
+        {/* USER'S INDIVIDUAL PARTICIPATIONS */}
         <section
           className={styles.participationsSection}
           aria-labelledby="participations-title"
@@ -231,83 +417,110 @@ export default function ParticipationStatusPage() {
             </h2>
 
             <span className={styles.count}>
-              {PREVIEW_PARTICIPATIONS.length}
+              {participations.length}
             </span>
           </div>
 
-          {PREVIEW_PARTICIPATIONS.length === 0 ? (
+          {loading ? (
+            <div className={styles.emptyState} aria-live="polite">
+              <Clock3 size={23} />
+              <p>{messages.unavailable}</p>
+            </div>
+          ) : error ? (
+            <div className={styles.emptyState} role="alert">
+              <FileText size={23} />
+              <p>{messages.unavailable}</p>
+            </div>
+          ) : participations.length === 0 ? (
             <div className={styles.emptyState}>
               <div className={styles.stateIcon}>
                 <FileText size={23} />
               </div>
+
               <p>{messages.noParticipations}</p>
             </div>
           ) : (
             <div className={styles.participationsList}>
-              {PREVIEW_PARTICIPATIONS.map((item, index) => (
-                <article
-                  key={item.id}
-                  className={styles.participationCard}
-                >
-                  <div className={styles.participationHeader}>
-                    <span className={styles.participationIndex}>
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+              {participations.map((item, index) => {
+                const outcome = getParticipationOutcome(item);
+                const outcomeClass = getOutcomeClass(outcome);
+                const cardOutcomeClass = getOutcomeCardClass(outcome);
+                const resultMessage = getOutcomeMessage(outcome, messages);
 
-                    <span className={styles.participationCode}>
-                      {item.number || messages.unavailable}
-                    </span>
-                  </div>
-
-                  <div className={styles.detailsTable}>
-                    <div className={styles.detailRow}>
-                      <span className={styles.detailLabel}>
-                        {messages.participationNumber}
+                return (
+                  <article
+                    key={item.id}
+                    className={[
+                      styles.participationCard,
+                      cardOutcomeClass,
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  >
+                    <div className={styles.participationHeader}>
+                      <span className={styles.participationIndex}>
+                        {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className={styles.detailValue}>
-                        {item.number || messages.unavailable}
+
+                      <span className={styles.participationCode}>
+                        {item.code || messages.unavailable}
                       </span>
                     </div>
 
-                    <div className={styles.detailRow}>
-                      <span className={styles.detailLabel}>
-                        {messages.topic}
-                      </span>
-                      <span className={styles.detailValue}>
-                        {item.topic || messages.unavailable}
-                      </span>
-                    </div>
+                    <div className={styles.detailsTable}>
+                      <div className={styles.detailRow}>
+                        <span className={styles.detailLabel}>
+                          {messages.participationNumber}
+                        </span>
 
-                    <div className={styles.detailRow}>
-                      <span className={styles.detailLabel}>
-                        {messages.date}
-                      </span>
-                      <span className={styles.detailValue}>
-                        {formatDate(item.date, locale) ||
-                          messages.unavailable}
-                      </span>
-                    </div>
+                        <span className={styles.detailValue}>
+                          {item.code || messages.unavailable}
+                        </span>
+                      </div>
 
-                    <div className={styles.detailRow}>
-                      <span className={styles.detailLabel}>
-                        {messages.result}
-                      </span>
+                      <div className={styles.detailRow}>
+                        <span className={styles.detailLabel}>
+                          {messages.topic}
+                        </span>
 
-                      <span
-                        className={[
-                          styles.resultBadge,
-                          getResultClass(item.result),
-                        ].join(" ")}
-                      >
-                        {item.result === "pending" && (
-                          <Clock3 size={14} aria-hidden="true" />
-                        )}
-                        {getResultLabel(item.result, messages)}
-                      </span>
+                        <span className={styles.detailValue}>
+                          {item.topic?.name || messages.unavailable}
+                        </span>
+                      </div>
+
+                      <div className={styles.detailRow}>
+                        <span className={styles.detailLabel}>
+                          {messages.date}
+                        </span>
+
+                        <span className={styles.detailValue}>
+                          {formatDate(item.submittedAt, locale) ||
+                            messages.unavailable}
+                        </span>
+                      </div>
+
+                      <div className={styles.detailRow}>
+                        <span className={styles.detailLabel}>
+                          {messages.result}
+                        </span>
+
+                        <span
+                          className={[
+                            styles.resultBadge,
+                            outcomeClass,
+                          ]
+                            .filter(Boolean)
+                            .join(" ")}
+                        >
+                          <OutcomeIcon outcome={outcome} />
+
+                          <span>{resultMessage}</span>
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           )}
         </section>

@@ -509,7 +509,7 @@ export default function AwardHero() {
         data-page-layer="background"
       >
         <Image
-          src="/Menna/fujairah-photography-award/images/1717512964.jpg"
+          src="/images/hero-bg.jpg"
           alt=""
           fill
           priority
@@ -519,7 +519,7 @@ export default function AwardHero() {
 
         <div className={styles.staticOverlay}>
           <Image
-            src="/Menna/fujairah-photography-award/images/fpa-opening-card.svg"
+            src="/images/fpa-opening-card.svg"
             alt={t.awardAlt}
             width={200}
             height={100}

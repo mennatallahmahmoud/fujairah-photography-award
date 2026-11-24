@@ -1,6 +1,4 @@
-/* =========================================================
-   AWARD CATEGORIES PAGE
-   ========================================================= */
+
 
 /* =========================================================
    AWARD TIMELINE PAGE
@@ -506,7 +504,7 @@
   max-width: 420px;
   margin: 0;
   color: #19154f;
-  font-size: clamp(30px, 3vw, 43px);
+  font-size: clamp(24px, 2.4vw, 37px);
   font-weight: 400;
   letter-spacing: -0.05em;
   line-height: 1.02;
@@ -518,6 +516,25 @@
   color: rgba(25, 21, 79, 0.57);
   font-size: 14px;
   font-weight: 400;
+}
+
+/* =========================================================
+   CATEGORY DESCRIPTION
+========================================================= */
+
+.categoryDescription {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: 18px;
+  color: rgba(25, 21, 79, 0.57);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.categoryDescription p {
+  margin: 0;
 }
 
 /* =========================================================
@@ -564,6 +581,127 @@
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
+}
+
+/* =========================================================
+   CATEGORY URL
+========================================================= */
+
+.categoryUrl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 20px;
+  padding: 13px 16px;
+  border: 1px solid rgba(25, 21, 79, 0.15);
+  border-radius: 8px;
+  color: #19154f;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.categoryUrl span:last-child {
+  color: #ee6c4d;
+  font-size: 17px;
+}
+
+[dir="rtl"] .categoryUrl span:last-child {
+  transform: scaleX(-1);
+}
+
+.categoryUrl:hover {
+  border-color: #ee6c4d;
+  background: #fff;
+}
+
+/* =========================================================
+   DETAILS BUTTON
+========================================================= */
+
+.detailsLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 18px 20px;
+
+  overflow: hidden;
+
+  border-radius: 3px;
+
+  background: transparent;
+  color: #19154f;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+
+  text-decoration: none;
+
+  transition:
+    color 0.4s ease,
+    border-color 0.4s ease,
+    background 0.4s ease;
+}
+
+.detailsLink span {
+  position: relative;
+  z-index: 1;
+}
+
+.detailsLink span:last-child {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+
+  border: 1px solid rgba(238, 108, 77, 0.5);
+  border-radius: 50%;
+
+  color: #ee6c4d;
+  font-size: 18px;
+
+  transition:
+    color 0.35s ease,
+    background 0.35s ease,
+    transform 0.35s ease;
+}
+
+[dir="rtl"] .detailsLink span:last-child {
+  transform: scaleX(-1);
+}
+
+.detailsLink:hover {
+  border-color: #19154f;
+  color: #ee6c4d;
+}
+
+.detailsLink:hover::before {
+  transform: translateX(0);
+}
+
+.detailsLink:hover span:last-child {
+  background: #ee6c4d;
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+[dir="rtl"] .detailsLink:hover span:last-child {
+  transform: rotate(-45deg) scaleX(-1);
+}
+
+[dir="rtl"] .detailsLink::before {
+  transform: translateX(101%);
+}
+
+[dir="rtl"] .detailsLink:hover::before {
+  transform: translateX(0);
 }
 
 /* =========================================================

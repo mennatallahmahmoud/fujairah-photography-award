@@ -24,6 +24,14 @@ export default function PhotoAlbumsPage() {
       ? arMessages.photoAlbums
       : enMessages.photoAlbums;
 
+  const formatPageNumber = (page: number) => {
+    if (locale !== "ar") return String(page);
+
+    return String(page).replace(/[0-9]/g, (digit) =>
+      "٠١٢٣٤٥٦٧٨٩"[Number(digit)]
+    );
+  };
+
   const [albums, setAlbums] = useState<GalleryAlbum[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -60,7 +68,7 @@ export default function PhotoAlbumsPage() {
 
         console.error("Failed to load photo albums:", err);
 
-        setError("Unable to load photo albums.");
+        setError(t.loadError);
         setAlbums([]);
         setPagination(null);
       } finally {
@@ -78,6 +86,17 @@ export default function PhotoAlbumsPage() {
   }, [locale, currentPage]);
 
   const totalPages = pagination?.last_page ?? 1;
+
+  const startPage = Math.min(
+    currentPage,
+    Math.max(1, totalPages - 3)
+  );
+
+  const visiblePages = Array.from(
+    { length: Math.min(4, totalPages) },
+    (_, index) => startPage + index
+  );
+
   const perPage = pagination?.per_page ?? albums.length;
 
   const firstAlbumNumber =
@@ -222,10 +241,10 @@ export default function PhotoAlbumsPage() {
           {!isLoading && error && (
             <div className={styles.emptyState}>
               <span className={styles.emptyEyebrow}>
-                PHOTO ARCHIVE
+                {t.photoArchive}
               </span>
 
-              <h2>Something went wrong.</h2>
+              <h2>{t.somethingWentWrong}</h2>
 
               <p>{error}</p>
             </div>
@@ -235,15 +254,12 @@ export default function PhotoAlbumsPage() {
           {!isLoading && !error && albums.length === 0 && (
             <div className={styles.emptyState}>
               <span className={styles.emptyEyebrow}>
-                PHOTO ARCHIVE
+                {t.photoArchive}
               </span>
 
-              <h2>No albums available.</h2>
+              <h2>{t.noAlbumsAvailable}</h2>
 
-              <p>
-                There are currently no photo albums
-                available in the gallery.
-              </p>
+              <p>{t.emptyDescription}</p>
             </div>
           )}
 
@@ -274,11 +290,11 @@ export default function PhotoAlbumsPage() {
 
                       <span className={styles.featuredTopLine} />
 
-                      <span>FEATURED ALBUM</span>
+                      <span>{t.featuredAlbum}</span>
                     </div>
 
                     <div className={styles.featuredView}>
-                      <span>VIEW ALBUM</span>
+                      <span>{t.viewAlbum}</span>
 
                       <span className={styles.featuredArrow}>
                         ↗
@@ -289,17 +305,11 @@ export default function PhotoAlbumsPage() {
                   <div className={styles.featuredInfo}>
                     <div className={styles.albumMeta}>
                       <span>
-                        SEASON {featuredAlbum.SEASON}
+                        {featuredAlbum.SEASON}
                       </span>
 
                       <span className={styles.metaDivider} />
 
-                      <span>
-                        {String(
-                          featuredAlbum.photos_count,
-                        ).padStart(2, "0")}{" "}
-                        PHOTOS
-                      </span>
                     </div>
 
                     <h3>{featuredAlbum.title}</h3>
@@ -341,7 +351,7 @@ export default function PhotoAlbumsPage() {
                           </span>
 
                           <span className={styles.albumView}>
-                            VIEW
+                            {t.view}
                             <span>↗</span>
                           </span>
                         </div>
@@ -349,17 +359,11 @@ export default function PhotoAlbumsPage() {
                         <div className={styles.albumInfo}>
                           <div className={styles.albumMeta}>
                             <span>
-                              SEASON {album.SEASON}
+                              {album.SEASON}
                             </span>
 
                             <span className={styles.metaDivider} />
 
-                            <span>
-                              {String(
-                                album.photos_count,
-                              ).padStart(2, "0")}{" "}
-                              PHOTOS
-                            </span>
                           </div>
 
                           <div className={styles.albumTitleRow}>
@@ -389,16 +393,13 @@ export default function PhotoAlbumsPage() {
                     onClick={() =>
                       goToPage(currentPage - 1)
                     }
-                    aria-label="Previous page"
+                    aria-label={t.previousPage}
                   >
-                    ←
+                    {locale === "ar" ? "→" : "←"}
                   </button>
 
                   <div className={styles.paginationPages}>
-                    {Array.from(
-                      { length: totalPages },
-                      (_, index) => index + 1,
-                    ).map((page) => (
+                    {visiblePages.map((page) => (
                       <button
                         key={page}
                         type="button"
@@ -410,13 +411,14 @@ export default function PhotoAlbumsPage() {
                         onClick={() => goToPage(page)}
                         disabled={isLoading}
                         aria-current={
-                          page === pagination.current_page
-                            ? "page"
-                            : undefined
+                          page === pagination.current_page ? "page" : undefined
                         }
-                        aria-label={`Go to page ${page}`}
+                        aria-label={t.goToPage.replace(
+                          "{page}",
+                          String(page)
+                        )}
                       >
-                        {String(page).padStart(2, "0")}
+                        {formatPageNumber(page)}
                       </button>
                     ))}
                   </div>
@@ -431,9 +433,9 @@ export default function PhotoAlbumsPage() {
                     onClick={() =>
                       goToPage(currentPage + 1)
                     }
-                    aria-label="Next page"
+                    aria-label={t.nextPage}
                   >
-                    →
+                    {locale === "ar" ? "←" : "→"}
                   </button>
                 </div>
               )}

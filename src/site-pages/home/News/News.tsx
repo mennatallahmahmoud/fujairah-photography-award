@@ -1,23 +1,23 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
 
 import styles from "./News.module.css";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { getNews, type NewsItem } from "@/services/site/news";
+import { BASE_URL } from "@/services/api";
 
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 
-
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 type Messages = {
-  backgroundText: string,
+  backgroundText: string;
   eyebrow: string;
   title: string;
   viewAll: string;
@@ -56,16 +56,22 @@ function NewsCard({
   index,
   messages,
   dir,
+  cardRef,
 }: {
   item: NewsItem;
   index: number;
   messages: Messages;
   dir: "ltr" | "rtl";
+  cardRef: (element: HTMLElement | null) => void;
 }) {
   const detailsHref = `/media/news/details/?id=${item.id}`;
 
   return (
-    <article className={styles.newsCard} dir={dir}>
+    <article
+      ref={cardRef}
+      className={styles.newsCard}
+      dir={dir}
+    >
       <Link
         href={detailsHref}
         className={styles.cardLink}
@@ -86,17 +92,20 @@ function NewsCard({
 
           <div className={styles.imageOverlay} />
 
-            <span className={styles.imageIndex}>
+          <span className={styles.imageIndex}>
             {String(index + 1).padStart(2, "0")}
-            </span>
+          </span>
 
-            <span className={styles.imageArrow} aria-hidden="true">
-                {dir === "rtl" ? (
-                    <ArrowUpRight className={styles.rtlDiagonalArrow} size={18} />
-                ) : (
-                    <ArrowUpRight size={18} />
-                )}
-            </span>
+          <span className={styles.imageArrow} aria-hidden="true">
+            {dir === "rtl" ? (
+              <ArrowUpRight
+                className={styles.rtlDiagonalArrow}
+                size={18}
+              />
+            ) : (
+              <ArrowUpRight size={18} />
+            )}
+          </span>
         </div>
 
         <div className={styles.cardContent}>
@@ -114,7 +123,7 @@ function NewsCard({
             <h3 className={styles.cardTitle}>{item.title}</h3>
 
             <span className={styles.titleArrow} aria-hidden="true">
-                <ArrowRight size={18} />
+              <ArrowRight size={18} />
             </span>
           </div>
         </div>
@@ -137,6 +146,10 @@ export default function NewsSection() {
   const [error, setError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
 
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const cardRefs = useRef<HTMLElement[]>([]);
+
+  // Fetch homepage news.
   useEffect(() => {
     let cancelled = false;
 
@@ -145,7 +158,20 @@ export default function NewsSection() {
       setError(false);
 
       try {
-        const result = await getNews(currentLocale, 1);
+        
+        const response = await fetch(
+          `${BASE_URL}/api/v1/news?page=1&home=1${currentLocale === "en" ? "&lang=en" : ""}`,
+          {
+            cache: "no-store",
+          },
+        );
+
+        if (!response.ok) {
+          throw new Error(`Failed to fetch homepage news: ${response.status}`);
+        }
+
+        const result = await response.json();
+
 
         if (!cancelled) {
           setNews(
@@ -172,10 +198,75 @@ export default function NewsSection() {
     };
   }, [currentLocale, retryKey]);
 
+  // Animate the three news cards upward when the section enters view.
+  useEffect(() => {
+    if (loading || error || news.length === 0) {
+      return;
+    }
+
+    const section = sectionRef.current;
+    const cards = cardRefs.current.slice(0, news.length).filter(Boolean);
+
+    if (!section || cards.length === 0) {
+      return;
+    }
+
+    gsap.set(cards, {
+      opacity: 0,
+      y: 100,
+    });
+
+    let timeline: gsap.core.Timeline | null = null;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          return;
+        }
+
+        timeline = gsap.timeline();
+
+        cards.forEach((card, index) => {
+          timeline!.to(
+            card,
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+              ease: "power3.out",
+            },
+            index * 0.2,
+          );
+        });
+
+        observer.unobserve(section);
+      },
+      {
+        threshold: 0.15,
+      },
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      timeline?.kill();
+
+      gsap.set(cards, {
+        clearProps: "opacity,transform",
+      });
+    };
+  }, [news, loading, error]);
+
   return (
-    <section className={styles.section} dir={dir}>
+    <section
+      ref={sectionRef}
+      className={styles.section}
+      dir={dir}
+    >
       <div className={styles.backgroundGrid} aria-hidden="true" />
       <div className={styles.backgroundGlow} aria-hidden="true" />
+
       <div className={styles.backgroundText} aria-hidden="true">
         {messages.backgroundText}
       </div>
@@ -195,11 +286,14 @@ export default function NewsSection() {
             <span>{messages.viewAll}</span>
 
             <span className={styles.viewAllArrow} aria-hidden="true">
-            {dir === "rtl" ? (
-                <ArrowRight className={styles.rtlArrow} size={17} />
-            ) : (
+              {dir === "rtl" ? (
+                <ArrowRight
+                  className={styles.rtlArrow}
+                  size={17}
+                />
+              ) : (
                 <ArrowRight size={17} />
-            )}
+              )}
             </span>
           </Link>
         </header>
@@ -234,6 +328,11 @@ export default function NewsSection() {
                   index={index}
                   messages={messages}
                   dir={dir}
+                  cardRef={(element) => {
+                    if (element) {
+                      cardRefs.current[index] = element;
+                    }
+                  }}
                 />
               ))}
             </div>

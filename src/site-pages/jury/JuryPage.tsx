@@ -12,12 +12,12 @@ import arMessages from "@/messages/ar.json";
 import { getJury, type JuryMember } from "@/services/site/jury";
 
 const COUNTRY_FLAGS: Record<string, string> = {
-  "united arab emirates": "/Menna/fujairah-photography-award/images/uae-flag.svg",
-  "الإمارات العربية المتحدة": "/Menna/fujairah-photography-award/images/uae-flag.svg",
-  "الإمارات": "/Menna/fujairah-photography-award/images/uae-flag.svg",
-  australia: "/Menna/fujairah-photography-award/images/australia-flag.svg",
-  "أستراليا": "/Menna/fujairah-photography-award/images/australia-flag.svg",
-  "استراليا": "/Menna/fujairah-photography-award/images/australia-flag.svg",
+  "united arab emirates": "/images/uae-flag.svg",
+  "الإمارات العربية المتحدة": "/images/uae-flag.svg",
+  "الإمارات": "/images/uae-flag.svg",
+  australia: "/images/australia-flag.svg",
+  "أستراليا": "/images/australia-flag.svg",
+  "استراليا": "/images/australia-flag.svg",
 };
 
 function getCountryFlag(nationality: string) {
