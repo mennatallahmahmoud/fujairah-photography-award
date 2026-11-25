@@ -1393,3 +1393,88 @@
     transition: none;
   }
 }
+
+
+
+
+
+
+
+
+
+
+/* COMING SOON */
+.comingSoonSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+  padding: 100px 24px;
+  background: #f8f6f2;
+}
+
+.comingSoonContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 650px;
+  text-align: center;
+}
+
+.comingSoonEyebrow {
+  color: #ee6c4d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+}
+
+.comingSoonIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 28px 0;
+  border: 1px solid rgba(25, 21, 79, 0.15);
+  border-radius: 50%;
+  color: #19154f;
+}
+
+.comingSoonContent h2 {
+  margin: 0;
+  color: #19154f;
+  font-size: clamp(30px, 5vw, 52px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.comingSoonContent p {
+  max-width: 520px;
+  margin: 22px 0 0;
+  color: #8f8d96;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.comingSoonLine {
+  width: 48px;
+  height: 2px;
+  margin-top: 32px;
+  background: #ee6c4d;
+}
+
+@media (max-width: 767px) {
+  .comingSoonSection {
+    min-height: 430px;
+    padding: 75px 22px;
+  }
+
+  .comingSoonIcon {
+    width: 66px;
+    height: 66px;
+  }
+
+  .comingSoonContent p {
+    font-size: 13px;
+  }
+}

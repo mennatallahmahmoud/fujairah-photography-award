@@ -13,7 +13,7 @@ export type SettingsSocial = {
 };
 
 export type SettingsStats = {
-  years: string;
+  seasons: string;
   participants: string;
   countries: string;
   uae_participants: string;

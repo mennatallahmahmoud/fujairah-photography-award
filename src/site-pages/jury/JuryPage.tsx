@@ -14,10 +14,15 @@ import { getJury, type JuryMember } from "@/services/site/jury";
 const COUNTRY_FLAGS: Record<string, string> = {
   "united arab emirates": "/images/uae-flag.svg",
   "الإمارات العربية المتحدة": "/images/uae-flag.svg",
+  "الامارات العربية المتحدة": "/images/uae-flag.svg",
   "الإمارات": "/images/uae-flag.svg",
   australia: "/images/australia-flag.svg",
   "أستراليا": "/images/australia-flag.svg",
   "استراليا": "/images/australia-flag.svg",
+  "مصر": "/images/egy-flag.svg",
+  "جمهورية مصر العربية": "/images/egy-flag.svg",
+  "egypt": "/images/egy-flag.svg",
+  
 };
 
 function getCountryFlag(nationality: string) {
@@ -82,10 +87,10 @@ export default function JuryPage() {
 
         <div className={styles.headerInner}>
           <div className={styles.headerContent}>
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
               <span>{t.eyebrow}</span>
-            </div>
+            </div> */}
 
             <h1>{t.title}</h1>
 
@@ -99,14 +104,14 @@ export default function JuryPage() {
       </section>
 
       {/* INTRO */}
-      <section className={styles.intro}>
+      {/* <section className={styles.intro}>
         <div className={styles.introInner}>
           <div className={styles.sectionHeading}>
             <span>{t.introEyebrow}</span>
             <h2>{t.introTitle}</h2>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* JURY MEMBERS */}
       <section className={styles.jurySection}>

@@ -28,7 +28,6 @@ type TimelineStage = {
   id: number;
   date: string;
   label: string;
-  title: string;
 };
 
 export default function AwardTimeline() {
@@ -181,19 +180,16 @@ export default function AwardTimeline() {
           id: 1,
           date: season.startDate,
           label: t.stages?.[0] ?? "",
-          title: season.name,
         },
         {
           id: 2,
           date: season.endDate,
           label: t.stages?.[1] ?? "",
-          title: season.name,
         },
         {
           id: 3,
           date: season.closeDate,
           label: t.stages?.[2] ?? "",
-          title: season.name,
         },
       ]
     : [];
@@ -265,7 +261,6 @@ export default function AwardTimeline() {
           <div className={styles.itemContent}>
             <div className={styles.skeletonDate} />
             <div className={styles.skeletonLabel} />
-            <div className={styles.skeletonTitle} />
           </div>
         </article>
       ))}
@@ -284,26 +279,32 @@ export default function AwardTimeline() {
       <div className={styles.grid} />
       <div className={styles.glow} />
 
-      <div className={styles.backgroundText} aria-hidden="true">
+      {/* <div className={styles.backgroundText} aria-hidden="true">
         {t.backgroundText}
-      </div>
+      </div> */}
 
       <div
         className={styles.content}
         data-page-layer="content"
       >
         <header className={styles.header}>
-          <div className={styles.eyebrow}>
+          {/* <div className={styles.eyebrow}>
             <span className={styles.eyebrowLine} />
 
             <span className="text-[#ee6c4d]">
               {t.eyebrow}
             </span>
-          </div>
+          </div> */}
 
           <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-white md:text-4xl lg:text-5xl">
             {t.heading}
           </h2>
+
+            {season?.name && (
+              <span className="block mt-3 text-xl font-semibold text-[#ee6c4d] md:text-2xl">
+                {season.name}
+              </span>
+            )}
 
           <p className="mx-auto max-w-sm text-xs leading-6 text-[#ffffff52] md:text-sm md:leading-7">
             {t.description}
@@ -367,8 +368,6 @@ export default function AwardTimeline() {
                   <span className={styles.label}>
                     {item.label}
                   </span>
-
-                  <h3>{item.title}</h3>
                 </div>
               </article>
             ))}

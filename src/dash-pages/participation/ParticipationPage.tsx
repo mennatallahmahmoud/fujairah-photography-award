@@ -623,10 +623,6 @@ export default function ParticipationPage() {
       nextErrors.profile_pic = t.required;
     }
 
-    if (!uploads.dec_file && !existingFiles.dec_file) {
-      nextErrors.dec_file = t.required;
-    }
-
     setErrors(nextErrors);
 
     return Object.keys(nextErrors).length === 0;
@@ -657,7 +653,6 @@ export default function ParticipationPage() {
       pic2: uploads.pic2,
       pic3: uploads.pic3,
       profile_pic: uploads.profile_pic,
-      dec_file: uploads.dec_file,
       declaration: true,
       terms: true,
     };
@@ -1058,7 +1053,7 @@ export default function ParticipationPage() {
               </div>
 
 
-              <div className={styles.declarationCard}>
+              <div className={styles.formNotes}>
                 <div className={styles.checkboxRow}>
                   <input
                     id="declaration"
@@ -1069,53 +1064,32 @@ export default function ParticipationPage() {
                       updateValue("declaration", event.target.checked)
                     }
                     aria-invalid={Boolean(errors.declaration)}
+                    required
                   />
 
                   <label htmlFor="declaration">
                     {t.declarationLabel}
                   </label>
 
-                  <span className={styles.requiredMark}>*</span>
-                </div>
-
-                <p className={styles.declarationDescription}>
-                  {t.declarationDescription}
-                </p>
-
-                {hasTermsFile && (
-                  <div className={styles.termsFileCard}>
-                    <div className={styles.termsFileIcon}>
-                      <FileText size={24} />
-                    </div>
-
-                    <div className={styles.termsFileInfo}>
-                      <strong>{t.termsFileTitle}</strong>
-                      <span>{t.termsFileDescription}</span>
-                    </div>
-
+                  {hasTermsFile && (
                     <a
                       href={formData.termsFile!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={styles.termsFileDownload}
+                      className={styles.termsLink}
                       download
                     >
-                      <Download size={17} />
-                      <span>{t.downloadTermsFile}</span>
+                      {t.declarationFileLink}
                     </a>
-                  </div>
-                )}
+                  )}
+
+                  <span className={styles.requiredMark}>*</span>
+                </div>
 
                 {errors.declaration && (
                   <p className={styles.fieldError}>
                     {errors.declaration}
                   </p>
-                )}
-
-                {renderUpload(
-                  "dec_file",
-                  t.declarationFile,
-                  t.declarationFileHint,
                 )}
               </div>
 

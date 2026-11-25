@@ -335,12 +335,8 @@ export default function Footer() {
       href: "/about",
     },
     {
-      label: t.links.chairmanMessage,
-      href: "/about/chairman-message",
-    },
-    {
-      label: t.links.executiveDirectorMessage,
-      href: "/about/executive-director-message",
+      label: t.links.leadershipMessage,
+      href: "/about/leadership",
     },
     {
       label: t.links.awardTimeline,
@@ -358,10 +354,10 @@ export default function Footer() {
       label: t.links.workshops,
       href: "/events/workshops",
     },
-    {
-      label: t.links.rounds,
-      href: "/events/rounds",
-    },
+    // {
+    //   label: t.links.rounds,
+    //   href: "/events/rounds",
+    // },
     {
       label: t.links.news,
       href: "/media/news",
@@ -420,7 +416,7 @@ export default function Footer() {
                 MAP
             ================================================== */}
 
-            {hasValue(mapMarkup) && (
+            {/* {hasValue(mapMarkup) && (
               <div className={styles.mapCard}>
                 <div className={styles.mapCardHeader}>
                   {t.findUs}
@@ -433,7 +429,86 @@ export default function Footer() {
                   }}
                 />
               </div>
-            )}
+            )} */}
+            <div className={styles.socialSection}>
+              <span className={styles.socialTitle}>
+                {t.followAward}
+              </span>
+
+              <div className={styles.socialLinks}>
+                {isValidUrl(settings.social?.facebook) && (
+                  <Link
+                    href={settings.social.facebook!}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.socialLink}
+                    aria-label="Facebook"
+                  >
+                    <FacebookIcon />
+                  </Link>
+                )}
+
+                {isValidUrl(settings.social?.instagram) && (
+                  <Link
+                    href={settings.social.instagram!}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.socialLink}
+                    aria-label="Instagram"
+                  >
+                    <InstagramIcon />
+                  </Link>
+                )}
+
+                {isValidUrl(settings.social?.twitter) && (
+                  <Link
+                    href={settings.social.twitter!}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.socialLink}
+                    aria-label="X"
+                  >
+                    <TwitterIcon />
+                  </Link>
+                )}
+
+                {/* {isValidUrl(settings.social?.youtube) && (
+                  <Link
+                    href={settings.social.youtube!}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.socialLink}
+                    aria-label="YouTube"
+                  >
+                    <YoutubeIcon />
+                  </Link>
+                )} */}
+
+                {isValidUrl(settings.social?.linkedin) && (
+                  <Link
+                    href={settings.social.linkedin!}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.socialLink}
+                    aria-label="LinkedIn"
+                  >
+                    <LinkedinIcon />
+                  </Link>
+                )}
+
+                {isValidUrl(settings.social?.tiktok) && (
+                  <Link
+                    href={settings.social.tiktok!}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.socialLink}
+                    aria-label="TikTok"
+                  >
+                    <TiktokIcon />
+                  </Link>
+                )}
+              </div>
+            </div>
           </div>
 
           {/* =================================================
@@ -623,7 +698,7 @@ export default function Footer() {
                 </div>
               )}
 
-              {hasValue(settings.fax) && (
+              {/* {hasValue(settings.fax) && (
                 <div className={styles.contactItem}>
                   <span className={styles.contactIcon}>
                     <Phone
@@ -642,14 +717,14 @@ export default function Footer() {
                     </span>
                   </span>
                 </div>
-              )}
+              )} */}
             </div>
 
             {/* =================================================
                 SOCIAL
             ================================================== */}
 
-            <div className={styles.socialSection}>
+            {/* <div className={styles.socialSection}>
               <span className={styles.socialTitle}>
                 {t.followAward}
               </span>
@@ -727,7 +802,7 @@ export default function Footer() {
                   </Link>
                 )}
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* =================================================

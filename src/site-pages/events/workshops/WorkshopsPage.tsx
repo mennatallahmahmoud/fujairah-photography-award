@@ -188,10 +188,10 @@ export default function WorkshopsPage() {
 
         <div className={styles.headerInner}>
           <div className={styles.headerContent}>
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
               <span>{t("eyebrow")}</span>
-            </div>
+            </div> */}
 
             <h1>{t("title")}</h1>
 
@@ -204,7 +204,7 @@ export default function WorkshopsPage() {
         </div>
       </section>
 
-      <section className={styles.eventsSection}>
+      {/* <section className={styles.eventsSection}>
         <div className={styles.filters}>
           <div className={styles.filterField}>
             <Search
@@ -237,7 +237,6 @@ export default function WorkshopsPage() {
           </button>
         </div>
 
-        {/* ALL WORKSHOPS */}
         {isLoading ? (
           <WorkshopSkeleton />
         ) : apiError ? (
@@ -278,7 +277,6 @@ export default function WorkshopsPage() {
           </div>
         )}
 
-        {/* API PAGINATION */}
         {!isLoading && !apiError && pagination.total > 0 && (
           <div
             className={styles.pagination}
@@ -326,7 +324,29 @@ export default function WorkshopsPage() {
             </button>
           </div>
         )}
+      </section> */}
+
+
+      <section className={styles.eventsSection}>
+        <div
+          className={styles.comingSoonSection}
+          dir={locale === "ar" ? "rtl" : "ltr"}
+        >
+          <div className={styles.comingSoonContent}>
+
+            <div className={styles.comingSoonIcon}>
+              <CalendarDays size={30} strokeWidth={1.2} />
+            </div>
+
+            <h2>{t("comingSoon.title")}</h2>
+
+            <p>{t("comingSoon.description")}</p>
+
+            <span className={styles.comingSoonLine} />
+          </div>
+        </div>
       </section>
+
     </main>
   );
 }

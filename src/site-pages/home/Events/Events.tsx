@@ -334,17 +334,17 @@ export default function Events() {
       <div className={styles.grid} aria-hidden="true" />
       <div className={styles.glow} aria-hidden="true" />
 
-      <div className={styles.backgroundText} aria-hidden="true">
+      {/* <div className={styles.backgroundText} aria-hidden="true">
         {messages.backgroundText}
-      </div>
+      </div> */}
 
       <div className={styles.content}>
         <header className={styles.header}>
           <div className={styles.headingGroup}>
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
               <span>{messages.eyebrow}</span>
-            </div>
+            </div> */}
 
             <h2 className={styles.title}>{messages.title}</h2>
 

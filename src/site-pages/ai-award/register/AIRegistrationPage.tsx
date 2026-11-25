@@ -432,15 +432,13 @@ export default function AIRegistrationPage() {
   const [countryCode, setCountryCode] = useState("");
   const [phone, setPhone] = useState("");
   const [gender, setGender] = useState("");
+  const [residenceCountry, setResidenceCountry] = useState("");
 
   const [passport, setPassport] = useState<File | null>(null);
   const [video, setVideo] = useState<File | null>(null);
 
-  const [declarationFile, setDeclarationFile] = useState<File | null>(null);
   const [declarationAccepted, setDeclarationAccepted] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
-
-  const declarationInputRef = useRef<HTMLInputElement>(null);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -477,7 +475,7 @@ export default function AIRegistrationPage() {
       setCountriesLoadError(false);
 
       try {
-        const result = await getCountriesRequest();
+        const result = await getCountriesRequest(lang);
 
         if (!result.ok || !Array.isArray(result.data?.data)) {
           throw new Error("Unable to load countries");
@@ -619,38 +617,6 @@ export default function AIRegistrationPage() {
     clearError(type);
   }
 
-  function handleDeclarationFileChange(
-    event: ChangeEvent<HTMLInputElement>,
-  ) {
-    const file = event.target.files?.[0] ?? null;
-
-    clearError("declarationFile");
-
-    if (!file) return;
-
-    if (file.type !== "application/pdf") {
-      setErrors((current) => ({
-        ...current,
-        declarationFile: aiT.invalidDeclarationFile,
-      }));
-
-      event.target.value = "";
-      return;
-    }
-
-    setDeclarationFile(file);
-  }
-
-  function removeDeclarationFile() {
-    setDeclarationFile(null);
-
-    if (declarationInputRef.current) {
-      declarationInputRef.current.value = "";
-    }
-
-    clearError("declarationFile");
-  }
-
   /* Validation */
 
   function validateForm() {
@@ -678,6 +644,10 @@ export default function AIRegistrationPage() {
       )
     ) {
       nextErrors.nationality = t.nationalityRequired;
+    }
+
+    if (!residenceCountry.trim()) {
+      nextErrors.residenceCountry = aiT.residenceCountryRequired;
     }
 
     if (isLoadingCountries) {
@@ -726,10 +696,6 @@ export default function AIRegistrationPage() {
       nextErrors.declarationAccepted = aiT.declarationRequired;
     }
 
-    if (!declarationFile) {
-      nextErrors.declarationFile = aiT.declarationFileRequired;
-    }
-
     if (!termsAccepted) {
       nextErrors.termsAccepted = aiT.termsRequired;
     }
@@ -757,6 +723,7 @@ export default function AIRegistrationPage() {
     formData.append("dob", dob);
     formData.append("gender", gender);
     formData.append("nat", nationality);
+    formData.append("residence_country", residenceCountry.trim());
     formData.append("phone", phone.trim());
 
     if (passport) {
@@ -765,10 +732,6 @@ export default function AIRegistrationPage() {
 
     if (video) {
       formData.append("video", video);
-    }
-
-    if (declarationFile) {
-      formData.append("ack_file", declarationFile);
     }
 
     setIsSubmitting(true);
@@ -789,16 +752,12 @@ export default function AIRegistrationPage() {
       setCountryCode("");
       setPhone("");
       setGender("");
+      setResidenceCountry("");
       setPassport(null);
       setVideo(null);
       setErrors({});
-      setDeclarationFile(null);
-      setDeclarationAccepted(false);
+      setDeclarationAccepted(false)
       setTermsAccepted(false);
-
-      if (declarationInputRef.current) {
-        declarationInputRef.current.value = "";
-      }
 
       if (passportInputRef.current) {
         passportInputRef.current.value = "";
@@ -966,10 +925,10 @@ export default function AIRegistrationPage() {
 
         <div className={styles.headerInner}>
           <div className={styles.headerContent}>
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
               <span>{aiT.eyebrow}</span>
-            </div>
+            </div> */}
 
             <h1>{aiT.title}</h1>
 
@@ -1110,8 +1069,10 @@ export default function AIRegistrationPage() {
                       </div>
                     </div>
 
+
+                    {/* ROW 2 - Nationality & Residence Country */}
                     <div className={styles.secondRowGrid}>
-                      {/* ROW 2 - Nationality */}
+                      {/* Nationality */}
                       <div className={styles.field}>
                         <label htmlFor="ai-nationality">
                           {t.nationality}
@@ -1145,7 +1106,44 @@ export default function AIRegistrationPage() {
                         )}
                       </div>
 
-                      {/* ROW 2 - Gender */}
+                      {/* Residence Country */}
+                      <div className={styles.field}>
+                        <label htmlFor="ai-residence-country">
+                          {aiT.residenceCountry}
+                          <span className={styles.requiredMark}>*</span>
+                        </label>
+
+                        <div
+                          className={`${styles.inputWrap} ${
+                            errors.residenceCountry ? styles.inputError : ""
+                          }`}
+                        >
+                          <Globe2 className={styles.fieldIcon} size={17} />
+
+                          <input
+                            id="ai-residence-country"
+                            type="text"
+                            value={residenceCountry}
+                            maxLength={100}
+                            placeholder={aiT.residenceCountryPlaceholder}
+                            onChange={(event) => {
+                              setResidenceCountry(event.target.value);
+                              clearError("residenceCountry");
+                            }}
+                          />
+                        </div>
+
+                        {errors.residenceCountry && (
+                          <p className={styles.fieldError}>
+                            {errors.residenceCountry}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* ROW 3 - Gender & Date of Birth */}
+                    <div className={styles.thirdRowGrid}>
+                      {/* Gender */}
                       <fieldset className={styles.genderField}>
                         <legend>
                           {t.gender}
@@ -1182,7 +1180,7 @@ export default function AIRegistrationPage() {
                         )}
                       </fieldset>
 
-                      {/* ROW 2 - Date of Birth */}
+                      {/* Date of Birth */}
                       <div className={styles.field}>
                         <label htmlFor="ai-dob">
                           {aiT.dateOfBirth}
@@ -1213,6 +1211,7 @@ export default function AIRegistrationPage() {
                         )}
                       </div>
                     </div>
+
                   </div>
                 </section>
 
@@ -1250,135 +1249,44 @@ export default function AIRegistrationPage() {
                     </div>
                   </div>
 
-                  <div className={styles.declarationCard}>
-                    <div className={styles.checkboxRow}>
-                      <input
-                        id="declaration"
-                        name="declaration"
-                        type="checkbox"
-                        checked={declarationAccepted}
-                        onChange={(event) => {
-                          setDeclarationAccepted(event.target.checked);
-                          clearError("declarationAccepted");
-                        }}
-                        aria-invalid={Boolean(errors.declarationAccepted)}
-                      />
+                <div className={styles.formNotes}>
+                  <div className={styles.checkboxRow}>
+                    <input
+                      id="declaration"
+                      name="declaration"
+                      type="checkbox"
+                      checked={declarationAccepted}
+                      onChange={(event) => {
+                        setDeclarationAccepted(event.target.checked);
+                        clearError("declarationAccepted");
+                      }}
+                      aria-invalid={Boolean(errors.declarationAccepted)}
+                      required
+                    />
 
-                      <label htmlFor="declaration">
-                        {aiT.declarationAgreement}
-                      </label>
+                    <label htmlFor="declaration">
+                      {aiT.declarationAgreement}
+                    </label>
 
-                      <span className={styles.requiredMark}>*</span>
-                    </div>
+                    <a
+                      href="/files/declaration and undertaking for AI-GENERATED VIDEO.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download
+                      className={styles.termsLink}
+                    >
+                      {aiT.declarationFileLink}
+                    </a>
 
-                    <p className={styles.declarationDescription}>
-                      {aiT.declarationDescription}
-                    </p>
-
-                    <div className={styles.termsFileCard}>
-                      <div className={styles.termsFileIcon}>
-                        <FileText size={24} />
-                      </div>
-
-                      <div className={styles.termsFileInfo}>
-                        <strong>{aiT.declarationTitle}</strong>
-                        <span>{aiT.declarationFileHint}</span>
-                      </div>
-
-                      <a
-                        href="/files/declaration and undertaking for AI-GENERATED VIDEO.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.termsFileDownload}
-                        download
-                      >
-                        <Download size={17} />
-                        <span>{aiT.downloadDeclaration}</span>
-                      </a>
-                    </div>
-
-                    {errors.declarationAccepted && (
-                      <p className={styles.fieldError}>
-                        {errors.declarationAccepted}
-                      </p>
-                    )}
-
-                    {/* Signed Declaration Upload */}
-                    <div className={styles.field}>
-                      <label htmlFor="ai-declaration-file">
-                        {aiT.declarationFile}
-                        <span className={styles.requiredMark}>*</span>
-                      </label>
-
-                      <label
-                        htmlFor="ai-declaration-file"
-                        className={`${styles.uploadBox} ${
-                          errors.declarationFile ? styles.uploadError : ""
-                        }`}
-                      >
-                        <input
-                          ref={declarationInputRef}
-                          id="ai-declaration-file"
-                          type="file"
-                          accept=".pdf,application/pdf"
-                          onChange={handleDeclarationFileChange}
-                        />
-
-                        {declarationFile ? (
-                          <>
-                            <span className={styles.uploadIcon}>
-                              <FileText size={20} />
-                            </span>
-
-                            <span className={styles.fileDetails}>
-                              <strong>{declarationFile.name}</strong>
-                              <small>
-                                {(declarationFile.size / (1024 * 1024)).toFixed(2)} MB
-                              </small>
-                            </span>
-
-                            <span className={styles.uploadCheck}>
-                              <Check size={17} />
-                            </span>
-
-                            <button
-                              type="button"
-                              className={styles.removeFile}
-                              aria-label={aiT.removeFile}
-                              onClick={(event) => {
-                                event.preventDefault();
-                                event.stopPropagation();
-                                removeDeclarationFile();
-                              }}
-                            >
-                              <X size={16} />
-                            </button>
-                          </>
-                        ) : (
-                          <>
-                            <span className={styles.uploadIcon}>
-                              <Upload size={20} />
-                            </span>
-
-                            <span className={styles.fileDetails}>
-                              <strong>{aiT.chooseFile}</strong>
-                              <small>{aiT.declarationFileHint}</small>
-                            </span>
-
-                            <span className={styles.uploadAction}>
-                              <ArrowUpRight size={17} />
-                            </span>
-                          </>
-                        )}
-                      </label>
-
-                      {errors.declarationFile && (
-                        <p className={styles.fieldError}>
-                          {errors.declarationFile}
-                        </p>
-                      )}
-                    </div>
+                    <span className={styles.requiredMark}>*</span>
                   </div>
+
+                  {errors.declarationAccepted && (
+                    <p className={styles.fieldError}>
+                      {errors.declarationAccepted}
+                    </p>
+                  )}
+                </div>
 
                 {/* Terms & Conditions */}
                 <div className={styles.formNotes}>

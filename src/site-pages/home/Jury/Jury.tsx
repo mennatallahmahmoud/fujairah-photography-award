@@ -12,6 +12,7 @@ import { getJury, type JuryMember } from "@/services/site/jury";
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 type Messages = {
   backgroundText: string,
@@ -25,7 +26,7 @@ type Messages = {
   error: string;
   retry: string;
   noImage: string;
-  more: string
+  viewAll: string;
 };
 
 function getMessages(locale: "en" | "ar"): Messages {
@@ -48,6 +49,25 @@ function stripHtml(html: string): string {
     .replace(/\n{3,}/g, "\n\n")
     .replace(/[ \t]{2,}/g, " ")
     .trim();
+}
+
+const COUNTRY_FLAGS: Record<string, string> = {
+  "united arab emirates": "/images/uae-flag.svg",
+  "الإمارات العربية المتحدة": "/images/uae-flag.svg",
+  "الامارات العربية المتحدة": "/images/uae-flag.svg",
+  "الإمارات": "/images/uae-flag.svg",
+
+  australia: "/images/australia-flag.svg",
+  "أستراليا": "/images/australia-flag.svg",
+  "استراليا": "/images/australia-flag.svg",
+
+  egypt: "/images/egy-flag.svg",
+  "مصر": "/images/egy-flag.svg",
+  "جمهورية مصر العربية": "/images/egy-flag.svg",
+};
+
+function getCountryFlag(nationality: string) {
+  return COUNTRY_FLAGS[nationality.trim().toLowerCase()] ?? null;
 }
 
 
@@ -92,6 +112,20 @@ function MemberData({
 
         {member.nationality && (
           <div className={styles.country}>
+            {(() => {
+              const flag = getCountryFlag(member.nationality);
+
+              return flag ? (
+                <Image
+                  src={flag}
+                  alt=""
+                  width={24}
+                  height={16}
+                  className={styles.countryFlag}
+                />
+              ) : null;
+            })()}
+
             <span>{member.nationality}</span>
           </div>
         )}
@@ -100,13 +134,6 @@ function MemberData({
           <p>
             {description}
             {hasMore && "..."}
-            {" "}
-            <Link
-              href="/jury"
-              className="inline-block font-semibold text-[#ee6c4d] transition-colors duration-300 hover:text-[#ff9279]"
-            >
-              {messages.more}
-            </Link>
           </p>
         )}
       </div>
@@ -432,9 +459,9 @@ export default function Jury() {
       <div className={styles.grid} />
       <div className={styles.glow} />
 
-      <div className={styles.backgroundText} aria-hidden="true">
+      {/* <div className={styles.backgroundText} aria-hidden="true">
         {messages.backgroundText}
-      </div>
+      </div> */}
 
       <div
         className={styles.content}
@@ -446,21 +473,36 @@ export default function Jury() {
             className={styles.header}
             dir={dir}
           >
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
 
               <span className="text-[#ee6c4d]">
                 {messages.eyebrow}
               </span>
-            </div>
+            </div> */}
 
             <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-white md:text-4xl lg:text-5xl">
               {messages.title}
             </h2>
 
-            <p className="max-w-sm text-xs leading-6 text-[#ffffff52] md:text-sm md:leading-7">
+            <Link href="/jury/" className={styles.viewAll}>
+              <span>{messages.viewAll}</span>
+
+              <span className={styles.viewAllArrow} aria-hidden="true">
+                {dir === "rtl" ? (
+                  <ArrowRight
+                    className={styles.rtlArrow}
+                    size={17}
+                  />
+                ) : (
+                  <ArrowRight size={17} />
+                )}
+              </span>
+            </Link>
+
+            {/* <p className="max-w-sm text-xs leading-6 text-[#ffffff52] md:text-sm md:leading-7">
               {messages.description}
-            </p>
+            </p> */}
           </header>
 
           <div className={styles.juryContent}>

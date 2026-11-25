@@ -40,7 +40,7 @@ const slideTitles = [
   content.sections.timeline,
   content.sections.categories,
   content.sections.jury,
-  content.sections.events,
+  // content.sections.events,
   content.sections.news,
   content.sections.statistics,
 ];
@@ -153,10 +153,6 @@ const [isFooterVisible, setIsFooterVisible] = useState(false);
       return;
     }
 
-    /*
-     * If the user is currently below the cinematic slider,
-     * return to the top first.
-     */
     if (window.scrollY > 0) {
       window.scrollTo({
         top: 0,

@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { useRouter } from "next/navigation";
 import {
   getCategories,
   type AwardCategory,
@@ -27,7 +28,16 @@ export default function CategoryDetailsPage({ categoryId }: Props) {
   const t = messages.categoryDetails;
   const isArabic = locale === "ar";
 
+  const router = useRouter();
+
+  const handleApplyNow = () => {
+    const accessToken = sessionStorage.getItem("fpa_access_token");
+
+    router.push(accessToken ? "/dashboard/" : "/login/");
+  };
+
   const [category, setCategory] = useState<AwardCategory | null>(null);
+  const [categoryIndex, setCategoryIndex] = useState(-1);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
@@ -40,6 +50,7 @@ export default function CategoryDetailsPage({ categoryId }: Props) {
       setIsLoading(true);
       setError(false);
       setCategory(null);
+      setCategoryIndex(-1);
 
       if (!categoryId || !/^\d+$/.test(categoryId)) {
         setIsLoading(false);
@@ -54,11 +65,14 @@ export default function CategoryDetailsPage({ categoryId }: Props) {
 
         if (!isMounted) return;
 
-        const selectedCategory = categories.find(
+        const selectedIndex = categories.findIndex(
           (item) => item.id === Number(categoryId),
         );
 
-        setCategory(selectedCategory ?? null);
+        setCategoryIndex(selectedIndex);
+        setCategory(
+          selectedIndex !== -1 ? categories[selectedIndex] : null,
+        );
       } catch (err) {
         if (
           err instanceof Error &&
@@ -101,10 +115,10 @@ export default function CategoryDetailsPage({ categoryId }: Props) {
 
         <div className={styles.headerInner}>
           <div className={styles.headerContent}>
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
               <span>{t.eyebrow}</span>
-            </div>
+            </div> */}
 
             <h1>{t.pageTitle}</h1>
 
@@ -248,6 +262,9 @@ export default function CategoryDetailsPage({ categoryId }: Props) {
 
                         <span className={styles.prizeAmount}>
                           {prize.amount}
+                          <span className={styles.prizeCurrency}>
+                            {categoryIndex === 2 ? t.currencies.usd : t.currencies.aed}
+                          </span>
                         </span>
                       </div>
                     ))
@@ -279,6 +296,22 @@ export default function CategoryDetailsPage({ categoryId }: Props) {
                 </p>
               )}
             </section>
+
+            {/* APPLY NOW */}
+            <div className={styles.applyAction}>
+              <button
+                type="button"
+                className={styles.mainButton}
+                onClick={handleApplyNow}
+              >
+                <span className={styles.topKey} />
+                <span className={styles.buttonText}>
+                  {t.applyNow}
+                </span>
+                <span className={styles.bottomKey1} />
+                <span className={styles.bottomKey2} />
+              </button>
+            </div>
 
             {/* BACK LINK */}
             <div className={styles.footer}>

@@ -1,10 +1,11 @@
+
 "use client";
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Aperture } from "lucide-react";
 
-import "../About.css";
+import styles from "../About.module.css";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
@@ -123,18 +124,18 @@ export default function AboutPage() {
   );
 
   return (
-    <main className="about-page">
+    <main className={styles["about-page"]}>
       {/* =================================================
           PAGE HEADER
           ================================================= */}
 
-      <section className="about-page__header">
-        <div className="about-page__header-inner">
-          <div className="about-page__header-eyebrow">
-            <span className="about-page__header-eyebrow-line" />
+      <section className={styles["about-page__header"]}>
+        <div className={styles["about-page__header-inner"]}>
+          {/* <div className={styles["about-page__header-eyebrow"]}>
+            <span className={styles["about-page__header-eyebrow-line"]} />
 
             <span>{t.eyebrow}</span>
-          </div>
+          </div> */}
 
           <h1>{t.title}</h1>
         </div>
@@ -144,17 +145,17 @@ export default function AboutPage() {
           ABOUT INTERACTIVE SECTION
           ================================================= */}
 
-      <section className="about-section">
-        <div className="about-container">
+      <section className={styles["about-section"]}>
+        <div className={styles["about-container"]}>
           {/* Background Pattern */}
-          <div className="about-container__pattern" />
+          <div className={styles["about-container__pattern"]} />
 
           {/* =================================================
               LEFT SIDE
               ================================================= */}
 
-          <div className="about-tabs">
-            <div className="about-tabs__items">
+          <div className={styles["about-tabs"]}>
+            <div className={styles["about-tabs__items"]}>
               {aboutItems.map((item) => {
                 const isActive =
                   item.id === activeId;
@@ -163,9 +164,9 @@ export default function AboutPage() {
                   <button
                     key={item.id}
                     type="button"
-                    className={`about-tab ${
+                    className={`${styles["about-tab"]} ${
                       isActive
-                        ? "about-tab--active"
+                        ? styles["about-tab--active"]
                         : ""
                     }`}
                     onClick={() =>
@@ -173,7 +174,7 @@ export default function AboutPage() {
                     }
                   >
                     <span
-                      className="about-tab__mark"
+                      className={styles["about-tab__mark"]}
                       aria-hidden="true"
                     >
                       <Aperture
@@ -181,15 +182,16 @@ export default function AboutPage() {
                         strokeWidth={1}
                       />
                     </span>
-                    
-                    <span className="about-tab__title">
+
+                    <span className={styles["about-tab__title"]}>
                       {isLoading ? (
-                        <span className="about-skeleton about-skeleton--tab" />
+                        <span
+                          className={`${styles["about-skeleton"]} ${styles["about-skeleton--tab"]}`}
+                        />
                       ) : (
                         item.title
                       )}
                     </span>
-
                   </button>
                 );
               })}
@@ -201,35 +203,45 @@ export default function AboutPage() {
               ================================================= */}
 
           <div
-            className="about-display"
+            className={styles["about-display"]}
             key={activeId}
           >
             {/* IMAGE */}
-            <div className="about-display__image">
+            <div className={styles["about-display__image"]}>
               {isLoading ? (
-                <div className="about-skeleton about-skeleton--image" />
+                <div
+                  className={`${styles["about-skeleton"]} ${styles["about-skeleton--image"]}`}
+                />
               ) : activeData?.image ? (
                 <Image
                   src={activeData.image}
                   alt={activeData.title}
                   fill
                   priority
-                  className="about-display__image-element"
+                  className={styles["about-display__image-element"]}
                 />
               ) : null}
             </div>
 
             {/* CONTENT */}
-            <div className="about-display__content">
+            <div className={styles["about-display__content"]}>
               {isLoading ? (
-                <div className="about-skeleton-content">
-                  <span className="about-skeleton about-skeleton--line about-skeleton--line-long" />
+                <div className={styles["about-skeleton-content"]}>
+                  <span
+                    className={`${styles["about-skeleton"]} ${styles["about-skeleton--line"]} ${styles["about-skeleton--line-long"]}`}
+                  />
 
-                  <span className="about-skeleton about-skeleton--line about-skeleton--line-medium" />
+                  <span
+                    className={`${styles["about-skeleton"]} ${styles["about-skeleton--line"]} ${styles["about-skeleton--line-medium"]}`}
+                  />
 
-                  <span className="about-skeleton about-skeleton--line about-skeleton--line-long" />
+                  <span
+                    className={`${styles["about-skeleton"]} ${styles["about-skeleton--line"]} ${styles["about-skeleton--line-long"]}`}
+                  />
 
-                  <span className="about-skeleton about-skeleton--line about-skeleton--line-short" />
+                  <span
+                    className={`${styles["about-skeleton"]} ${styles["about-skeleton--line"]} ${styles["about-skeleton--line-short"]}`}
+                  />
                 </div>
               ) : error ? (
                 <p>{error}</p>

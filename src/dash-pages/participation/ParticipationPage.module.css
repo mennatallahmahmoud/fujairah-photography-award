@@ -146,6 +146,10 @@
   align-items: center;
 }
 
+.formNotes > div:first-child {
+  margin-bottom: 20px;
+}
+
 .fieldError {
   margin: 0;
   color: #bd3939;

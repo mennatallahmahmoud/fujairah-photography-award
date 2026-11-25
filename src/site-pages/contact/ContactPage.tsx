@@ -325,10 +325,10 @@ export default function ContactPage() {
 
         <div className={styles.headerInner}>
           <div className={styles.headerContent}>
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
               <span>{t.eyebrow}</span>
-            </div>
+            </div> */}
 
             <h1>{t.title}</h1>
 
@@ -411,6 +411,25 @@ export default function ContactPage() {
                 </p>
               )}
             </div>
+
+            <div className={styles.mapWrapper}>
+            {settingsLoading ? (
+              <div className={styles.mapSkeleton} />
+            ) : mapUrl ? (
+              <iframe
+                src={mapUrl}
+                title={t.mapTitle}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            ) : (
+              <div className={styles.mapFallback}>
+                <MapPin size={28} strokeWidth={1.2} />
+                <p>{t.mapUnavailable}</p>
+              </div>
+            )}
+          </div>
           </div>
 
           <div className={styles.formWrapper}>
@@ -611,40 +630,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* LOCATION */}
-      <section className={styles.locationSection}>
-        <div className={styles.locationInner}>
-          <div className={styles.locationContent}>
-            <div className={styles.sectionHeader}>
-              <span>02</span>
-              <i />
-              <span>{t.findUs}</span>
-            </div>
-
-            <h2>{t.locationTitle}</h2>
-            <p>{locationText || t.locationDescription}</p>
-          </div>
-
-          <div className={styles.mapWrapper}>
-            {settingsLoading ? (
-              <div className={styles.mapSkeleton} />
-            ) : mapUrl ? (
-              <iframe
-                src={mapUrl}
-                title={t.mapTitle}
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-            ) : (
-              <div className={styles.mapFallback}>
-                <MapPin size={28} strokeWidth={1.2} />
-                <p>{t.mapUnavailable}</p>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

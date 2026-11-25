@@ -326,6 +326,13 @@
   font-size: 14px;
 }
 
+.prizeCurrency {
+  display: inline-block;
+  margin-inline-start: 6px;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
 /* =========================================================
    DESCRIPTION
 ========================================================= */
@@ -396,6 +403,174 @@
 .noDescription {
   color: rgba(25, 21, 79, 0.55);
   font-size: 15px;
+}
+
+/* =========================================================
+   APPLY NOW BUTTON
+   ========================================================= */
+
+.applyAction {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+.mainButton {
+  position: relative;
+  z-index: 20;
+
+  display: inline-block;
+  box-sizing: border-box;
+
+  min-width: 205px;
+  margin: 0;
+  padding: 1.1em 2em;
+
+  background: #19154f;
+  border: 2px solid #19154f;
+  border-radius: 0;
+
+  color: #ffffff;
+  cursor: pointer;
+  pointer-events: auto;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.33333em;
+
+  outline: none;
+  overflow: visible;
+
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+
+  transition: all 0.3s ease-in-out;
+}
+
+.mainButton::before {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: 3.8em;
+
+  width: 1.5625rem;
+  height: 2px;
+
+  background: #ffffff;
+
+  transform: translateY(-50%);
+  transform-origin: center;
+
+  transition:
+    background 0.3s linear,
+    width 0.3s linear;
+}
+
+.buttonText {
+  display: block;
+  padding-left: 2em;
+
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.33333em;
+  text-align: center;
+  text-transform: uppercase;
+
+  transition: all 0.3s ease-in-out;
+}
+
+.topKey {
+  position: absolute;
+  top: -2px;
+  left: 0.625rem;
+
+  width: 1.5625rem;
+  height: 2px;
+
+  background: #ffffff;
+
+  transition:
+    width 0.5s ease-out,
+    left 0.3s ease-out;
+}
+
+.bottomKey1 {
+  position: absolute;
+  right: 1.875rem;
+  bottom: -2px;
+
+  width: 1.5625rem;
+  height: 2px;
+
+  background: #ffffff;
+
+  transition:
+    width 0.5s ease-out,
+    right 0.3s ease-out;
+}
+
+.bottomKey2 {
+  position: absolute;
+  right: 0.625rem;
+  bottom: -2px;
+
+  width: 0.625rem;
+  height: 2px;
+
+  background: #ffffff;
+
+  transition:
+    width 0.5s ease-out,
+    right 0.3s ease-out;
+}
+
+/* HOVER */
+
+.mainButton:hover {
+  background: #ee6c4d;
+  border-color: #ee6c4d;
+  color: #ffffff;
+}
+
+.mainButton:hover::before {
+  width: 0.9375rem;
+  background: #ffffff;
+}
+
+.mainButton:hover .buttonText {
+  padding-left: 1.5em;
+  color: #ffffff;
+}
+
+.mainButton:hover .topKey {
+  left: -2px;
+  width: 0;
+}
+
+.mainButton:hover .bottomKey1,
+.mainButton:hover .bottomKey2 {
+  right: 0;
+  width: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .applyAction {
+    margin-top: 32px;
+    margin-bottom: 16px;
+  }
+
+  .mainButton {
+    width: 100%;
+    max-width: 280px;
+  }
 }
 
 /* =========================================================

@@ -244,10 +244,10 @@ export default function NewsPage() {
 
         <div className={styles.headerInner}>
           <div className={styles.headerContent}>
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
               <span>{t.eyebrow}</span>
-            </div>
+            </div> */}
 
             <h1>{t.title}</h1>
 
@@ -368,12 +368,12 @@ export default function NewsPage() {
             SECTION HEADING
             =================================================== */}
 
-        {!isLoading && !error && news.length > 0 && (
+        {/* {!isLoading && !error && news.length > 0 && (
           <div className={styles.sectionHeading}>
             <span>{t.latest}</span>
             <h2>{t.sectionTitle}</h2>
           </div>
-        )}
+        )} */}
 
         {/* =====================================================
             NEWS LIST

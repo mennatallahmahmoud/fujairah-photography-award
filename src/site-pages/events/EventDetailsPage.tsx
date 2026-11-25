@@ -317,10 +317,10 @@ export default function EventDetailsPage({
 
           <div className={styles.headerInner}>
             <div className={styles.headerContent}>
-              <div className={styles.eyebrow}>
+              {/* <div className={styles.eyebrow}>
                 <span className={styles.eyebrowLine} />
                 <span className={styles.skeletonText} />
-              </div>
+              </div> */}
 
               <div
                 className={`${styles.skeleton} ${styles.skeletonHeader}`}
@@ -440,10 +440,10 @@ export default function EventDetailsPage({
 
         <div className={styles.headerInner}>
           <div className={styles.headerContent}>
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
               <span>{t("eyebrow")}</span>
-            </div>
+            </div> */}
 
             <h1>{t("pageTitle")}</h1>
 

@@ -46,13 +46,17 @@
 
 .brandColumn {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .logoLink {
   display: inline-flex;
   align-items: center;
   max-width: 230px;
-  margin-bottom: 44px;
+  margin-bottom: 24px;
 }
 
 .logo {
@@ -273,10 +277,6 @@ a.contactItem:hover .contactValue {
 /* =========================================================
    SOCIAL
 ========================================================= */
-
-.socialSection {
-  margin-top: 29px;
-}
 
 .socialTitle {
   display: block;
@@ -584,7 +584,7 @@ a.contactItem:hover .contactValue {
     gap: 48px;
   }
 
-  .brandColumn {
+  .brandColumn, .mediaColumn {
     grid-column: 1 / -1;
   }
 }

@@ -514,11 +514,17 @@
 /* ROW 2: Nationality | Gender | Date of Birth */
 .secondRowGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
-/* ROW 3: Passport | Video */
+.thirdRowGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ROW 4: Passport | Video */
 .attachmentsGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -834,6 +840,7 @@
   font-size: 10px;
 }
 
+
 /* =========================================================
    GENDER
 ========================================================= */
@@ -1144,6 +1151,10 @@
 }
 
 /* Terms & Conditions */
+
+.formSection .formNotes > div:first-child {
+  margin-bottom: 20px;
+}
 
 .formNotes {
   display: flex;

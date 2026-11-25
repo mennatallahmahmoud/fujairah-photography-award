@@ -96,16 +96,6 @@ function NewsCard({
             {String(index + 1).padStart(2, "0")}
           </span>
 
-          <span className={styles.imageArrow} aria-hidden="true">
-            {dir === "rtl" ? (
-              <ArrowUpRight
-                className={styles.rtlDiagonalArrow}
-                size={18}
-              />
-            ) : (
-              <ArrowUpRight size={18} />
-            )}
-          </span>
         </div>
 
         <div className={styles.cardContent}>
@@ -122,9 +112,6 @@ function NewsCard({
           <div className={styles.titleRow}>
             <h3 className={styles.cardTitle}>{item.title}</h3>
 
-            <span className={styles.titleArrow} aria-hidden="true">
-              <ArrowRight size={18} />
-            </span>
           </div>
         </div>
       </Link>
@@ -267,17 +254,17 @@ export default function NewsSection() {
       <div className={styles.backgroundGrid} aria-hidden="true" />
       <div className={styles.backgroundGlow} aria-hidden="true" />
 
-      <div className={styles.backgroundText} aria-hidden="true">
+      {/* <div className={styles.backgroundText} aria-hidden="true">
         {messages.backgroundText}
-      </div>
+      </div> */}
 
       <div className={styles.content}>
         <header className={styles.header}>
           <div className={styles.headingGroup}>
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
               <span>{messages.eyebrow}</span>
-            </div>
+            </div> */}
 
             <h2 className={styles.title}>{messages.title}</h2>
           </div>

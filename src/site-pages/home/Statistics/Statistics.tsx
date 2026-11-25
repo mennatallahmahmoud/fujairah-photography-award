@@ -22,7 +22,7 @@ import {
 
 const statistics = [
   {
-    key: "years",
+    key: "seasons",
     icon: Award,
     suffix: true,
   },
@@ -74,61 +74,129 @@ export default function Statistics() {
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const numberRefs = useRef<HTMLSpanElement[]>([]);
+  const hasAnimatedRef = useRef(false);
+  
 
+  // useEffect(() => {
+  //   const section = sectionRef.current;
+
+  //   if (!section) return;
+
+  //   const numberElements = numberRefs.current.filter(Boolean);
+
+  //   if (!numberElements.length) return;
+
+  //   const directions = isArabic
+  //     ? [
+  //         { x: 0, y: -180 },
+  //         { x: -180, y: 0 },
+  //         { x: 0, y: 180 },
+  //         { x: 180, y: 0 },
+  //       ]
+  //     : [
+  //         { x: 0, y: -180 },
+  //         { x: 180, y: 0 },
+  //         { x: 0, y: 180 },
+  //         { x: -180, y: 0 },
+  //       ];
+
+  //   numberElements.forEach((element, index) => {
+  //     const direction = directions[index] ?? { x: 0, y: 180 };
+
+  //     gsap.set(element, {
+  //       opacity: 0,
+  //       x: direction.x,
+  //       y: direction.y,
+  //     });
+  //   });
+
+  //   const observer = new IntersectionObserver(
+  //     ([entry]) => {
+  //       if (!entry.isIntersecting) return;
+
+  //       const timeline = gsap.timeline();
+
+  //       numberElements.forEach((element, index) => {
+  //         timeline.to(
+  //           element,
+  //           {
+  //             opacity: 1,
+  //             x: 0,
+  //             y: 0,
+  //             duration: 1,
+  //             ease: "power3.out",
+  //           },
+  //           index * 0.12
+  //         );
+  //       });
+
+  //       observer.unobserve(section);
+  //     },
+  //     {
+  //       threshold: 0.2,
+  //     }
+  //   );
+
+  //   observer.observe(section);
+
+  //   return () => {
+  //     observer.disconnect();
+  //   };
+  // }, [isArabic]);
+  
+  
   useEffect(() => {
+    if (!stats || hasAnimatedRef.current) return;
+
     const section = sectionRef.current;
 
     if (!section) return;
 
-    const numberElements = numberRefs.current.filter(Boolean);
-
-    if (!numberElements.length) return;
-
-    const directions = isArabic
-      ? [
-          { x: 0, y: -180 },
-          { x: -180, y: 0 },
-          { x: 0, y: 180 },
-          { x: 180, y: 0 },
-        ]
-      : [
-          { x: 0, y: -180 },
-          { x: 180, y: 0 },
-          { x: 0, y: 180 },
-          { x: -180, y: 0 },
-        ];
-
-    numberElements.forEach((element, index) => {
-      const direction = directions[index] ?? { x: 0, y: 180 };
-
-      gsap.set(element, {
-        opacity: 0,
-        x: direction.x,
-        y: direction.y,
-      });
-    });
-
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting || hasAnimatedRef.current) return;
 
-        const timeline = gsap.timeline();
+        hasAnimatedRef.current = true;
 
-        numberElements.forEach((element, index) => {
-          timeline.to(
-            element,
-            {
-              opacity: 1,
-              x: 0,
-              y: 0,
-              duration: 1,
-              ease: "power3.out",
+        numberRefs.current.forEach((element, index) => {
+          if (!element) return;
+
+          const stat = statistics[index];
+
+          if (!stat) return;
+
+          const rawValue =
+            stats[
+              stat.key === "uaeParticipants"
+                ? "uae_participants"
+                : stat.key
+            ];
+
+          const target = Number(rawValue);
+
+          if (!Number.isFinite(target)) return;
+
+          const counter = { value: 0 };
+
+          element.textContent = "+0";
+
+          gsap.to(counter, {
+            value: target,
+            duration: 2,
+            delay: index * 0.15,
+            ease: "power2.out",
+            onUpdate: () => {
+              element.textContent = `+${Math.floor(
+                counter.value
+              ).toLocaleString()}`;
             },
-            index * 0.12
-          );
+            onComplete: () => {
+              element.textContent = `+${target.toLocaleString()}`;
+            },
+          });
         });
 
-        observer.unobserve(section);
+        observer.disconnect();
       },
       {
         threshold: 0.2,
@@ -140,7 +208,7 @@ export default function Statistics() {
     return () => {
       observer.disconnect();
     };
-  }, [isArabic]);
+  }, [stats]);
 
   return (
     <section
@@ -152,18 +220,18 @@ export default function Statistics() {
       <div className={styles.grid} />
       <div className={styles.glow} />
 
-      <div className={styles.backgroundText}>
+      {/* <div className={styles.backgroundText}>
         {content.backgroundText}
-      </div>
+      </div> */}
 
       <div className="relative mx-auto w-full max-w-[1750px]">
         {/* Heading */}
         <div className="mx-auto mb-8 flex w-full max-w-[1500px] flex-col gap-4 px-6 md:mb-10 md:flex-row md:items-end md:justify-between lg:px-10 xl:px-14">
           <div>
-            <span className="mb-3 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ee6c4d] md:text-xs">
+            {/* <span className="mb-3 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ee6c4d] md:text-xs">
               <span className="h-px w-7 shrink-0 bg-[#ee6c4d]" />
               {content.eyebrow}
-            </span>
+            </span> */}
 
             <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-[#19154f] md:text-4xl lg:text-5xl">
               {content.title}
@@ -184,9 +252,10 @@ export default function Statistics() {
                 : stat.key
             ];
 
-            const value = rawValue
-              ? `${stat.key === "years" ? "" : "+"}${rawValue}`
-              : "—";
+            const value =
+              rawValue !== null && rawValue !== undefined
+                ? `+${rawValue}`
+                : "—";
 
             return (
               <article
@@ -237,11 +306,6 @@ export default function Statistics() {
                       {value}
                     </span>
 
-                    {stat.suffix && (
-                      <span className="mb-3 text-[10px] font-semibold tracking-[0.25em] text-[#ee6c4d]">
-                        {content.yearsSuffix}
-                      </span>
-                    )}
                   </div>
 
                   {/* Text */}

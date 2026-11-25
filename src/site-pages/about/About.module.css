@@ -31,6 +31,10 @@
   color: #19154f;
 }
 
+.chairman-message {
+  padding: 0 !important;
+}
+
 
 /* =========================================================
    INNER PAGE SIGNATURE PATTERN
@@ -139,10 +143,9 @@
 
   color: #19154f;
 
-  font-size: clamp(48px, 6vw, 88px);
+  font-size: clamp(38px, 5vw, 78px);
   line-height: 0.95;
   font-weight: 600;
-  letter-spacing: -0.055em;
 }
 
 
@@ -163,7 +166,7 @@
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: 0.7fr 1.3fr;
+  grid-template-columns: 1fr 2fr;
 
   overflow: hidden;
 
@@ -180,7 +183,7 @@
   min-width: 0;
   min-height: 0;
 
-  padding: 55px 55px 55px 0;
+  padding: 20px;
 
   display: flex;
   flex-direction: column;
@@ -191,6 +194,7 @@
 }
 
 .about-display__content {
+  width: fit-content;
   display: block;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -265,7 +269,7 @@
   flex-direction: column;
   justify-content: center;
 
-  padding: 70px 55px 65px;
+  padding: 40px;
 }
 
 .about-tabs__items {
@@ -291,7 +295,7 @@
   border: 0;
 
   background: transparent;
-  color: rgba(255, 255, 255, 0.075);
+  color: #ee6c4d70;
 
   text-align: left;
   cursor: pointer;
@@ -381,7 +385,7 @@
    ========================================================= */
 
 .about-tab:hover {
-  color: rgba(255, 255, 255, 0.16);
+  color: #ee6c4d70;
 }
 
 .about-tab:hover .about-tab__mark {
@@ -394,7 +398,7 @@
    ========================================================= */
 
 .about-tab--active {
-  color: rgba(255, 255, 255, 0.32);
+  color: #ee6c4dba;
   padding-left: 8px;
 }
 
@@ -417,7 +421,7 @@
 
   min-width: 0;
 
-  padding: 55px 55px 55px 0;
+  padding: 40px 0 40px 40px;
 
   display: flex;
   flex-direction: column;
@@ -425,6 +429,10 @@
   gap: 24px;
 
   animation: aboutContentIn 0.5s ease both;
+}
+
+[dir="ltr"] .about-display {
+  padding: 40px 40px 0 40px;
 }
 
 @keyframes aboutContentIn {
@@ -447,8 +455,8 @@
 .about-display__image {
   position: relative;
 
-  width: 450px;
-  height: 350px;
+  width: 100%;
+  height: 400px;
   margin: 0 auto;
 
   overflow: hidden;
@@ -481,8 +489,7 @@
 }
 
 .about-display__content p {
-  max-width: 620px;
-  margin: auto;
+  max-width: 100%;
 
   color: rgba(255, 255, 255, 0.7);
 
@@ -507,7 +514,7 @@
   }
 
   .about-container {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 2fr;
     min-height: 620px;
     height: auto;
     min-height: 620px;
@@ -518,7 +525,7 @@
   }
 
   .about-display {
-    padding: 40px 40px 40px 0;
+    padding: 16px;
   }
 
   .about-display__image {
@@ -1024,7 +1031,7 @@
 .message-content__label {
   color: #ee6c4d;
 
-  font-size: 10px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.22em;
 }
@@ -1061,17 +1068,6 @@
   font-weight: 400;
 
   letter-spacing: -0.025em;
-}
-
-.message-content__signature {
-  margin-top: 35px;
-
-  color: rgba(255, 255, 255, 0.35);
-
-  font-size: 14px;
-  line-height: 1.6;
-  font-weight: 500;
-  letter-spacing: 0.08em;
 }
 
 
@@ -1179,10 +1175,6 @@
 
     font-size: 22px;
     line-height: 1.4;
-  }
-
-  .message-content__signature {
-    margin-top: 28px;
   }
 
   .message-container__pattern::before {
@@ -1346,3 +1338,4 @@
     transform: translateX(-100%);
   }
 }
+

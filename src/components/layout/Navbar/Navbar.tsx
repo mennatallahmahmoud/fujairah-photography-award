@@ -51,12 +51,8 @@ const navItems: NavItem[] = [
         href: "/about",
       },
       {
-        label: "Chairman's Message",
-        href: "/about/chairman-message",
-      },
-      {
-        label: "Executive Director's Message",
-        href: "/about/executive-director-message",
+        label: "Leadership Message",
+        href: "/about/leadership",
       },
     ],
   },
@@ -88,10 +84,10 @@ const navItems: NavItem[] = [
         label: "Workshops",
         href: "/events/workshops",
       },
-      {
-        label: "Rounds",
-        href: "/events/rounds",
-      },
+      // {
+      //   label: "Rounds",
+      //   href: "/events/rounds",
+      // },
     ],
   },
   {
@@ -133,8 +129,7 @@ function getNavTranslationKey(label: string): NavbarTranslationKey {
     "Home": "home",
     "About": "about",
     "About Us": "aboutUs",
-    "Chairman's Message": "chairmanMessage",
-    "Executive Director's Message": "executiveDirectorMessage",
+    "Leadership Message": "leadershipMessage",
     "The Award": "theAward",
     "Award Timeline": "awardTimeline",
     "Award Categories": "awardCategories",
@@ -158,8 +153,7 @@ function getNavTranslationKey(label: string): NavbarTranslationKey {
 
 const lightNavbarPaths = [
   "/about",
-  "/about/chairman-message",
-  "/about/executive-director-message",
+  "/about/leadership",
   "/certificate",
   "/rating"
 ];
@@ -1079,7 +1073,9 @@ const handleLogout = async () => {
                             : isActive
                               ? "text-white"
                               : "text-white/90 hover:text-white"
-                        }`}
+                        }
+                        ${isArabic ? "text-[14px]" : "text-[12px]"}
+                        `}
                       >
                         <span className="relative whitespace-nowrap">
                           {t(getNavTranslationKey(item.label))}
@@ -1109,7 +1105,9 @@ const handleLogout = async () => {
                             : isActive
                               ? "text-white"
                               : "text-white/90 hover:text-white"
-                        }`}
+                        }
+                        ${isArabic ? "text-[14px]" : "text-[12px]"}
+                        `}
                       >
                         {t(getNavTranslationKey(item.label))}
 
@@ -1264,7 +1262,11 @@ const handleLogout = async () => {
                       className="relative z-10 shrink-0"
                     />
 
-                    <span className="relative z-10 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.08em]">
+                    <span
+                      className={`relative z-10 whitespace-nowrap ${
+                        isArabic ? "text-[13px]" : "text-[11px]"
+                      } font-medium uppercase tracking-[0.08em]`}
+                    >
                       {t("myAccount")}
                     </span>
 
@@ -1301,7 +1303,9 @@ const handleLogout = async () => {
                           isLightNavbar
                             ? "text-white/75 hover:bg-white/[0.06] hover:text-[#ee6c4d]"
                             : "text-[#19154f]/75 hover:bg-[#ee6c4d]/[0.08] hover:text-[#ee6c4d]"
-                        }`}
+                        }
+                        ${isArabic ? "text-[14px]" : "text-[12px]"}
+                        `}
                       >
                         <LayoutDashboard
                           size={15}
@@ -1329,7 +1333,8 @@ const handleLogout = async () => {
                           isLightNavbar
                             ? "text-white/75 hover:bg-white/[0.06] hover:text-[#ee6c4d]"
                             : "text-[#19154f]/75 hover:bg-[#ee6c4d]/[0.08] hover:text-[#ee6c4d]"
-                        }`}
+                        }
+                        ${isArabic ? "text-[14px]" : "text-[12px]"}`}
                       >
                         {isLoggingOut ? (
                           <LoaderCircle
@@ -1620,7 +1625,11 @@ const handleLogout = async () => {
                     >
                       <UserRound size={17} strokeWidth={1.6} />
 
-                      <span className="text-[11px] font-medium uppercase tracking-[0.12em]">
+                      <span
+                        className={`relative z-10 whitespace-nowrap ${
+                          isArabic ? "text-[13px]" : "text-[11px]"
+                        } font-medium uppercase tracking-[0.08em]`}
+                      >
                         {t("myAccount")}
                       </span>
 

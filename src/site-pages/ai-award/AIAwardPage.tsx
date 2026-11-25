@@ -91,10 +91,10 @@ export default function AIAwardPage() {
 
         <div className={styles.headerInner}>
           <div className={styles.headerContent}>
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
               <span>{t.eyebrow}</span>
-            </div>
+            </div> */}
 
             <h1>{award?.title || t.title}</h1>
 

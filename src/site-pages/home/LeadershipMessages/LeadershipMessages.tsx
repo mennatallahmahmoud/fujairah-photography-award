@@ -24,7 +24,7 @@ type LeaderState = {
   error: boolean;
 };
 
-const MESSAGE_LENGTH = 220;
+const MESSAGE_LENGTH = 200;
 
 function stripHtml(value: string): string {
   return value
@@ -394,17 +394,17 @@ export default function LeadershipMessages() {
       <div className={styles.grid} aria-hidden="true" />
       <div className={styles.glow} aria-hidden="true" />
 
-      <div className={styles.backgroundText} aria-hidden="true">
+      {/* <div className={styles.backgroundText} aria-hidden="true">
         {t("backgroundText")}
-      </div>
+      </div> */}
 
       <div className={styles.content} data-page-layer="content">
         <header className={styles.header}>
-          <div className={styles.eyebrow}>
+          {/* <div className={styles.eyebrow}>
             <span className={styles.eyebrowLine} />
             <span className={styles.eyebrowText}>{t("eyebrow")}</span>
             <span className={styles.eyebrowLine} />
-          </div>
+          </div> */}
 
           <h2 className={styles.heading}>{t("heading")}</h2>
 

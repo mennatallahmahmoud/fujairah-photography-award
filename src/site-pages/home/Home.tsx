@@ -17,7 +17,7 @@ export default function HomePage() {
         <AwardTimeline />
         <AwardCategories />
         <Jury />
-        <Events />
+        {/* <Events /> */}
         <NewsSection />
         <Statistics />
       </CinematicPageSlider>

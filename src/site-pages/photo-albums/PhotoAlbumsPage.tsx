@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -102,9 +103,6 @@ export default function PhotoAlbumsPage() {
   const firstAlbumNumber =
     (currentPage - 1) * perPage + 1;
 
-  const featuredAlbum = albums[0] ?? null;
-  const remainingAlbums = albums.slice(1);
-
   const goToPage = (page: number) => {
     if (
       page < 1 ||
@@ -134,10 +132,10 @@ export default function PhotoAlbumsPage() {
 
         <div className={styles.headerInner}>
           <div className={styles.headerContent}>
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
               <span>{t.eyebrow}</span>
-            </div>
+            </div> */}
 
             <h1>{t.title}</h1>
 
@@ -155,86 +153,42 @@ export default function PhotoAlbumsPage() {
         <div className={styles.albumsContainer}>
           {/* LOADING */}
           {isLoading && (
-            <>
-              {/* Featured skeleton */}
-              <div className={styles.featuredAlbumSkeleton}>
-                <div className={styles.featuredImageSkeleton}>
-                  <div
-                    className={`${styles.skeleton} ${styles.skeletonFeaturedImage}`}
-                  />
-
-                  <div className={styles.skeletonFeaturedTop}>
+            <div className={styles.albumGrid}>
+              {Array.from({ length: 4 }).map((_, index) => (
+                <div
+                  key={index}
+                  className={styles.albumItemSkeleton}
+                >
+                  <div className={styles.albumImageSkeleton}>
                     <div
-                      className={`${styles.skeleton} ${styles.skeletonFeaturedNumber}`}
+                      className={`${styles.skeleton} ${styles.skeletonAlbumImage}`}
                     />
 
                     <div
-                      className={`${styles.skeleton} ${styles.skeletonFeaturedLine}`}
+                      className={`${styles.skeleton} ${styles.skeletonAlbumIndex}`}
                     />
 
                     <div
-                      className={`${styles.skeleton} ${styles.skeletonFeaturedLabel}`}
+                      className={`${styles.skeleton} ${styles.skeletonAlbumView}`}
                     />
                   </div>
 
-                  <div
-                    className={`${styles.skeleton} ${styles.skeletonFeaturedView}`}
-                  />
-                </div>
+                  <div className={styles.albumInfoSkeleton}>
+                    <div
+                      className={`${styles.skeleton} ${styles.skeletonMeta}`}
+                    />
 
-                <div className={styles.featuredInfoSkeleton}>
-                  <div
-                    className={`${styles.skeleton} ${styles.skeletonMeta}`}
-                  />
+                    <div
+                      className={`${styles.skeleton} ${styles.skeletonAlbumTitle}`}
+                    />
 
-                  <div
-                    className={`${styles.skeleton} ${styles.skeletonFeaturedTitle}`}
-                  />
-
-                  <div
-                    className={`${styles.skeleton} ${styles.skeletonFeaturedTitleShort}`}
-                  />
-                </div>
-              </div>
-
-              {/* Album grid skeleton */}
-              <div className={styles.albumGrid}>
-                {Array.from({ length: 3 }).map((_, index) => (
-                  <div
-                    key={index}
-                    className={styles.albumItemSkeleton}
-                  >
-                    <div className={styles.albumImageSkeleton}>
-                      <div
-                        className={`${styles.skeleton} ${styles.skeletonAlbumImage}`}
-                      />
-
-                      <div
-                        className={`${styles.skeleton} ${styles.skeletonAlbumIndex}`}
-                      />
-
-                      <div
-                        className={`${styles.skeleton} ${styles.skeletonAlbumView}`}
-                      />
-                    </div>
-
-                    <div className={styles.albumInfoSkeleton}>
-                      <div
-                        className={`${styles.skeleton} ${styles.skeletonMeta}`}
-                      />
-
-                      <div
-                        className={`${styles.skeleton} ${styles.skeletonAlbumTitle}`}
-                      />
-
-                      <div
-                        className={`${styles.skeleton} ${styles.skeletonAlbumTitleShort}`}
-                      />
-                    </div>
+                    <div
+                      className={`${styles.skeleton} ${styles.skeletonAlbumTitleShort}`}
+                    />
                   </div>
-                ))}
-              </div>
-            </>
+                </div>
+              ))}
+            </div>
           )}
 
           {/* ERROR */}
@@ -263,122 +217,63 @@ export default function PhotoAlbumsPage() {
             </div>
           )}
 
-          {/* CONTENT */}
+          {/* ALBUMS GRID */}
           {!isLoading && !error && albums.length > 0 && (
             <>
-              {/* FEATURED ALBUM */}
-              {featuredAlbum && (
-                <Link
-                  href={`/media/photo-gallery/details/?id=${featuredAlbum.id}`}
-                  className={styles.featuredAlbum}
-                >
-                  <div className={styles.featuredImage}>
-                    <Image
-                      src={featuredAlbum.cover}
-                      alt={featuredAlbum.title}
-                      fill
-                      priority
-                      sizes="(max-width: 768px) 100vw, 68vw"
-                    />
+              <div className={styles.albumGrid}>
+                {albums.map((album, index) => {
+                  const albumNumber =
+                    firstAlbumNumber + index;
 
-                    <div className={styles.featuredOverlay} />
+                  return (
+                    <Link
+                      key={album.id}
+                      href={`/media/photo-gallery/details/?id=${album.id}`}
+                      className={styles.albumItem}
+                    >
+                      <div className={styles.albumImage}>
+                        <Image
+                          src={album.cover}
+                          alt={album.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
 
-                    <div className={styles.featuredTop}>
-                      <span>
-                        {String(firstAlbumNumber).padStart(2, "0")}
-                      </span>
+                        <div
+                          className={styles.albumImageOverlay}
+                        />
 
-                      <span className={styles.featuredTopLine} />
+                        <span className={styles.albumIndex}>
+                          {String(albumNumber).padStart(2, "0")}
+                        </span>
 
-                      <span>{t.featuredAlbum}</span>
-                    </div>
+                        <span className={styles.albumView}>
+                          {t.view}
+                          <span>↗</span>
+                        </span>
+                      </div>
 
-                    <div className={styles.featuredView}>
-                      <span>{t.viewAlbum}</span>
-
-                      <span className={styles.featuredArrow}>
-                        ↗
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className={styles.featuredInfo}>
-                    <div className={styles.albumMeta}>
-                      <span>
-                        {featuredAlbum.SEASON}
-                      </span>
-
-                      <span className={styles.metaDivider} />
-
-                    </div>
-
-                    <h3>{featuredAlbum.title}</h3>
-
-                    <span className={styles.featuredNumber}>
-                      {String(firstAlbumNumber).padStart(2, "0")}
-                    </span>
-                  </div>
-                </Link>
-              )}
-
-              {/* ALBUM GRID */}
-              {remainingAlbums.length > 0 && (
-                <div className={styles.albumGrid}>
-                  {remainingAlbums.map((album, index) => {
-                    const albumNumber =
-                      firstAlbumNumber + index + 1;
-
-                    return (
-                      <Link
-                        key={album.id}
-                        href={`/media/photo-gallery/details/?id=${album.id}`}
-                        className={styles.albumItem}
-                      >
-                        <div className={styles.albumImage}>
-                          <Image
-                            src={album.cover}
-                            alt={album.title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 50vw"
-                          />
-
-                          <div
-                            className={styles.albumImageOverlay}
-                          />
-
-                          <span className={styles.albumIndex}>
-                            {String(albumNumber).padStart(2, "0")}
+                      <div className={styles.albumInfo}>
+                        <div className={styles.albumMeta}>
+                          <span>
+                            {album.SEASON}
                           </span>
 
-                          <span className={styles.albumView}>
-                            {t.view}
-                            <span>↗</span>
+                          <span className={styles.metaDivider} />
+                        </div>
+
+                        <div className={styles.albumTitleRow}>
+                          <h3>{album.title}</h3>
+
+                          <span className={styles.albumArrow}>
+                            ↗
                           </span>
                         </div>
-
-                        <div className={styles.albumInfo}>
-                          <div className={styles.albumMeta}>
-                            <span>
-                              {album.SEASON}
-                            </span>
-
-                            <span className={styles.metaDivider} />
-
-                          </div>
-
-                          <div className={styles.albumTitleRow}>
-                            <h3>{album.title}</h3>
-
-                            <span className={styles.albumArrow}>
-                              ↗
-                            </span>
-                          </div>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
 
               {/* API PAGINATION */}
               {pagination && albums.length > 0 && (
@@ -411,7 +306,9 @@ export default function PhotoAlbumsPage() {
                         onClick={() => goToPage(page)}
                         disabled={isLoading}
                         aria-current={
-                          page === pagination.current_page ? "page" : undefined
+                          page === pagination.current_page
+                            ? "page"
+                            : undefined
                         }
                         aria-label={t.goToPage.replace(
                           "{page}",

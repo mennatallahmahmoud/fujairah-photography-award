@@ -134,7 +134,6 @@ export type ParticipationPayload = {
   pic2: File | null;
   pic3: File | null;
   profile_pic: File | null;
-  dec_file: File | null;
   declaration: true;
   terms: true;
 };
@@ -158,9 +157,6 @@ export function submitParticipationRequest(
   if (payload.pic3) formData.append("pic3", payload.pic3);
   if (payload.profile_pic) {
     formData.append("profile_pic", payload.profile_pic);
-  }
-  if (payload.dec_file) {
-    formData.append("dec_file", payload.dec_file);
   }
 
   formData.append("declaration", "true");
@@ -198,9 +194,6 @@ export function updateParticipationRequest(
   if (payload.pic3) formData.append("pic3", payload.pic3);
   if (payload.profile_pic) {
     formData.append("profile_pic", payload.profile_pic);
-  }
-  if (payload.dec_file) {
-    formData.append("dec_file", payload.dec_file);
   }
 
   formData.append("declaration", "true");

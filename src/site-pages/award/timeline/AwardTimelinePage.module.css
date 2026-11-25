@@ -307,8 +307,8 @@
   order: -1;
   margin-bottom: 9px;
   color: #19154f;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: bold;
   letter-spacing: 0.16em;
   line-height: 1.4;
 }
@@ -316,8 +316,8 @@
 .year {
   margin-top: 12px;
   color: rgba(25, 21, 79, 0.42);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: bold;
   letter-spacing: 0.12em;
   line-height: 1.5;
 }

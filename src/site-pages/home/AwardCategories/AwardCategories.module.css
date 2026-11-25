@@ -1,8 +1,9 @@
+
 .section {
   position: relative;
   width: 100%;
   min-height: 100vh;
-  padding: 120px 0 64px;
+  padding: 120px 0 80px;
   overflow: hidden;
   background: #0b0b10;
   color: #f4f1ec;
@@ -58,72 +59,364 @@
 }
 
 /* =========================
-   Background Typography
+   Categories Layout
 ========================= */
 
-.backgroundText {
-  position: absolute;
-  top: 0%;
-  left: 50%;
-  z-index: 0;
-  transform: translateX(-50%);
-  color: #ffffff04;
-  font-size: clamp(180px, 22vw, 360px);
-  font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.09em;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
+.categoriesContainer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+
+.categoryItem {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
 }
 
 /* =========================
-   Category Skeleton Loading
+   Image Box
 ========================= */
 
-.skeletonCard {
+.imageBox {
   position: relative;
-  z-index: 1;
-  display: flex;
-  flex: 0 1 31%;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 250px;
+  width: 100%;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: #14141d;
+}
+
+.categoryImage {
+  object-fit: cover;
+  padding: 0;
+  transition: transform 0.6s ease;
+}
+
+.categoryItem:hover .categoryImage {
+  transform: scale(1.025);
+}
+
+.imageFallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
   background: #19154f;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  font-size: 14px;
+}
+
+.seasonBadge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 7px 12px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  backdrop-filter: blur(8px);
+}
+
+/* =========================
+   Information Cards
+========================= */
+
+.infoCard {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  border-radius: 1.15rem;
+  padding: 24px;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16);
 }
 
-.skeletonImageOnly,
+.mainCard {
+  background: #19154f;
+  color: #fff;
+}
+
+.globalCard {
+  background: #ee6c4d;
+  color: #fff;
+}
+
+.defaultCard {
+  border: 1px solid rgba(25, 21, 79, 0.1);
+  background: #f7f5f3;
+  color: #19154f;
+}
+
+.categoryHeader {
+  margin-bottom: 16px;
+}
+
+.categoryType {
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.defaultCard .categoryType {
+  color: rgba(25, 21, 79, 0.45);
+}
+
+.categoryTitleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.categoryTitle {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.cardSeason {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.defaultCard .cardSeason {
+  color: rgba(25, 21, 79, 0.4);
+}
+
+/* Description */
+
+.description {
+  margin-bottom: 24px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.defaultCard .description {
+  color: #64748b;
+}
+
+/* =========================
+   Prizes
+========================= */
+
+.prizesSection {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.prizesHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.defaultCard .prizesHeading {
+  color: rgba(25, 21, 79, 0.4);
+}
+
+.prizesLine {
+  height: 1px;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.defaultCard .prizesLine {
+  background: rgba(25, 21, 79, 0.1);
+}
+
+.prizesList {
+  display: flex;
+  flex-direction: column;
+}
+
+.prizeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 9px 0;
+}
+
+.prizeRow:last-child {
+  border-bottom: 0;
+}
+
+.defaultCard .prizeRow {
+  border-bottom-color: rgba(25, 21, 79, 0.1);
+}
+
+.prizePlace {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.defaultCard .prizePlace {
+  color: rgba(25, 21, 79, 0.55);
+}
+
+.prizeDot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.defaultCard .prizeDot {
+  background: rgba(25, 21, 79, 0.2);
+}
+
+.prizeAmount {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.defaultCard .prizeAmount {
+  color: #19154f;
+}
+
+.currency {
+  margin-left: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+/* =========================
+   Apply Link
+========================= */
+
+.applyLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 14px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.mainCard .applyLink:hover {
+  color: #ee6c4d;
+}
+
+.globalCard .applyLink:hover {
+  color: #19154f;
+}
+
+.defaultCard .applyLink {
+  border-top-color: rgba(25, 21, 79, 0.1);
+  color: #19154f;
+}
+
+.defaultCard .applyLink:hover {
+  color: #ee6c4d;
+}
+
+.applyArrow {
+  display: inline-block;
+  font-size: 17px;
+  transition: transform 0.3s ease;
+}
+
+.applyLink:hover .applyArrow {
+  transform: translateX(4px);
+}
+
+.rtlArrow {
+  transform: scaleX(-1);
+}
+
+.rtlArrow:hover {
+  transform: scaleX(-1) translateX(4px);
+}
+
+/* =========================
+   Skeleton Loading
+========================= */
+
+.skeletonCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+
 .skeletonImage {
   position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: rgba(8, 8, 12, 0.2);
-}
-
-.skeletonImageOnly {
-  height: 240px;
-}
-
-.skeletonImage {
-  height: 240px;
-  flex-shrink: 0;
-}
-
-@media (min-width: 1024px) {
-  .skeletonImageOnly,
-  .skeletonImage {
-    height: 280px;
-  }
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .skeletonInfo {
   display: flex;
   flex: 1;
+  min-height: 360px;
   flex-direction: column;
-  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.15rem;
+  background: #19154f;
+  padding: 24px;
 }
 
 .skeletonBlock {
@@ -134,7 +427,6 @@
 }
 
 .skeletonBlock::after,
-.skeletonImageOnly::after,
 .skeletonImage::after {
   position: absolute;
   inset: 0;
@@ -147,21 +439,6 @@
   );
   transform: translateX(-100%);
   animation: categorySkeletonShimmer 1.6s ease-in-out infinite;
-}
-
-.skeletonSeason {
-  width: 76px;
-  height: 22px;
-  margin: 20px;
-  border-radius: 999px;
-}
-
-.skeletonAccent {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  width: 40px;
-  height: 4px;
 }
 
 .skeletonType {
@@ -216,11 +493,16 @@
 }
 
 /* Respect reduced-motion preferences. */
+
 @media (prefers-reduced-motion: reduce) {
   .skeletonBlock::after,
-  .skeletonImageOnly::after,
   .skeletonImage::after {
     animation: none;
+  }
+
+  .categoryImage,
+  .applyArrow {
+    transition: none;
   }
 }
 
@@ -230,7 +512,96 @@
 
 @media (max-width: 1024px) {
   .section {
-    padding: 80px 0 40px;
+    padding: 90px 0 60px;
+  }
+
+  .categoriesContainer {
+    padding: 0 24px;
+  }
+
+  .categoriesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .categoryItem {
+    gap: 10px;
+  }
+
+  .infoCard {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .categoryHeader {
+    margin-bottom: 12px;
+  }
+
+  .categoryType {
+    margin-bottom: 8px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .categoryTitleRow {
+    gap: 6px;
+  }
+
+  .categoryTitle {
+    font-size: 17px;
+  }
+
+  .cardSeason {
+    font-size: 8px;
+  }
+
+  .description {
+    margin-bottom: 16px;
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+  .prizesHeading {
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .prizeRow {
+    gap: 6px;
+    padding: 7px 0;
+  }
+
+  .prizePlace {
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+
+  .prizeAmount {
+    font-size: 12px;
+  }
+
+  .currency {
+    font-size: 9px;
+  }
+
+  .applyLink {
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .seasonBadge {
+    top: 10px;
+    left: 10px;
+    padding: 5px 9px;
+    font-size: 9px;
+  }
+
+  .skeletonInfo {
+    min-height: 330px;
+    padding: 16px;
   }
 
   .grid {
@@ -239,18 +610,94 @@
 
   .glow {
     width: 90vw;
-    height: 90vw;
-  }
-
-  .backgroundText {
-    font-size: clamp(150px, 25vw, 280px);
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .section {
-    min-height: 100vh;
+    min-height: auto;
     padding: 70px 0 50px;
+  }
+
+  .categoriesContainer {
+    padding: 0 20px;
+  }
+
+  .categoriesGrid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .categoryItem {
+    gap: 12px;
+  }
+
+  .imageBox {
+    aspect-ratio: 16 / 10;
+  }
+
+  .infoCard {
+    min-height: 250px;
+    padding: 22px;
+  }
+
+  .categoryType {
+    margin-bottom: 10px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+
+  .categoryTitle {
+    font-size: 20px;
+  }
+
+  .cardSeason {
+    font-size: 10px;
+  }
+
+  .description {
+    margin-bottom: 24px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .prizesHeading {
+    gap: 12px;
+    font-size: 10px;
+  }
+
+  .prizeRow {
+    gap: 12px;
+    padding: 9px 0;
+  }
+
+  .prizePlace {
+    gap: 9px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .prizeAmount {
+    font-size: 14px;
+  }
+
+  .applyLink {
+    margin-top: 18px;
+    padding-top: 14px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+
+  .seasonBadge {
+    top: 16px;
+    left: 16px;
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+
+  .skeletonInfo {
+    min-height: 360px;
+    padding: 22px;
   }
 
   .grid {
@@ -263,33 +710,23 @@
     height: 120vw;
     filter: blur(24px);
   }
-
-  .backgroundText {
-    top: 2%;
-    font-size: clamp(110px, 30vw, 220px);
-    letter-spacing: -0.08em;
-  }
-
-  .skeletonCard {
-    flex: none;
-    width: 100%;
-    min-height: 490px;
-    border-radius: 0;
-  }
-
-  .skeletonImage {
-    height: 240px;
-  }
-
-  .skeletonInfo {
-    min-height: 250px;
-    padding: 1.5rem;
-  }
 }
 
 @media (max-width: 480px) {
   .section {
     padding: 60px 0 40px;
+  }
+
+  .categoriesContainer {
+    padding: 0 16px;
+  }
+
+  .categoriesGrid {
+    gap: 24px;
+  }
+
+  .infoCard {
+    padding: 20px;
   }
 
   .grid {
@@ -302,8 +739,7 @@
     filter: blur(20px);
   }
 
-  .backgroundText {
-    top: 3%;
-    font-size: clamp(90px, 34vw, 170px);
+  .categoryTitle {
+    font-size: 18px;
   }
 }

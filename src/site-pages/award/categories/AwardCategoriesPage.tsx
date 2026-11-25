@@ -68,10 +68,10 @@ export default function AwardCategoriesPage() {
 
         <div className={styles.headerInner}>
           <div className={styles.headerContent}>
-            <div className={styles.eyebrow}>
+            {/* <div className={styles.eyebrow}>
               <span className={styles.eyebrowLine} />
               <span>{t.eyebrow}</span>
-            </div>
+            </div> */}
 
             <h1>{t.title}</h1>
 
@@ -85,14 +85,14 @@ export default function AwardCategoriesPage() {
       </section>
 
       {/* INTRO */}
-      <section className={styles.intro}>
+      {/* <section className={styles.intro}>
         <div className={styles.introInner}>
           <div className={styles.sectionHeading}>
             <span>{t.eyebrow}</span>
             <h2>{t.sectionTitle}</h2>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CATEGORIES */}
       <section className={styles.categoriesSection}>
@@ -230,11 +230,18 @@ export default function AwardCategoriesPage() {
 
                       <span className={styles.metaDivider} />
 
+                      {t.axisBadges[index] && (
+                        <span className={styles.axisBadge}>
+                          {t.axisBadges[index]}
+                        </span>
+                      )}
+
                       <span className={styles.categoryType}>
                         <span className={styles.star}>✦</span>
                         {category.type}
                       </span>
                     </div>
+
 
                     <div className={styles.categoryContent}>
                       <Link
@@ -245,7 +252,7 @@ export default function AwardCategoriesPage() {
                           {category.title}
                         </h3>
                       </Link>
-                        {category.description ? (
+                        {/* {category.description ? (
                           <div
                             className={styles.categoryDescription}
                             dangerouslySetInnerHTML={{
@@ -258,10 +265,10 @@ export default function AwardCategoriesPage() {
                             ? "وصف التصنيف غير متاح."
                             : "Category description is unavailable."}
                         </p>
-                      )}
+                      )} */}
                     </div>
 
-                    
+
                     {/* {index === 0 && (
                       <a
                         href="#"
@@ -293,6 +300,9 @@ export default function AwardCategoriesPage() {
 
                             <span className={styles.prizeAmount}>
                               {prize.amount}
+                              <span className={styles.prizeCurrency}>
+                                {index === 2 ? t.currencies.usd : t.currencies.aed}
+                              </span>
                             </span>
                           </div>
                         ))

@@ -5,7 +5,7 @@
     "sectionLabel": "Section",
     "sections": {
       "home": "Home",
-      "leadership": "Leadership",
+      "leadership": "Leadership Message",
       "timeline": "Timeline",
       "categories": "Categories",
       "jury": "Jury",
@@ -16,21 +16,20 @@
   },
   "navbar": {
     "home": "Home",
-    "about": "About",
+    "about": "About The Award",
     "aboutUs": "About Us",
-    "chairmanMessage": "Chairman's Message",
-    "executiveDirectorMessage": "Executive Director's Message",
+    "leadershipMessage": "Leadership Message",
     "theAward": "The Award",
     "awardTimeline": "Award Timeline",
     "awardCategories": "Award Categories",
-    "aiAward": "AI Award",
+    "aiAward": "AI Video Award",
     "jury": "Jury",
     "events": "Events",
     "workshops": "Workshops & Events",
     "rounds": "Rounds",
     "media": "Media",
     "news": "News",
-    "photoGallery": "Photo Gallery",
+    "photoGallery": "Previous Workshops Photo Gallery",
     "videoGallery": "Video Gallery",
     "sponsors": "Sponsors",
     "contactUs": "Contact Us",
@@ -59,8 +58,7 @@
     "links": {
       "home": "Home",
       "aboutUs": "About Us",
-      "chairmanMessage": "Chairman's Message",
-      "executiveDirectorMessage": "Executive Director's Message",
+      "leadershipMessage": "Leadership Message",
       "awardTimeline": "Award Timeline",
       "awardCategories": "Award Categories",
       "jury": "Jury",
@@ -74,7 +72,7 @@
     }
   },
   "hero": {
-    "whiteBand": "THERE ARE THOUSAND ANGLES TO EVERY PHOTO",
+    "whiteBand": "EVERY PHOTOGRAPH TELLS A STORY... AND EVERY STORY HAS A THOUSAND ANGLES",
     "knowMore": "Know more",
     "loading": "Loading hero...",
     "error": "Unable to load the hero section. Please try again.",
@@ -85,10 +83,10 @@
   "leadershipMessages": {
     "backgroundText": "VISION",
     "eyebrow": "THE PEOPLE BEHIND THE VISION",
-    "heading": "Message From The Leadership",
+    "heading": "Leadership Message",
     "description": "Thoughts, visions and messages from the leaders shaping the journey of Fujairah Photography Award.",
     "axisLabel": "LEADERSHIP",
-    "readMore": "Read Full Message",
+    "readMore": "Read More",
     "unavailable": "This message is currently unavailable.",
     "messageUnavailable": "The message content is not available yet."
   },
@@ -104,7 +102,7 @@
     "stages": [
       "Season Begins",
       "Registration Closes",
-      "Awards Ceremony"
+      "Awards & Closing Ceremony"
     ]
   },
   "homeCategories": {
@@ -112,13 +110,16 @@
     "eyebrow": "Where every image has a story.",
     "headingLine": "Award Categories",
     "prizes": "Prizes",
-    "applyNow": "Apply Now"
-
+    "applyNow": "Apply Now",
+    "currencies": {
+      "aed": "AED",
+      "usd": "USD"
+    }
   },
   "homeJury": {
     "backgroundText": "JURY",
     "eyebrow": "THE EYES BEHIND THE AWARD",
-    "title": "Members of the Jury",
+    "title": "Jury Members",
     "description": "Distinguished voices shaping the vision behind the award.",
     "season": "SEASON",
     "chairman": "HEAD OF THE JURY",
@@ -127,7 +128,7 @@
     "error": "Unable to load jury members.",
     "retry": "Try again",
     "noImage": "No image available",
-    "more": "Read more"
+    "viewAll": "VIEW ALL"
   },
   "homeEvents": {
     "backgroundText": "EVENTS",
@@ -143,7 +144,7 @@
   "homeNews": {
     "backgroundText": "LATEST NEWS",
     "eyebrow": "STORIES THAT MATTERS",
-    "title": "Latest Updates",
+    "title": "NEWS",
     "description": "Discover the latest news, stories, and moments from Fujairah Photography Award.",
     "viewAll": "VIEW ALL NEWS",
     "readMore": "READ STORY",
@@ -161,9 +162,9 @@
     "description": "Seventeen years of bringing photographers, cultures and creative perspectives together through the power of photography.",
     "yearsSuffix": "YEARS",
     "items": {
-      "years": {
-        "label": "Of Recognizing",
-        "highlight": "Creative Excellence"
+      "seasons": {
+        "label": "Seasons of",
+        "highlight": "Excellence and Creativity"
       },
       "participants": {
         "label": "Participants",
@@ -214,7 +215,7 @@
     "stageTitles": [
       "Season Begins",
       "Registration Closes",
-      "Awards Ceremony"
+      "Awards & Closing Ceremony"
     ]
   },
   "awardCategories": {
@@ -222,7 +223,16 @@
     "title": "Award Categories",
     "home": "Home",
     "sectionTitle": "AWARD CATEGORIES",
-    "viewDetails": "VIEW DETAILS"
+    "viewDetails": "VIEW DETAILS",
+    "axisBadges": [
+      "FIRST AXIS (MAIN)",
+      "SECOND AXIS (OPEN)",
+      "THIRD AXIS (OPEN)"
+    ],
+    "currencies": {
+      "aed": "AED",
+      "usd": "USD"
+    }
   },
   "categoryDetails": {
     "eyebrow": "FUJAIRAH PHOTOGRAPHY AWARD",
@@ -241,11 +251,16 @@
     "retry": "Try Again",
     "notFoundTitle": "Category Not Found",
     "notFoundMessage": "The category you're looking for may no longer be available.",
-    "backToCategories": "BACK TO ALL CATEGORIES"
+    "backToCategories": "BACK TO ALL CATEGORIES",
+    "currencies": {
+      "aed": "AED",
+      "usd": "USD"
+    },
+    "applyNow": "Apply Now"
   },
   "aiAward": {
     "eyebrow": "A NEW ERA OF CREATIVITY",
-    "title": "Artificial Intelligence Award",
+    "title": "Artificial Intelligence Video Award",
     "home": "Home",
     "imageEyebrow": "Fujairah Photography Award",
     "imageTitle": "AI & Innovation",
@@ -256,8 +271,8 @@
   "aiRegistration": {
     "eyebrow": "A NEW ERA OF CREATIVITY",
     "home": "Home",
-    "prevPageTitle": "Artificial Intelligence Award",
-    "title": "AI Award Participation",
+    "prevPageTitle": "Artificial Intelligence Video Award",
+    "title": "AI Video Award Participation",
     "description": "Please complete your personal information and upload the required documents.",
     "personalInfo": "Personal Information",
     "personalInfoDescription": "Enter your personal details as shown on your official documents.",
@@ -290,10 +305,10 @@
     "submitting": "Submitting...",
     "submitSuccessFallback": "Your participation has been submitted successfully.",
     "submitErrorFallback": "We couldn't submit your participation. Please check your connection and try again.",
-    "termsAgreement": "I have read and agree to the Terms and Conditions",
+    "termsAgreement": "I have read and agree to the Terms and Conditions.",
     "declarationTitle": "Declaration",
     "declarationDescription": "Complete and sign the declaration form after entering the required information, then upload the signed document below.",
-    "declarationAgreement": "I confirm the declaration",
+    "declarationAgreement": "I acknowledge and agree to the terms stated in the declaration.",
     "declarationRequired": "You must agree to the declaration",
     "downloadDeclaration": "Download Declaration PDF",
     "declarationFile": "Upload Signed Declaration",
@@ -303,12 +318,16 @@
     "termsDownload": "Click here",
     "termsRequired": "You must accept the Terms and Conditions",
     "declarationText": "Please read the declaration carefully, download the document, sign it, and upload the signed copy.",
-    "declarationFileTitle": "AI Award Declaration",
+    "declarationFileTitle": "AI Award Video Declaration",
     "declarationFileDescription": "Download the declaration document, sign it, and upload the signed PDF.",
-    "termsFileTitle": "AI Award Terms & Conditions",
+    "termsFileTitle": "AI Video Award Terms & Conditions",
     "termsFileDescription": "Please review the terms and conditions before accepting.",
     "confirmations": "Declaration and Terms",
-    "confirmationsDescription": "Review the declaration and accept the terms and conditions before submitting."
+    "confirmationsDescription": "Review the declaration and accept the terms and conditions before submitting.",
+    "residenceCountry": "Country of Residence",
+    "residenceCountryPlaceholder": "Enter your country of residence",
+    "residenceCountryRequired": "Country of residence is required",
+    "declarationFileLink": "Click here"
   },
   "jury": {
     "eyebrow": "THE CREATIVE EYE",
@@ -366,7 +385,7 @@
   },
   "photoAlbums": {
     "eyebrow": "THROUGH THE LENS",
-    "title": "Photo Albums",
+    "title": "Previous Workshops Photo Gallery",
     "home": "Home",
     "viewAlbum": "VIEW ALBUM",
     "featuredAlbum": "FEATURED ALBUM",
@@ -448,7 +467,7 @@
     "notAvailable": "Not available",
     "settingsError": "Contact details could not be loaded.",
     "findUs": "FIND US",
-    "locationTitle": "FUJAIRAH, UAE.",
+    "locationTitle": "United Arab Emirates – Fujairah",
     "locationDescription": "Visit us in the heart of Fujairah.",
     "mapTitle": "Fujairah Photography Award location",
     "mapUnavailable": "The map is currently unavailable.",
@@ -536,6 +555,11 @@
         "emailSubject": "Workshop details",
         "emailBody": "I thought you might be interested in this workshop:",
         "registrationClosed": "Registration is currently unavailable"
+      },
+      "comingSoon": {
+        "eyebrow": "COMING SOON",
+        "title": "UPCOMING WORKSHOPS",
+        "description": "We're preparing an inspiring collection of workshops and creative experiences. Stay tuned for more."
       }
     },
     "rounds": {
@@ -934,7 +958,7 @@
       "browse": "Browse",
       "confirmations": "Declarations and Terms",
       "confirmationsDescription": "Review the declaration and accept the terms before submitting.",
-      "declarationLabel": "I confirm the declaration",
+      "declarationLabel": "I acknowledge and agree to the terms stated in the declaration.",
       "declarationDescription": "Complete and sign the declaration form after entering the required information, then upload the signed document below.",
       "declarationFile": "Signed Declaration File",
       "declarationFileHint": "Upload the completed and signed declaration",
@@ -949,7 +973,8 @@
       "termsFileTitle": "Declaration Form",
       "termsFileDescription": "Please download the declaration form, complete and sign it, then upload the signed document below.",
       "downloadTermsFile": "Download PDF",
-      "termsDownload": "Click here"
+      "termsDownload": "Click here",
+      "declarationFileLink": "Click here"
     },
     "allParticipation": {
       "title": "All Participation",
@@ -1086,7 +1111,7 @@
   },
 
   "chatbot": {
-    "title": "Virtual Assistant",
+    "title": "AKKAS",
     "subtitle": "How can we help you?",
     "welcomeMessage": "Welcome to Fujairah Photography Award. How can we help you?",
     "introMessage": "Choose one of the following questions or type your own.",
@@ -1099,7 +1124,7 @@
     "launcherHint": "Need any help?",
     "shortQuestion": "Your question is too short. Please enter a longer question.",
     "error": "Something went wrong while sending your question. Please try again.",
-    "noMatch": "Sorry, I couldn't find an answer to your question. Try rephrasing it or choose from the suggested questions.",
+    "noMatch": "Sorry, I couldn't find an answer to your question. You can contact us at info@fujphotoaward.ae",
     "feedbackQuestion": "Was this answer helpful?",
     "thankYou": "Thank you for your feedback!",
     "notHelpful": "Thank you for your feedback. You can choose one of the following questions for further assistance.",
@@ -1112,4 +1137,7 @@
     "cancelledFromWeb": "You cancelled the authentication through the UAE PASS website.",
     "authenticationFailed": "UAE PASS authentication failed. Please try again."
   }
+
+
+
 }
