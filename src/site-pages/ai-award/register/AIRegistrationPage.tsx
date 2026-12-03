@@ -44,6 +44,7 @@ import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 
 import styles from "./AIRegistrationPage.module.css";
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
 
 type DropdownOption = {
   value: string;
@@ -902,46 +903,17 @@ export default function AIRegistrationPage() {
       )}
 
       {/* PAGE HEADER */}
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern}>
-          <div className={styles.aiVisual}>
-            <div className={styles.aiGlow} />
-            <div className={styles.aiGrid} />
-
-            <div className={styles.aiOrbit}>
-              <span className={styles.orbitDot} />
-            </div>
-
-            <div className={styles.aiOrbitInner} />
-
-            <BrainCircuit className={styles.aiBrain} />
-
-            <span className={`${styles.aiNode} ${styles.nodeOne}`} />
-            <span className={`${styles.aiNode} ${styles.nodeTwo}`} />
-            <span className={`${styles.aiNode} ${styles.nodeThree}`} />
-            <span className={`${styles.aiNode} ${styles.nodeFour}`} />
-          </div>
-        </div>
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{aiT.eyebrow}</span>
-            </div> */}
-
-            <h1>{aiT.title}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{aiT.home}</Link>
-              <span>/</span>
-              <Link href="/ai-award/">{aiT.prevPageTitle}</Link>
-              <span>/</span>
-              <span>{aiT.title}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerPageHeader
+        title={aiT.title}
+        homeLabel={aiT.home}
+        variant="compact"
+        breadcrumbs={[
+          { label: aiT.home, href: "/" },
+          { label: aiT.prevPageTitle, href: "/ai-award/" },
+          { label: aiT.title },
+        ]}
+        backgroundImage="/images/55.jpg"
+      />
 
       {/* REGISTRATION FORM */}
       <section className={styles.registrationSection}>

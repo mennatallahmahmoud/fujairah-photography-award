@@ -16,6 +16,7 @@ import {
 } from "@/services/site/photoAlbums";
 
 import styles from "./PhotoAlbumsPage.module.css";
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
 
 export default function PhotoAlbumsPage() {
   const { locale } = useLanguage();
@@ -127,26 +128,11 @@ export default function PhotoAlbumsPage() {
       dir={locale === "ar" ? "rtl" : "ltr"}
     >
       {/* PAGE HEADER */}
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern} />
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{t.eyebrow}</span>
-            </div> */}
-
-            <h1>{t.title}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{t.home}</Link>
-              <span>/</span>
-              <span>{t.title}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerPageHeader
+        title={t.title}
+        homeLabel={t.home}
+        backgroundImage="/images/4.jpg"
+      />
 
       {/* ALBUMS SECTION */}
       <section className={styles.albumsSection}>
@@ -228,7 +214,10 @@ export default function PhotoAlbumsPage() {
                   return (
                     <Link
                       key={album.id}
-                      href={`/media/photo-gallery/details/?id=${album.id}`}
+                      // href={`/media/photo-gallery/details/?id=${album.id}`}
+                        href={`/media/photo-gallery/details/?id=${album.id}&title=${encodeURIComponent(
+                          album.title,
+                        )}`}
                       className={styles.albumItem}
                     >
                       <div className={styles.albumImage}>

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import styles from "./NewsPage.module.css";
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
@@ -19,6 +20,7 @@ import arMessages from "@/messages/ar.json";
 
 import {
   getNews,
+  getNewsYears,
   type NewsItem,
   type NewsPagination,
 } from "@/services/site/news";
@@ -44,18 +46,14 @@ export default function NewsPage() {
      SEARCH / FILTER UI STATE
      ===================================================== */
 
+  const [availableYears, setAvailableYears] = useState<string[]>([]);
+
   const yearOptions = [
     { value: "all", label: t.allYears },
-    { value: "2026", label: "2026" },
-    { value: "2025", label: "2025" },
-    { value: "2024", label: "2024" },
-    { value: "2023", label: "2023" },
-    { value: "2022", label: "2022" },
-    { value: "2021", label: "2021" },
-    { value: "2020", label: "2020" },
-    { value: "2019", label: "2019" },
-    { value: "2018", label: "2018" },
-    { value: "2017", label: "2017" },
+    ...availableYears.map((year) => ({
+      value: year,
+      label: year,
+    })),
   ];
 
   const [search, setSearch] = useState("");
@@ -65,6 +63,32 @@ export default function NewsPage() {
   const [appliedDate, setAppliedDate] = useState("");
 
   const [isYearOpen, setIsYearOpen] = useState(false);
+
+  /* =====================================================
+   LOAD AVAILABLE NEWS YEARS
+   ===================================================== */
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadYears() {
+      try {
+        const years = await getNewsYears(locale);
+
+        if (isMounted) {
+          setAvailableYears(years);
+        }
+      } catch (err) {
+        console.error("Failed to load news years:", err);
+      }
+    }
+
+    loadYears();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [locale]);
 
   
 
@@ -239,26 +263,11 @@ export default function NewsPage() {
           PAGE HEADER
           ===================================================== */}
 
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern} />
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{t.eyebrow}</span>
-            </div> */}
-
-            <h1>{t.title}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{t.home}</Link>
-              <span>/</span>
-              <span>{t.title}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerPageHeader
+        title={t.title}
+        homeLabel={t.home}
+        backgroundImage="/images/timeline.jpeg"
+      />
 
       {/* =====================================================
           NEWS SECTION
@@ -379,59 +388,129 @@ export default function NewsPage() {
             NEWS LIST
             ===================================================== */}
 
-        {isLoading ? (
-          <div className={styles.newsList}>
-            {Array.from({ length: 6 }).map((_, index) => (
-              <article
-                key={index}
-                className={styles.newsCard}
-              >
-                <div className={styles.newsImage}>
-                  <div
-                    className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsImage}`}
-                  />
+
+      {/* =====================================================
+          NEWS LIST
+          ===================================================== */}
+
+
+    {isLoading ? (
+      <div className={styles.newsResults}>
+        {/* Featured Skeleton */}
+        <article className={`${styles.featuredCard} ${styles.featuredSkeleton}`}>
+          <div className={styles.featuredImage}>
+            <div className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsImage}`} />
+          </div>
+
+          <div className={styles.featuredContent}>
+            <div className={styles.newsMeta}>
+              <span className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsDate}`} />
+            </div>
+
+            <div className={styles.aboutSkeletonContent}>
+              <span className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsTitle}`} />
+              <span className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsTitleMedium}`} />
+              <span className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsTitleShort}`} />
+            </div>
+
+            <div className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsReadMore}`} />
+          </div>
+        </article>
+
+        {/* Regular News Skeletons */}
+        <div className={styles.newsList}>
+          {Array.from({ length: 6 }).map((_, index) => (
+            <article key={index} className={styles.newsCard}>
+              <div className={styles.newsImage}>
+                <div className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsImage}`} />
+              </div>
+
+              <div className={styles.newsContent}>
+                <div className={styles.newsMeta}>
+                  <span className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsDate}`} />
+                  <span className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsMetaLine}`} />
                 </div>
 
-                <div className={styles.newsContent}>
-                  <div className={styles.newsMeta}>
-                    <span
-                      className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsDate}`}
-                    />
-
-                    <span
-                      className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsMetaLine}`}
-                    />
-                  </div>
-
-                  <div className={styles.aboutSkeletonContent}>
-                    <span
-                      className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsTitle}`}
-                    />
-
-                    <span
-                      className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsTitleMedium}`}
-                    />
-
-                    <span
-                      className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsTitleShort}`}
-                    />
-                  </div>
-
-                  <div
-                    className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsReadMore}`}
-                  />
+                <div className={styles.aboutSkeletonContent}>
+                  <span className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsTitle}`} />
+                  <span className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsTitleMedium}`} />
+                  <span className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsTitleShort}`} />
                 </div>
-              </article>
-            ))}
+
+                <div className={`${styles.aboutSkeleton} ${styles.aboutSkeletonNewsReadMore}`} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ) : error ? (
+      <div className={styles.emptyState}>
+        <span>{t.loadErrorTitle}</span>
+        <p>{t.loadErrorDescription}</p>
+      </div>
+    ) : news.length > 0 ? (
+      <div className={styles.newsResults}>
+        {/* FEATURED NEWS */}
+        <article className={styles.featuredCard}>
+          <Link
+            href={getNewsDetailsUrl(news[0].id)}
+            className={styles.featuredImage}
+            aria-label={`${t.readMore}: ${news[0].title}`}
+          >
+            <Image
+              src={news[0].image}
+              alt={news[0].title}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 55vw"
+            />
+
+            <div className={styles.imageOverlay} />
+
+            <span className={styles.featuredLabel}>
+              {t.latest}
+            </span>
+
+            <span className={styles.featuredIndex}>
+              {String(pagination?.from ?? 1).padStart(2, "0")}
+            </span>
+          </Link>
+
+          <div className={styles.featuredContent}>
+            <div className={styles.newsMeta}>
+              <span className={styles.newsDate}>
+                <CalendarDays size={14} strokeWidth={1.6} />
+                {news[0].date}
+              </span>
+
+              <span className={styles.metaLine} />
+            </div>
+
+            <h2>
+              <Link href={getNewsDetailsUrl(news[0].id)}>
+                {news[0].title}
+              </Link>
+            </h2>
+
+            <Link
+              href={getNewsDetailsUrl(news[0].id)}
+              className={styles.readMore}
+            >
+              <span className={styles.readMoreLabel}>
+                {t.readMore}
+              </span>
+
+              <span className={styles.readMoreArrow}>
+                <ArrowUpRight size={14} strokeWidth={1.4} />
+              </span>
+            </Link>
           </div>
-        ) : error ? (
-          <div className={styles.emptyState}>
-            <span>{t.loadErrorTitle}</span>
-            <p>{t.loadErrorDescription}</p>
-          </div>
-        ) : news.length > 0 ? (
+        </article>
+
+        {/* REGULAR NEWS */}
+        {news.length > 1 && (
           <div className={styles.newsList}>
-            {news.map((newsItem, index) => (
+            {news.slice(1).map((newsItem, index) => (
               <article
                 key={newsItem.id}
                 className={styles.newsCard}
@@ -455,9 +534,7 @@ export default function NewsPage() {
 
                   <div className={styles.imageTop}>
                     <span className={styles.imageIndex}>
-                      {String(
-                        (pagination?.from ?? 1) + index,
-                      ).padStart(2, "0")}
+                      {String((pagination?.from ?? 1) + index + 1).padStart(2, "0")}
                     </span>
                   </div>
                 </Link>
@@ -465,10 +542,7 @@ export default function NewsPage() {
                 <div className={styles.newsContent}>
                   <div className={styles.newsMeta}>
                     <span className={styles.newsDate}>
-                      <CalendarDays
-                        size={14}
-                        strokeWidth={1.6}
-                      />
+                      <CalendarDays size={14} strokeWidth={1.6} />
                       {newsItem.date}
                     </span>
 
@@ -476,9 +550,7 @@ export default function NewsPage() {
                   </div>
 
                   <h3>
-                    <Link
-                      href={getNewsDetailsUrl(newsItem.id)}
-                    >
+                    <Link href={getNewsDetailsUrl(newsItem.id)}>
                       {newsItem.title}
                     </Link>
                   </h3>
@@ -492,22 +564,22 @@ export default function NewsPage() {
                     </span>
 
                     <span className={styles.readMoreArrow}>
-                      <ArrowUpRight
-                        size={14}
-                        strokeWidth={1.4}
-                      />
+                      <ArrowUpRight size={14} strokeWidth={1.4} />
                     </span>
                   </Link>
                 </div>
               </article>
             ))}
           </div>
-        ) : (
-          <div className={styles.emptyState}>
-            <span>{t.emptyTitle}</span>
-            <p>{t.emptyDescription}</p>
-          </div>
         )}
+      </div>
+    ) : (
+      <div className={styles.emptyState}>
+        <span>{t.emptyTitle}</span>
+        <p>{t.emptyDescription}</p>
+      </div>
+    )}
+
 
         {/* =====================================================
             PAGINATION

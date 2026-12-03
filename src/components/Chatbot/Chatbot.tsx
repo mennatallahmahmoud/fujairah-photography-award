@@ -61,7 +61,7 @@ function BotIcon({ size = 26 }: { size?: number }) {
         width="34"
         height="27"
         rx="10"
-        fill="#f8f6f2"
+        fill="#ee6c4d"
       />
 
       <rect
@@ -70,7 +70,7 @@ function BotIcon({ size = 26 }: { size?: number }) {
         width="24"
         height="17"
         rx="6"
-        fill="#19154f"
+        fill="#8ecae6"
       />
 
       <circle cx="19" cy="25" r="2.2" fill="#ee6c4d" />
@@ -78,7 +78,7 @@ function BotIcon({ size = 26 }: { size?: number }) {
 
       <path
         d="M20 30H28"
-        stroke="#f8f6f2"
+        stroke="#ee6c4d"
         strokeWidth="1.7"
         strokeLinecap="round"
       />
@@ -92,7 +92,7 @@ function BotIcon({ size = 26 }: { size?: number }) {
 
       <path
         d="M17 43H31"
-        stroke="#f8f6f2"
+        stroke="#ee6c4d"
         strokeWidth="2"
         strokeLinecap="round"
       />

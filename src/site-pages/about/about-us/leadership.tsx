@@ -119,13 +119,14 @@ export default function LeadershipPage() {
   const executiveDirectorShort =
     executiveDirectorData?.short
       ?.split(/\r?\n/)
+      .map((line) => line.trim())
       .filter(Boolean) ?? [];
 
   const executiveDirectorName =
     executiveDirectorShort[0] ?? "";
 
   const executiveDirectorPosition =
-    executiveDirectorShort.slice(1).join(" ");
+    executiveDirectorShort.slice(1);
 
   return (
     <main className={`${styles["about-page"]} ${styles["message-page"]}`}>
@@ -139,7 +140,7 @@ export default function LeadershipPage() {
           {chairmanLoading ? (
             <div className={`${styles["about-skeleton"]} ${styles["about-skeleton--tab"]}`} />
           ) : (
-            <h1>{chairmanData?.title ?? ""}</h1>
+            <h1>{chairmanT.title}</h1>
           )}
         </div>
       </section>
@@ -200,9 +201,7 @@ export default function LeadershipPage() {
             />
 
             <div className={styles["message-content__label"]}>
-              {chairmanLoading
-                ? chairmanT.messageLabel
-                : chairmanData?.title ?? chairmanT.messageLabel}
+              {chairmanT.messageLabel}
             </div>
 
             <div className={styles["message-content__line"]} />
@@ -239,7 +238,7 @@ export default function LeadershipPage() {
           {directorLoading ? (
             <div className={`${styles["about-skeleton"]} ${styles["about-skeleton--tab"]}`} />
           ) : (
-            <h1>{executiveDirectorData?.title ?? ""}</h1>
+            <h1>{directorT.title}</h1>
           )}
         </div>
       </section>
@@ -262,9 +261,7 @@ export default function LeadershipPage() {
             />
 
             <div className={styles["message-content__label"]}>
-              {directorLoading
-                ? directorT.messageLabel
-                : executiveDirectorData?.title ?? ""}
+              {directorT.messageLabel}
             </div>
 
             <div className={styles["message-content__line"]} />
@@ -322,7 +319,11 @@ export default function LeadershipPage() {
 
                   <h2>{executiveDirectorName}</h2>
 
-                  <p>{executiveDirectorPosition}</p>
+                  {executiveDirectorPosition.map((position, index) => (
+                    <p key={index}>
+                      {position}
+                    </p>
+                  ))}
                 </>
               )}
             </div>

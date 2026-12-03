@@ -174,6 +174,29 @@ export default function AwardTimeline() {
     ).format(parsedDate);
   };
 
+  const formatMonthYear = (date: string) => {
+    if (!date) return "";
+
+    const [year, month] = date.split("-");
+
+    if (!year || !month) return date;
+
+    const parsedDate = new Date(
+      Number(year),
+      Number(month) - 1,
+      1,
+    );
+
+    return new Intl.DateTimeFormat(
+      isArabic ? "ar" : "en",
+      {
+        month: "long",
+        year: "numeric",
+        calendar: "gregory",
+      },
+    ).format(parsedDate);
+  };
+
   const stages: TimelineStage[] = season
     ? [
         {
@@ -300,9 +323,9 @@ export default function AwardTimeline() {
             {t.heading}
           </h2>
 
-            {season?.name && (
+            {(isArabic ? season?.name : season?.name_en) && (
               <span className="block mt-3 text-xl font-semibold text-[#ee6c4d] md:text-2xl">
-                {season.name}
+                {isArabic ? season?.name : season?.name_en}
               </span>
             )}
 
@@ -362,7 +385,9 @@ export default function AwardTimeline() {
 
                 <div className={styles.itemContent}>
                   <span className={styles.date}>
-                    {formatDate(item.date)}
+                      {index === 2
+                        ? formatMonthYear(item.date)
+                        : formatDate(item.date)}
                   </span>
 
                   <span className={styles.label}>

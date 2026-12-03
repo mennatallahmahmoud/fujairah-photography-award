@@ -72,6 +72,7 @@ export default function AwardCategories() {
         );
 
         setCategories(result);
+        
       } catch (requestError) {
         if (
           requestError instanceof Error &&
@@ -170,10 +171,15 @@ export default function AwardCategories() {
       <div className={styles.glow} aria-hidden="true" />
 
       {/* Heading */}
-      <div className="mx-auto mb-10 flex w-full max-w-[1400px] flex-col gap-4 px-6 md:mb-12 lg:px-10">
+      <div className="relative z-10 mx-auto mb-4 flex w-full max-w-[1400px] flex-col gap-2 px-6 md:mb-6 lg:px-10">
         <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-white md:text-4xl lg:text-5xl">
           {t.headingLine}
         </h2>
+        {categories[0]?.season && (
+          <span className="block mt-1 text-xl font-semibold text-[#ee6c4d] md:text-2xl">
+            {categories[0].season}
+          </span>
+        )}
       </div>
 
       {/* Loading Skeleton */}
@@ -243,9 +249,9 @@ export default function AwardCategories() {
                     )}
 
                     {/* Season */}
-                    <div className={styles.seasonBadge}>
+                    {/* <div className={styles.seasonBadge}>
                       {category.season.toUpperCase()}
-                    </div>
+                    </div> */}
                   </div>
 
                   {/* Information Card */}
@@ -260,27 +266,33 @@ export default function AwardCategories() {
                   >
                     {/* Category Info */}
                     <div className={styles.categoryHeader}>
-                      <div className={styles.categoryType}>
+                      {/* <div className={styles.categoryType}>
                         {category.type}
-                      </div>
+                      </div> */}
 
                       <div className={styles.categoryTitleRow}>
                         <Link href={detailsHref}>
+                          {t.axisBadges[index] && (
+                            <span className={styles.axisBadge}>
+                              {t.axisBadges[index]}
+                            </span>
+                          )}
                           <h3 className={styles.categoryTitle}>
                             {category.title}
                           </h3>
+                          
                         </Link>
 
-                        <span className={styles.cardSeason}>
+                        {/* <span className={styles.cardSeason}>
                           {category.season.toUpperCase()}
-                        </span>
+                        </span> */}
                       </div>
                     </div>
 
                     {/* Description */}
-                    <div className={styles.description}>
+                    {/* <div className={styles.description}>
                       {truncateDescription(category.description)}
-                    </div>
+                    </div> */}
 
                     {/* Prizes */}
                     <div className={styles.prizesSection}>
@@ -301,7 +313,7 @@ export default function AwardCategories() {
                             </div>
 
                             <span className={styles.prizeAmount}>
-                              {prize.amount}{" "}
+                              {Number(prize.amount).toLocaleString("en-US")}{" "}
                               <span className={styles.currency}>
                                 {index === 2
                                   ? t.currencies.usd

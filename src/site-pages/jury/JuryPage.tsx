@@ -11,6 +11,8 @@ import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 import { getJury, type JuryMember } from "@/services/site/jury";
 
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
+
 const COUNTRY_FLAGS: Record<string, string> = {
   "united arab emirates": "/images/uae-flag.svg",
   "الإمارات العربية المتحدة": "/images/uae-flag.svg",
@@ -82,26 +84,11 @@ export default function JuryPage() {
   return (
     <main className={styles.page} dir={isArabic ? "rtl" : "ltr"}>
       {/* PAGE HEADER */}
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern} />
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{t.eyebrow}</span>
-            </div> */}
-
-            <h1>{t.title}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{t.home}</Link>
-              <span>/</span>
-              <span>{t.title}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerPageHeader
+        title={t.title}
+        homeLabel={t.home}
+        backgroundImage="/images/3.jpeg"
+      />
 
       {/* INTRO */}
       {/* <section className={styles.intro}>

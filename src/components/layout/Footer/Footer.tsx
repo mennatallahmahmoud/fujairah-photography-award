@@ -332,16 +332,16 @@ export default function Footer() {
     },
     {
       label: t.links.aboutUs,
-      href: "/about",
+      href: "/about2",
     },
     {
       label: t.links.leadershipMessage,
       href: "/about/leadership",
     },
-    {
-      label: t.links.awardTimeline,
-      href: "/award/timeline",
-    },
+    // {
+    //   label: t.links.awardTimeline,
+    //   href: "/award/timeline",
+    // },
     {
       label: t.links.awardCategories,
       href: "/award/categories",
@@ -370,13 +370,17 @@ export default function Footer() {
       label: t.links.videoGallery,
       href: "/media/video-gallery",
     },
-    {
-      label: t.links.sponsors,
-      href: "/sponsors",
-    },
+    // {
+    //   label: t.links.sponsors,
+    //   href: "/sponsors",
+    // },
     {
       label: t.links.contactUs,
       href: "/contact",
+    },
+    {
+      label: t.links.privacyPolicy,
+      href: "/privacy-policy",
     },
   ];
 
@@ -384,8 +388,8 @@ export default function Footer() {
      SPLIT LINKS INTO TWO COLUMNS
   ======================================================== */
 
-  const firstColumnLinks = footerLinks.slice(0, 7);
-  const secondColumnLinks = footerLinks.slice(7);
+  const firstColumnLinks = footerLinks.slice(0, 6);
+  const secondColumnLinks = footerLinks.slice(6);
 
   return (
     <footer className={styles.footer}>
@@ -431,9 +435,9 @@ export default function Footer() {
               </div>
             )} */}
             <div className={styles.socialSection}>
-              <span className={styles.socialTitle}>
+              {/* <span className={styles.socialTitle}>
                 {t.followAward}
-              </span>
+              </span> */}
 
               <div className={styles.socialLinks}>
                 {isValidUrl(settings.social?.facebook) && (

@@ -5,12 +5,12 @@
     "sectionLabel": "Section",
     "sections": {
       "home": "Home",
-      "leadership": "Leadership Message",
+      "leadership": "Leadership\nVision",
       "timeline": "Timeline",
       "categories": "Categories",
       "jury": "Jury",
-      "events": "Workshops & Events",
-      "news": "Latest News",
+      "events": "Workshops\n& Events",
+      "news": "Latest\nNews",
       "statistics": "Statistics"
     }
   },
@@ -18,7 +18,7 @@
     "home": "Home",
     "about": "About The Award",
     "aboutUs": "About Us",
-    "leadershipMessage": "Leadership Message",
+    "leadershipMessage": "Leadership Vision",
     "theAward": "The Award",
     "awardTimeline": "Award Timeline",
     "awardCategories": "Award Categories",
@@ -58,7 +58,7 @@
     "links": {
       "home": "Home",
       "aboutUs": "About Us",
-      "leadershipMessage": "Leadership Message",
+      "leadershipMessage": "Leadership Vision",
       "awardTimeline": "Award Timeline",
       "awardCategories": "Award Categories",
       "jury": "Jury",
@@ -68,10 +68,13 @@
       "photoGallery": "Photo Gallery",
       "videoGallery": "Video Gallery",
       "sponsors": "Sponsors",
-      "contactUs": "Contact Us"
+      "contactUs": "Contact Us",
+      "privacyPolicy": "Privacy Policy"
     }
   },
   "hero": {
+    "title": "Creativity Beyond Boundaries",
+    "description": "A global platform celebrating creative minds and photographic talent, empowering photographers with new horizons for expression and excellence.",
     "whiteBand": "EVERY PHOTOGRAPH TELLS A STORY... AND EVERY STORY HAS A THOUSAND ANGLES",
     "knowMore": "Know more",
     "loading": "Loading hero...",
@@ -83,7 +86,9 @@
   "leadershipMessages": {
     "backgroundText": "VISION",
     "eyebrow": "THE PEOPLE BEHIND THE VISION",
-    "heading": "Leadership Message",
+    "heading": "Leadership Vision",
+    "ceoHeading": "Executive Director Vision",
+    "chairmanHeading": "Chairman Vision",
     "description": "Thoughts, visions and messages from the leaders shaping the journey of Fujairah Photography Award.",
     "axisLabel": "LEADERSHIP",
     "readMore": "Read More",
@@ -94,7 +99,7 @@
     "backgroundText": "JOURNEY",
     "eyebrow": "Every Moment Leads to the Final Frame",
     "heading": "Award Timeline",
-    "description": "From the announcement of a new season to the celebration of its winners.",
+    "description": "Milestones on the path to excellence.",
     "loading": "Loading award timeline",
     "error": "Unable to load the award timeline. Please try again.",
     "retry": "Try Again",
@@ -110,11 +115,16 @@
     "eyebrow": "Where every image has a story.",
     "headingLine": "Award Categories",
     "prizes": "Prizes",
-    "applyNow": "Apply Now",
+    "applyNow": "View Details",
     "currencies": {
       "aed": "AED",
       "usd": "USD"
-    }
+    },
+    "axisBadges": [
+      "FIRST AXIS (MAIN)",
+      "SECOND AXIS (OPEN)",
+      "THIRD AXIS (OPEN)"
+    ]
   },
   "homeJury": {
     "backgroundText": "JURY",
@@ -158,7 +168,7 @@
   "homeStatistics": {
     "backgroundText": "STATISTICS",
     "eyebrow": "OUR JOURNEY",
-    "title": "More Than Numbers",
+    "title": "Our Global Mark",
     "description": "Seventeen years of bringing photographers, cultures and creative perspectives together through the power of photography.",
     "yearsSuffix": "YEARS",
     "items": {
@@ -188,15 +198,16 @@
   },
   "chairmanMessage": {
     "eyebrow": "A MESSAGE FROM THE CHAIRMAN",
-    "title": "Chairman’s Message",
+    "title": "CHAIRMAN’S VISION",
     "chairman": "CHAIRMAN",
-    "messageLabel": "CHAIRMAN’S MESSAGE",
-    "error": "Failed to load Chairman’s Message."
+    "messageLabel": "CHAIRMAN’S VISION",
+    "error": "Failed to load Chairman’s VISION."
   },
   "executiveDirectorMessage": {
     "eyebrow": "A VISION FOR THE FUTURE",
     "ceo": "EXECUTIVE DIRECTOR",
-    "messageLabel": "EXECUTIVE DIRECTOR’S MESSAGE",
+    "title": "EXECUTIVE DIRECTOR'S VISION",
+    "messageLabel": "EXECUTIVE DIRECTOR’S VISION",
     "error": "Failed to load Executive Director’s Message."
   },
   "timeline": {
@@ -260,7 +271,7 @@
   },
   "aiAward": {
     "eyebrow": "A NEW ERA OF CREATIVITY",
-    "title": "Artificial Intelligence Video Award",
+    "title": "AI Video Award",
     "home": "Home",
     "imageEyebrow": "Fujairah Photography Award",
     "imageTitle": "AI & Innovation",
@@ -271,7 +282,7 @@
   "aiRegistration": {
     "eyebrow": "A NEW ERA OF CREATIVITY",
     "home": "Home",
-    "prevPageTitle": "Artificial Intelligence Video Award",
+    "prevPageTitle": "AI Video Award",
     "title": "AI Video Award Participation",
     "description": "Please complete your personal information and upload the required documents.",
     "personalInfo": "Personal Information",
@@ -447,6 +458,7 @@
     "getInTouch": "GET IN TOUCH",
     "emailLabel": "EMAIL",
     "phoneLabel": "PHONE",
+    "whatsappLabel": "WhatsApp",
     "locationLabel": "LOCATION",
     "nameLabel": "YOUR NAME",
     "subjectLabel": "SUBJECT",
@@ -689,8 +701,8 @@
   "auth": {
     "login": {
       "eyebrow": "MEMBER ACCESS",
-      "heading": "Welcome back.",
-      "description": "Sign in to continue your journey with Fujairah Photography Award.",
+      "heading": "Welcome to the World of Visual Creativity",
+      "description": "Sign in to manage your submissions and stay updated with the latest award news.",
       "email": "Email address",
       "emailPlaceholder": "Enter your email address",
       "password": "Password",
@@ -701,8 +713,8 @@
       "noAccount": "New to Fujairah Photography Award?",
       "create": "Create an account",
       "visualEyebrow": "A DIFFERENT PERSPECTIVE",
-      "visualHeading": "Every frame tells a story.",
-      "visualDescription": "Your next chapter in photography begins here.",
+      "visualHeading": "Your Journey to Excellence Begins Here",
+      "visualDescription": "Join a global community of photographers and share your creativity in shaping an inspiring visual landscape.",
       "secure": "A dedicated space for your award journey",
       "apiNotice": "Sign-in is not connected to the authentication API yet.",
       "powered": "Secure member access",
@@ -716,13 +728,13 @@
     },
     "register": {
       "requiredNote": "Required Fields",
-      "visualEyebrow": "JOIN THE AWARD",
-      "visualHeading": "Your Story Deserves to Be Seen.",
-      "visualDescription": "Become part of a creative community that celebrates photography, culture, and extraordinary perspectives.",
+      "visualEyebrow": "Welcome to the World of Visual Creativity",
+      "visualHeading": "Your Journey to Excellence Begins Here",
+      "visualDescription": "Join a global community of photographers and share your creativity in shaping an inspiring visual landscape.",
       "secure": "A CREATIVE SPACE. A LASTING LEGACY.",
       "eyebrow": "CREATE YOUR ACCOUNT",
-      "heading": "Join the Award",
-      "description": "Complete your details to create your Fujairah Photography Award account.",
+      "heading": "Welcome to the World of Visual Creativity",
+      "description": "Sign in to manage your submissions and stay updated with the latest award news.",
       "personalSection": "Personal Information",
       "personalDescription": "Tell us a little about yourself.",
       "name": "Full Name",
@@ -908,9 +920,9 @@
       "passportReplaceFile": "Replace passport file",
       "passportSelectedFile": "Selected file",
       "passportRemoveFile": "Remove selected file",
-      "passportFileTypes": "Accepted formats: JPG, PNG, or PDF. Maximum size: 5 MB.",
+      "passportFileTypes": "Accepted formats: JPG, PNG, or PDF. Maximum size: 3 MB.",
       "passportInvalidType": "Please select a JPG, PNG, or PDF file.",
-      "passportTooLarge": "The passport file must not exceed 5 MB.",
+      "passportTooLarge": "The passport file must not exceed 3 MB.",
       "saving": "Saving changes...",
       "saveSuccess": "Your profile has been updated successfully.",
       "saveError": "We couldn't update your profile. Please try again.",
@@ -952,7 +964,7 @@
       "pic2": "Photograph 2",
       "pic3": "Photograph 3",
       "profilePic": "Personal Photograph",
-      "imageHint": "Select an image file",
+      "imageHint": "Maximum size: 3 MB.",
       "chooseFile": "Choose a file",
       "fileSelected": "File selected",
       "browse": "Browse",
@@ -1136,7 +1148,34 @@
     "cancelledFromApp": "You cancelled the authentication through the UAE PASS app.",
     "cancelledFromWeb": "You cancelled the authentication through the UAE PASS website.",
     "authenticationFailed": "UAE PASS authentication failed. Please try again."
-  }
+  },
+
+
+  "privacyPolicy": {
+    "title": "Privacy Policy",
+    "eyebrow": "Fujairah Photography Award",
+    "home": "Home",
+    "articleLabel": "Privacy & Information",
+    "loading": "Loading privacy policy...",
+    "errorTitle": "Something went wrong",
+    "error": "We couldn't load the privacy policy. Please try again.",
+    "retry": "Try Again",
+    "emptyTitle": "No Content Available",
+    "empty": "Privacy policy content is currently unavailable."
+  },
+
+
+
+
+"photoGallerySections": {
+  "firstCategory": "First Category",
+  "secondCategory": "Second Category",
+  "thirdCategory": "Third Category",
+  "candidates": "Candidates"
+}
+
+
+
 
 
 

@@ -442,6 +442,33 @@
   flex-shrink: 0;
 }
 
+.toast {
+  position: relative;
+}
+
+.toastClose {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 14px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.toastClose:hover {
+  opacity: 1;
+}
+
 @media (max-width: 600px) {
   .termsFileCard {
     flex-wrap: wrap;

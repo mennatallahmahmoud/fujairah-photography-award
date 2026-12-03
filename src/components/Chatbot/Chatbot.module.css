@@ -26,7 +26,7 @@
   justify-content: center;
   border: 0;
   border-radius: 50%;
-  background: var(--chat-navy);
+  background: #8ecae6;
   color: #fff;
   box-shadow: 0 8px 28px rgba(25, 21, 79, 0.25);
   cursor: pointer;
@@ -38,7 +38,7 @@
 
 .launcher:hover {
   transform: translateY(-3px);
-  background: #25206c;
+  background: #8ecae6;
   box-shadow: 0 12px 32px rgba(25, 21, 79, 0.3);
 }
 
@@ -128,7 +128,7 @@
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
+  background: #8ecae6;
   color: #fff;
   font-family: Georgia, serif;
   font-size: 23px;
@@ -213,7 +213,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: var(--chat-navy);
+  background: #8ecae6;
   color: #fff;
   font-family: Georgia, serif;
   font-size: 15px;

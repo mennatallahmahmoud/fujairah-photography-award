@@ -135,7 +135,7 @@ const EMPTY_FORM: ProfileFormValues = {
   disabilityNotes: "",
 };
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
+const MAX_FILE_SIZE = 3 * 1024 * 1024;
 
 const ACCEPTED_FILE_TYPES = [
   "image/jpeg",

@@ -1,6 +1,7 @@
+
 /* =========================================================
    PAGE
-   ========================================================= */
+========================================================= */
 
 .aiAwardPage {
   position: relative;
@@ -59,380 +60,8 @@
 }
 
 /* =========================================================
-   PAGE HEADER
-   ========================================================= */
-
-.pageHeader {
-  position: relative;
-  z-index: 2;
-  min-height: 390px;
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  background: #19154f;
-}
-
-.headerPattern {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-
-  background-image:
-    linear-gradient(
-      90deg,
-      transparent 49.7%,
-      rgba(255, 255, 255, 0.025) 50%,
-      transparent 50.3%
-    ),
-    linear-gradient(
-      0deg,
-      transparent 49.7%,
-      rgba(255, 255, 255, 0.025) 50%,
-      transparent 50.3%
-    );
-
-  background-size: 65px 65px;
-}
-
-.headerPattern::before {
-  content: "";
-  position: absolute;
-  width: 580px;
-  height: 580px;
-  right: -260px;
-  top: -320px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-
-  box-shadow:
-    0 0 0 65px rgba(255, 255, 255, 0.022),
-    0 0 0 130px rgba(255, 255, 255, 0.015),
-    0 0 0 195px rgba(238, 108, 77, 0.025);
-}
-
-.headerPattern::after {
-  content: "";
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  left: 8%;
-  bottom: -240px;
-  border: 1px solid rgba(238, 108, 77, 0.18);
-  border-radius: 50%;
-
-  box-shadow:
-    0 0 0 55px rgba(238, 108, 77, 0.035),
-    0 0 0 110px rgba(238, 108, 77, 0.02);
-}
-
-/* =========================================================
-   AI BRAIN VISUAL
-========================================================= */
-
-.aiVisual {
-  position: absolute;
-  width: 495px;
-  height: 495px;
-  right: 6%;
-  top: -5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.95;
-}
-
-.aiGlow {
-  position: absolute;
-  width: 295px;
-  height: 295px;
-  border-radius: 50%;
-  background: rgba(238, 108, 77, 0.17);
-  filter: blur(85px);
-}
-
-.aiGrid {
-  position: absolute;
-  width: 355px;
-  height: 355px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 50%;
-
-  box-shadow:
-    0 0 0 35px rgba(255, 255, 255, 0.025),
-    0 0 0 75px rgba(255, 255, 255, 0.018);
-}
-
-.aiOrbit {
-  position: absolute;
-  width: 375px;
-  height: 375px;
-  border: 1px solid rgba(238, 108, 77, 0.35);
-  border-radius: 50%;
-  transform: rotate(-25deg);
-}
-
-.aiOrbit::before,
-.aiOrbit::after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 50%;
-}
-
-.aiOrbit::before {
-  inset: 28px;
-}
-
-.aiOrbit::after {
-  inset: 65px;
-  border-color: rgba(238, 108, 77, 0.2);
-}
-
-.orbitDot {
-  position: absolute;
-  top: 48px;
-  right: 62px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #ee6c4d;
-
-  box-shadow:
-    0 0 12px rgba(238, 108, 77, 0.9),
-    0 0 28px rgba(238, 108, 77, 0.5);
-}
-
-.aiOrbitInner {
-  position: absolute;
-  width: 255px;
-  height: 255px;
-  border: 1px dashed rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-}
-
-.aiBrain {
-  position: relative;
-  z-index: 2;
-  width: 200px;
-  height: 200px;
-  stroke: #ee6c4d;
-  stroke-width: 0.9;
-  opacity: 0.95;
-
-  filter:
-    drop-shadow(0 0 12px rgba(238, 108, 77, 0.4))
-    drop-shadow(0 0 30px rgba(238, 108, 77, 0.16));
-}
-
-.aiNode {
-  position: absolute;
-  z-index: 3;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ee6c4d;
-
-  box-shadow:
-    0 0 12px rgba(238, 108, 77, 0.8),
-    0 0 25px rgba(238, 108, 77, 0.4);
-}
-
-.nodeOne {
-  top: 75px;
-  right: 130px;
-}
-
-.nodeTwo {
-  bottom: 95px;
-  right: 75px;
-}
-
-.nodeThree {
-  top: 155px;
-  left: 65px;
-}
-
-.nodeFour {
-  bottom: 80px;
-  left: 155px;
-}
-
-
-/* =========================================================
-   HEADER CONTENT
-   ========================================================= */
-
-.headerInner {
-  position: relative;
-  z-index: 2;
-  width: min(1380px, calc(100% - 100px));
-  margin: 0 auto;
-  padding: 0 0 40px;
-}
-
-.headerContent {
-  max-width: 800px;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 24px;
-  color: #ee6c4d;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-}
-
-.eyebrowLine {
-  width: 32px;
-  height: 1px;
-  flex-shrink: 0;
-  background: #ee6c4d;
-}
-
-.headerContent h1 {
-  margin: 0;
-  color: #ffffff;
-  font-size: clamp(30px, 4.2vw, 54px);
-  line-height: 0.9;
-  font-weight: 600;
-}
-
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-top: 30px;
-  color: rgba(255, 255, 255, 0.35);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.breadcrumb a {
-  color: rgba(255, 255, 255, 0.8);
-  transition: color 0.25s ease;
-}
-
-.breadcrumb a:hover {
-  color: #ee6c4d;
-}
-
-/* =========================================================
-   HEADER RTL
-   ========================================================= */
-
-:global([dir="rtl"]) .headerPattern::before {
-  right: auto;
-  left: -260px;
-}
-
-:global([dir="rtl"]) .headerPattern::after {
-  left: auto;
-  right: 8%;
-}
-
-:global([dir="rtl"]) .headerContent {
-  margin-left: auto;
-}
-
-:global([dir="rtl"]) .eyebrow,
-:global([dir="rtl"]) .breadcrumb {
-  letter-spacing: 0;
-}
-
-/* =========================================================
-   HEADER RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 1050px) {
-  .pageHeader {
-    min-height: 420px;
-  }
-
-  .headerInner {
-    width: calc(100% - 70px);
-  }
-}
-
-@media (max-width: 768px) {
-  .pageHeader {
-    min-height: 370px;
-    margin-bottom: 38px;
-  }
-
-  .headerInner {
-    width: calc(100% - 40px);
-    padding: 50px 0;
-  }
-
-  .headerContent {
-    max-width: 100%;
-  }
-
-  .headerContent h1 {
-    max-width: 620px;
-    font-size: clamp(42px, 9vw, 64px);
-    line-height: 1.08;
-  }
-
-  .eyebrow {
-    gap: 10px;
-    margin-bottom: 20px;
-    font-size: 9px;
-    letter-spacing: 0.17em;
-  }
-
-  .eyebrowLine {
-    width: 25px;
-  }
-
-  .breadcrumb {
-    margin-top: 24px;
-    font-size: 9px;
-  }
-}
-
-@media (max-width: 480px) {
-  .pageHeader {
-    min-height: 330px;
-    margin-bottom: 28px;
-  }
-
-  .headerInner {
-    width: calc(100% - 36px);
-    padding: 65px 0;
-  }
-
-  .headerContent h1 {
-    font-size: 43px;
-    line-height: 1.12;
-    letter-spacing: -0.04em;
-  }
-
-  .eyebrow {
-    font-size: 8px;
-    gap: 9px;
-  }
-
-  .eyebrowLine {
-    width: 22px;
-  }
-
-  .breadcrumb {
-    margin-top: 20px;
-    font-size: 8px;
-    gap: 8px;
-  }
-}
-
-/* =========================================================
    MAIN SECTION
-   ========================================================= */
+========================================================= */
 
 .section {
   position: relative;
@@ -442,26 +71,26 @@
 
 .container {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  align-items: center;
-  gap: 65px;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
   width: min(1380px, calc(100% - 100px));
-  min-height: 680px;
   margin: 0 auto;
-  padding: 65px;
+  padding: 45px;
   overflow: hidden;
   border-radius: 18px;
-  background-color: #19154f;
+  background-color: #c8cacb;
   color: #fff;
 }
 
 /* =========================================================
    CONTAINER DECORATIVE PATTERN
-   ========================================================= */
+========================================================= */
 
 .containerPattern {
   position: absolute;
+  z-index: -1;
   inset: 0;
   pointer-events: none;
   opacity: 0.45;
@@ -499,34 +128,34 @@
 }
 
 /* =========================================================
-   VISUAL SIDE
-   ========================================================= */
+   FULL WIDTH MEDIA
+========================================================= */
 
 .visual {
   position: relative;
   z-index: 1;
-  grid-column: 2;
-  grid-row: 1;
   width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
   animation: fadeIn 0.8s ease both;
 }
 
 .visualFrame {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1.05;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111039;
 }
 
 .visualBackground {
-  position: relative;
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
   overflow: hidden;
+  isolation: isolate;
   background:
     radial-gradient(
       circle at 50% 45%,
@@ -543,122 +172,224 @@
 }
 
 .visualBackground:hover .awardImage {
-  transform: scale(1.04);
+  transform: scale(1.035);
 }
 
-.imageCaption {
+/* =========================================================
+   IMAGE FALLBACK
+========================================================= */
+
+.rings {
   position: absolute;
-  z-index: 2;
-  left: 30px;
-  right: 30px;
-  bottom: 30px;
+  width: 330px;
+  height: 330px;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  justify-content: center;
 }
 
-.imageCaption span {
+.rings span {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(238, 108, 77, 0.25);
+  border-radius: 50%;
+}
+
+.rings span:nth-child(2) {
+  width: 78%;
+  height: 78%;
+}
+
+.rings span:nth-child(3) {
+  width: 56%;
+  height: 56%;
+}
+
+.rings span:nth-child(4) {
+  width: 34%;
+  height: 34%;
+}
+
+.symbol {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #ee6c4d;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
-.imageCaption strong {
+.sparkle {
+  position: absolute;
+  top: -12px;
+  right: -15px;
   color: #fff;
-  font-size: clamp(20px, 2.2vw, 30px);
-  font-weight: 500;
 }
 
-.corner {
+/* =========================================================
+   CAMERA DETAILS
+========================================================= */
+
+/* 4K - TOP RIGHT INSIDE IMAGE */
+
+.cameraTopBar {
+  position: absolute;
+  z-index: 3;
+  top: 25px;
+  right: 25px;
+  display: flex;
+  align-items: center;
+}
+
+.cameraQuality {
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(17, 16, 57, 0.3);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  backdrop-filter: blur(5px);
+}
+
+/* CAMERA GRID */
+
+.cameraGrid {
   position: absolute;
   z-index: 2;
-  width: 28px;
-  height: 28px;
+  inset: 12% 10%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: none;
+}
+
+.cameraGrid span:first-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cameraGrid span:last-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* =========================================================
+   FOCUS CORNERS - OUTSIDE IMAGE
+========================================================= */
+
+.focusOverlay {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.focusCorner {
+  position: absolute;
+  width: 35px;
+  height: 35px;
   border-color: #ee6c4d;
   border-style: solid;
+  opacity: 0.95;
 }
 
-.cornerTop {
-  top: 18px;
-  left: 18px;
-  border-width: 1px 0 0 1px;
+.focusTopLeft {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
 }
 
-.cornerBottom {
-  right: 18px;
-  bottom: 18px;
-  border-width: 0 1px 1px 0;
+.focusTopRight {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
 }
 
-.visualMeta {
+.focusBottomLeft {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+
+.focusBottomRight {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+}
+
+/* =========================================================
+   REC - BOTTOM LEFT OF THE WHOLE CARD
+========================================================= */
+
+.cameraBottomBar {
+  position: relative;
+  z-index: 2;
   display: flex;
-  justify-content: flex-end;
-  margin-top: 16px;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  direction: ltr;
+  margin-top: -12px;
+}
+
+.recordIndicator {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ff625b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.recordDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff4848;
+  box-shadow: 0 0 12px rgba(255, 72, 72, 0.8);
+  animation: recordPulse 1.5s ease-in-out infinite;
+}
+
+/* RECORDING ANIMATION */
+
+@keyframes recordPulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(255, 72, 72, 0.8);
+  }
+
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 3px rgba(255, 72, 72, 0.3);
+  }
 }
 
 /* =========================================================
    CONTENT
-   ========================================================= */
+========================================================= */
 
 .content {
   position: relative;
   z-index: 1;
-  grid-column: 1;
-  grid-row: 1;
-  animation: slideIn 0.8s ease both;
-}
-
-.contentHeading {
-  position: relative;
-}
-
-.contentEyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  color: #ee6c4d;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.contentEyebrow::before {
-  content: "";
-  display: block;
-  width: 30px;
-  height: 1px;
-  background-color: #ee6c4d;
-}
-
-.contentLine {
-  display: none;
-}
-
-.content h2 {
-  margin: 0 0 26px;
-  color: #fff;
-  font-size: clamp(30px, 3vw, 46px);
-  font-weight: 600;
-  line-height: 1.25;
+  width: 100%;
+  animation: fadeIn 0.8s ease both;
 }
 
 .short {
+  margin-bottom: 18px;
   color: #ee6c4d;
-  font-size: 18px;
-  font-weight: bold;
-  line-height: 2;
-  margin-bottom: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.short p {
+  margin: 0;
 }
 
 .description {
-  color: rgba(255, 255, 255, 0.72);
+  color: #19154fe6;
   font-size: 15px;
   font-weight: 400;
   line-height: 2;
@@ -672,39 +403,22 @@
   margin-bottom: 0;
 }
 
-.contentFooter {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 32px;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 13px;
-}
-
-.footerIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ee6c4d;
-}
+/* =========================================================
+   REGISTER BUTTON
+========================================================= */
 
 .bottomActions {
+  width: 100%;
   margin-top: 35px;
 }
 
-/* =========================================================
-   BUTTON
-   ========================================================= */
-
 .mainButton {
-  width: 100%;
   position: relative;
   z-index: 20;
   display: inline-block;
-  align-self: flex-start;
   box-sizing: border-box;
-  padding: 0.8em 1.5em;
-  margin-top: auto;
+  width: 100%;
+  padding: 0.9em 1.5em;
   border: 2px solid #ee6c4d;
   border-radius: 0;
   background: #ee6c4d;
@@ -712,7 +426,7 @@
   cursor: pointer;
   pointer-events: auto;
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 700;
   letter-spacing: 0.05em;
   outline: none;
   overflow: visible;
@@ -732,7 +446,6 @@
   content: "";
   transform: translateY(-50%);
   transform-origin: center;
-
   transition:
     background 0.3s linear,
     width 0.3s linear;
@@ -743,7 +456,7 @@
   padding-inline-start: 2em;
   color: #fff;
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 700;
   line-height: 1.33333em;
   text-align: center;
   text-transform: uppercase;
@@ -756,8 +469,7 @@
   left: 0.625rem;
   width: 1.5625rem;
   height: 2px;
-  background: #19154f;
-
+  background: #c9c9c9;
   transition:
     width 0.5s ease-out,
     left 0.3s ease-out;
@@ -769,8 +481,7 @@
   bottom: -3px;
   width: 1.5625rem;
   height: 2px;
-  background: #19154f;
-
+  background: #c9c9c9;
   transition:
     width 0.5s ease-out,
     right 0.3s ease-out;
@@ -782,8 +493,7 @@
   bottom: -3px;
   width: 0.625rem;
   height: 2px;
-  background: #19154f;
-
+  background: #c9c9c9;
   transition:
     width 0.5s ease-out,
     right 0.3s ease-out;
@@ -816,38 +526,13 @@
 }
 
 .mainButton:focus-visible {
-  outline: 2px solid var(--ai-navy);
+  outline: 2px solid #ee6c4d;
   outline-offset: 4px;
 }
 
 /* =========================================================
-   API IMAGE
-   ========================================================= */
-
-.imageWrapper {
-  position: relative;
-  width: 100%;
-  height: 440px;
-  overflow: hidden;
-  border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.08);
-  animation: fadeIn 0.8s ease both;
-}
-
-.image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s ease;
-}
-
-.imageWrapper:hover .image {
-  transform: scale(1.04);
-}
-
-/* =========================================================
    LOADING SKELETON
-   ========================================================= */
+========================================================= */
 
 .skeletonBlock {
   position: relative;
@@ -893,9 +578,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0;
   width: 100%;
-  min-height: 350px;
 }
 
 .skeletonEyebrow {
@@ -903,13 +586,6 @@
   height: 12px;
   margin-bottom: 25px;
   border-radius: 999px;
-}
-
-.skeletonTitle {
-  width: 78%;
-  height: 38px;
-  margin-bottom: 32px;
-  border-radius: 4px;
 }
 
 .skeletonDescription {
@@ -956,7 +632,7 @@
 
 /* =========================================================
    SKELETON ANIMATIONS
-   ========================================================= */
+========================================================= */
 
 @keyframes aiAwardSkeletonShimmer {
   100% {
@@ -971,74 +647,8 @@
 }
 
 /* =========================================================
-   SKELETON RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 1050px) {
-  .skeletonContent {
-    min-height: 320px;
-  }
-
-  .skeletonTitle {
-    height: 32px;
-  }
-}
-
-@media (max-width: 768px) {
-  .skeletonContent {
-    min-height: 280px;
-  }
-
-  .skeletonEyebrow {
-    margin-bottom: 20px;
-  }
-
-  .skeletonTitle {
-    width: 85%;
-    height: 30px;
-    margin-bottom: 25px;
-  }
-
-  .skeletonDescription,
-  .skeletonDescriptionSecondary {
-    gap: 13px;
-  }
-}
-
-@media (max-width: 480px) {
-  .skeletonContent {
-    min-height: 250px;
-  }
-
-  .skeletonEyebrow {
-    width: 95px;
-    height: 10px;
-  }
-
-  .skeletonTitle {
-    width: 90%;
-    height: 26px;
-  }
-
-  .skeletonDescription .skeletonBlock,
-  .skeletonDescriptionSecondary .skeletonBlock {
-    height: 10px;
-  }
-}
-
-/* =========================================================
-   REDUCED MOTION
-   ========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .skeletonBlock::after {
-    animation: none;
-  }
-}
-
-/* =========================================================
-   ANIMATIONS
-   ========================================================= */
+   GENERAL ANIMATIONS
+========================================================= */
 
 @keyframes fadeIn {
   from {
@@ -1052,53 +662,9 @@
   }
 }
 
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(25px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInRtl {
-  from {
-    opacity: 0;
-    transform: translateX(-25px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes shimmer {
-  100% {
-    transform: translateX(100%);
-  }
-}
-
 /* =========================================================
    RTL
-   ========================================================= */
-
-:global([dir="rtl"]) .visual {
-  grid-column: 2;
-}
-
-:global([dir="rtl"]) .aiVisual {
-  right: auto;
-  left: 6%;
-}
-
-:global([dir="rtl"]) .content {
-  grid-column: 1;
-  animation-name: slideInRtl;
-}
+========================================================= */
 
 :global([dir="rtl"]) .containerPattern::before {
   left: auto;
@@ -1110,85 +676,72 @@
   left: -250px;
 }
 
-
 /* =========================================================
    TABLET
-   ========================================================= */
+========================================================= */
 
 @media (max-width: 1050px) {
   .container {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-    padding: 45px;
-    min-height: 600px;
+    gap: 32px;
+    padding: 40px;
   }
 
-  .imageWrapper,
-  .skeletonImage {
-    height: 360px;
-  }
-
-  .content h2 {
-    font-size: 34px;
-  }
-
-  .visualFrame {
-    aspect-ratio: 1 / 1.1;
+  .section {
+    padding: 50px 0;
   }
 }
 
 /* =========================================================
    MOBILE
-   ========================================================= */
+========================================================= */
 
 @media (max-width: 768px) {
   .section {
-    padding-bottom: 80px;
+    padding: 35px 0 80px;
   }
 
   .container {
-    grid-template-columns: 1fr;
-    gap: 35px;
     width: calc(100% - 50px);
-    min-height: auto;
-    padding: 35px;
+    gap: 28px;
+    padding: 28px;
+    border-radius: 14px;
   }
 
-  .visual,
-  :global([dir="rtl"]) .visual {
-    grid-column: 1;
-    grid-row: 1;
+  .visual {
+    padding: 10px;
   }
 
-  .aiVisual {
-    width: 460px;
-    height: 460px;
-    right: -200px;
-    opacity: 0.32;
+  .visualFrame {
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
   }
 
-  :global([dir="rtl"]) .aiVisual {
-    right: auto;
-    left: -200px;
+  .focusCorner {
+    width: 26px;
+    height: 26px;
   }
 
-  .content,
-  :global([dir="rtl"]) .content {
-    grid-column: 1;
-    grid-row: 2;
+  .cameraTopBar {
+    top: 18px;
+    right: 18px;
   }
 
-  .imageWrapper,
-  .skeletonImage {
-    height: 360px;
+  .cameraQuality {
+    padding: 5px 7px;
+    font-size: 8px;
   }
 
-  .content {
-    padding: 0;
+  .recordIndicator {
+    font-size: 9px;
   }
 
-  .content h2 {
-    font-size: 32px;
+  .recordDot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .short {
+    font-size: 17px;
   }
 
   .description {
@@ -1196,74 +749,103 @@
     line-height: 1.9;
   }
 
-  .visualFrame {
-    aspect-ratio: 1 / 0.85;
+  .bottomActions {
+    margin-top: 28px;
   }
-  
 }
 
 /* =========================================================
    SMALL MOBILE
-   ========================================================= */
+========================================================= */
 
 @media (max-width: 480px) {
   .section {
-    padding-bottom: 60px;
+    padding: 25px 0 60px;
   }
 
   .container {
     width: calc(100% - 36px);
-    gap: 28px;
-    padding: 22px;
+    gap: 24px;
+    padding: 18px;
     border-radius: 12px;
   }
 
-  .imageWrapper,
-  .skeletonImage {
-    height: 260px;
-  }
-
-  .visualFrame {
-    aspect-ratio: 1 / 0.9;
+  .visual {
     padding: 8px;
   }
 
-  .aiVisual {
-    right: -245px;
-    opacity: 0.25;
+  .visualFrame {
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
   }
 
-  :global([dir="rtl"]) .aiVisual {
-    right: auto;
-    left: -245px;
+  .focusCorner {
+    width: 19px;
+    height: 19px;
   }
 
-  .imageCaption {
-    left: 20px;
-    right: 20px;
-    bottom: 20px;
+  .cameraTopBar {
+    top: 13px;
+    right: 13px;
   }
 
-  .contentEyebrow {
-    margin-bottom: 16px;
-    font-size: 10px;
+  .cameraQuality {
+    padding: 4px 6px;
+    font-size: 7px;
   }
 
-  .content h2 {
-    margin-bottom: 18px;
-    font-size: 28px;
+  .cameraGrid {
+    inset: 15% 10%;
+  }
+
+  .recordIndicator {
+    gap: 6px;
+    font-size: 8px;
+  }
+
+  .recordDot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .rings {
+    width: 200px;
+    height: 200px;
+  }
+
+  .short {
+    margin-bottom: 12px;
+    font-size: 15px;
   }
 
   .description {
     font-size: 13px;
   }
 
-  .contentFooter {
-    font-size: 12px;
-  }
-
   .bottomActions {
-    margin-top: 28px;
+    margin-top: 24px;
   }
 
+  .mainButton {
+    font-size: 14px;
+  }
+
+  .buttonText {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .recordDot,
+  .skeletonBlock::after {
+    animation: none;
+  }
+
+  .awardImage {
+    transition: none;
+  }
 }

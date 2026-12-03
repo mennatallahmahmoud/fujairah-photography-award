@@ -75,6 +75,35 @@ export async function getNews(
   return result;
 }
 
+export async function getNewsYears(
+  locale: "en" | "ar",
+): Promise<string[]> {
+  const firstPage = await getNews(locale, 1);
+
+  const allNews = [...firstPage.data];
+
+  if (firstPage.meta.last_page > 1) {
+    const remainingPages = await Promise.all(
+      Array.from(
+        { length: firstPage.meta.last_page - 1 },
+        (_, index) => getNews(locale, index + 2),
+      ),
+    );
+
+    remainingPages.forEach((page) => {
+      allNews.push(...page.data);
+    });
+  }
+
+  return Array.from(
+    new Set(
+      allNews
+        .map((item) => item.date?.slice(0, 4))
+        .filter((year): year is string => /^\d{4}$/.test(year ?? "")),
+    ),
+  ).sort((a, b) => Number(b) - Number(a));
+}
+
 export type NewsDetails = {
   id: number;
   title: string;

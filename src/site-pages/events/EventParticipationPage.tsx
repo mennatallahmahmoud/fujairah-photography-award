@@ -22,6 +22,7 @@ import {
 } from "@/services/site/events";
 
 import styles from "./EventParticipationPage.module.css";
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
 
 type EventParticipationPageProps = {
   eventId: string;
@@ -213,48 +214,25 @@ export default function EventParticipationPage({
     <main className={styles.page}>
       {/* PAGE HEADER */}
 
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern} />
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{t("eyebrow")}</span>
-            </div> */}
-
-            <h1>{t("pageTitle")}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{t("home")}</Link>
-              <span>/</span>
-
-              <Link href={categoryPath}>
-                {isWorkshop
-                  ? t("workshops")
-                  : t("rounds")}
-              </Link>
-
-              <span>/</span>
-
-
-              <Link
-                href={
-                  isWorkshop
-                    ? `/events/workshops/details/?id=${encodeURIComponent(String(event.id))}`
-                    : `/events/rounds/details/?id=${encodeURIComponent(String(event.id))}`
-                }
-              >
-                {event.title}
-              </Link>
-
-
-              <span>/</span>
-              <span>{t("pageTitle")}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerPageHeader
+        title={t("pageTitle")}
+        homeLabel={t("home")}
+        variant="compact"
+        breadcrumbs={[
+          { label: t("home"), href: "/" },
+          {
+            label: isWorkshop ? t("workshops") : t("rounds"),
+            href: categoryPath,
+          },
+          {
+            label: event.title,
+            href: isWorkshop
+              ? `/events/workshops/details/?id=${encodeURIComponent(String(event.id))}`
+              : `/events/rounds/details/?id=${encodeURIComponent(String(event.id))}`,
+          },
+          { label: t("pageTitle") },
+        ]}
+      />
 
       {/* PARTICIPATION */}
 

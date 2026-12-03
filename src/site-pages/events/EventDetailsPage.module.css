@@ -64,138 +64,6 @@
 }
 
 /* =========================================================
-   PAGE HEADER
-   ========================================================= */
-
-.pageHeader {
-  position: relative;
-  z-index: 2;
-  min-height: 390px;
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  background: #19154f;
-}
-
-/* =========================================================
-   HEADER PATTERN
-   ========================================================= */
-
-.headerPattern {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(
-      90deg,
-      transparent 49.7%,
-      rgba(255, 255, 255, 0.032) 50%,
-      transparent 50.3%
-    ),
-    linear-gradient(
-      0deg,
-      transparent 49.7%,
-      rgba(255, 255, 255, 0.032) 50%,
-      transparent 50.3%
-    );
-  background-size: 75px 75px;
-}
-
-.headerPattern::before {
-  content: "";
-  position: absolute;
-  width: 600px;
-  height: 600px;
-  right: -310px;
-  top: -260px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 65px rgba(255, 255, 255, 0.025),
-    0 0 0 130px rgba(255, 255, 255, 0.018),
-    0 0 0 195px rgba(255, 255, 255, 0.012);
-}
-
-.headerPattern::after {
-  content: "";
-  position: absolute;
-  width: 330px;
-  height: 330px;
-  left: 8%;
-  bottom: -240px;
-  border: 1px solid rgba(238, 108, 77, 0.18);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 55px rgba(238, 108, 77, 0.045),
-    0 0 0 110px rgba(238, 108, 77, 0.025);
-}
-
-/* =========================================================
-   HEADER CONTENT
-   ========================================================= */
-
-.headerInner {
-  position: relative;
-  z-index: 2;
-  width: min(1380px, calc(100% - 100px));
-  margin: 0 auto;
-  padding: 0 0 40px;
-}
-
-.headerContent {
-  max-width: 800px;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 24px;
-  color: #ee6c4d;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-}
-
-.eyebrowLine {
-  width: 32px;
-  height: 1px;
-  flex-shrink: 0;
-  background: #ee6c4d;
-}
-
-.headerContent h1 {
-  margin: 0;
-  color: #ffffff;
-  font-size: clamp(46px, 5.8vw, 86px);
-  line-height: 0.9;
-  font-weight: 600;
-  letter-spacing: -0.06em;
-}
-
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-top: 30px;
-  color: rgba(255, 255, 255, 0.35);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.breadcrumb a {
-  color: rgba(255, 255, 255, 0.8);
-  text-decoration: none;
-  transition: color 0.25s ease;
-}
-
-.breadcrumb a:hover {
-  color: #ee6c4d;
-}
-
-/* =========================================================
    EVENT HERO
    ========================================================= */
 
@@ -824,10 +692,6 @@
     width: calc(100% - 70px);
   }
 
-  .pageHeader {
-    min-height: 410px;
-  }
-
   /* EVENT HERO */
 
   .heroInner {
@@ -857,10 +721,6 @@
 
 @media (max-width: 768px) {
 
-   .pageHeader {
-    min-height: 340px;
-  }
-
   .headerPattern::before {
     width: 440px;
     height: 440px;
@@ -889,10 +749,6 @@
 
   .eyebrowLine {
     width: 24px;
-  }
-
-  .headerContent h1 {
-    font-size: clamp(52px, 15vw, 80px);
   }
 
   .breadcrumb {
@@ -1073,14 +929,6 @@
    ========================================================= */
 
 @media (max-width: 480px) {
-
-  .pageHeader {
-    min-height: 250px;
-  }
-
-  .headerContent h1 {
-    font-size: 48px;
-  }
 
   .eventHero {
     padding: 48px 0 65px;

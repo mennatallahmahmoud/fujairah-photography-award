@@ -180,6 +180,10 @@
 
   opacity: 0;
   transform: translateX(8px);
+  white-space: pre-line;
+  line-height: 1.5;
+  text-align: right;
+
 
   transition:
     opacity 0.35s ease,

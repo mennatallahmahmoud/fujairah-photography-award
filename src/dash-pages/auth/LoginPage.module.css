@@ -34,7 +34,6 @@
   background-size: 120px 120px;
 }
 
-/* Main page signature circles */
 
 .loginPage::before {
   position: absolute;
@@ -114,7 +113,7 @@
 }
 
 .visualImage {
-  background-image: url("/images/dash-bg.jpg");
+  background-image: url("/images/2.jpg");
   background-position: center;
   background-size: cover;
   transform: scale(1.015);

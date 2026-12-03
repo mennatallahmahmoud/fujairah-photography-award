@@ -1,4 +1,7 @@
 
+
+
+
 "use client";
 
 import Image from "next/image";
@@ -18,6 +21,7 @@ import arMessages from "@/messages/ar.json";
 import { getNewsById, type NewsDetails } from "@/services/site/news";
 
 import styles from "./NewsDetailsPage.module.css";
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
 
 interface NewsDetailsPageProps {
   newsId: string;
@@ -192,25 +196,29 @@ export default function NewsDetailsPage({
         className={styles.page}
         dir={locale === "ar" ? "rtl" : "ltr"}
       >
-        <section className={styles.pageHeader}>
-          <div className={styles.headerPattern} />
-          <div className={styles.headerInner}>
-            <div className={styles.skeletonEyebrow} />
-            <div className={styles.skeletonHeaderTitle} />
-            <div className={styles.skeletonBreadcrumb} />
-          </div>
-        </section>
+      <InnerPageHeader
+        title={t.title}
+        homeLabel={t.home}
+        variant="compact"
+        breadcrumbs={[
+          { label: t.home, href: "/" },
+          { label: t.news, href: "/media/news" },
+          { label: t.title },
+        ]}
+      />
 
         <section className={styles.newsHero}>
           <div className={styles.newsHeroInner}>
+            <div className={styles.skeletonMetaBar}>
+              <div className={styles.skeletonDate} />
+              <div className={styles.skeletonShare} />
+            </div>
+
             <div className={styles.skeletonImage} />
 
-            <div className={styles.skeletonContent}>
-              <div className={styles.skeletonDate} />
+            <div className={styles.skeletonFeatureTitle}>
               <div className={styles.skeletonTitle} />
               <div className={styles.skeletonTitleShort} />
-              <div className={styles.skeletonDivider} />
-              <div className={styles.skeletonShare} />
             </div>
           </div>
         </section>
@@ -268,57 +276,32 @@ export default function NewsDetailsPage({
       className={styles.page}
       dir={locale === "ar" ? "rtl" : "ltr"}
     >
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern} />
+      <InnerPageHeader
+        title={`${news.title.slice(0, 30)}...`}
+        homeLabel={t.home}
+        variant="compact"
+        breadcrumbs={[
+          { label: t.home, href: "/" },
+          { label: t.news, href: "/media/news" },
+          { label: news.title },
+        ]}
+        backgroundImage="/images/timeline.jpeg"
+      />
 
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{t.eyebrow}</span>
-            </div> */}
-
-            <h1>{t.title}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{t.home}</Link>
-              <span>/</span>
-              <Link href="/media/news">{t.news}</Link>
-              <span>/</span>
-              <span>{news.title}</span>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className={styles.newsHero}>
         <div className={styles.newsHeroInner}>
-          <div className={styles.featureImage}>
-            <Image
-              src={news.image}
-              alt={news.title}
-              fill
-              priority
-              sizes="(max-width: 900px) 100vw, 50vw"
-              className={styles.featureImageElement}
-            />
-            <div className={styles.imageOverlay} />
-          </div>
-
-          <div className={styles.heroContent}>
+          {/* DATE & SHARE */}
+          <div className={styles.newsMetaBar}>
             <div className={styles.dateBlock}>
               <div className={styles.dateIcon}>
-                <CalendarDays size={23} strokeWidth={1.25} />
+                <CalendarDays size={21} strokeWidth={1.25} />
               </div>
 
               <div className={styles.dateText}>
                 <strong>{formatDate(news.date)}</strong>
               </div>
             </div>
-
-            <h2>{news.title}</h2>
-
-            <div className={styles.heroDivider} />
 
             <div className={styles.share}>
               <span className={styles.shareLabel}>
@@ -415,7 +398,7 @@ export default function NewsDetailsPage({
                       strokeWidth="1.7"
                     />
                     <path
-                      d="M8.8 8.4c.2-.45.4-.46.73-.47h.47c.18 0 .38.07.47.35l.67 1.62c.08.2.06.37-.07.55l-.48.61c-.1.13-.2.22-.08.43.3.52.75 1.05 1.32 1.5.58.46 1.2.8 1.75 1 .22.08.35.04.47-.1l.58-.68c.13-.16.28-.19.48-.1l1.52.72c.22.1.34.17.39.3.05.14.03.78-.3 1.12-.33.34-1.15.55-1.62.46-.44-.08-1.01-.28-1.72-.62-.7-.34-1.3-.76-1.85-1.2-.55-.45-1.02-.94-1.42-1.43-.4-.49-.78-1.08-1.08-1.75-.3-.68-.4-1.23-.41-1.65-.01-.42.16-.86.28-1.14Z"
+                      d="M8.8 8.4c.2-.45.4-.46.73-.47h.47c.18 0 .38.07.47.35l.67 1.62c.08.2.06.37-.07.55l-.48.61c-.1.13-.2.22-.08.43.3.52.75 1.05 1.32 1.5.58.46 1.2.8 1.75 1 .22.08.35.04.47-.1l.58-.68c.13-.16.28-.19.48-.1l1.52.72c.22.1.34.17.39.3.05.14-.3.78-.3 1.12-.33.34-1.15.55-1.62.46-.44-.08-1.01-.28-1.72-.62-.7-.34-1.3-.76-1.85-1.2-.55-.45-1.02-.94-1.42-1.43-.4-.49-.78-1.08-1.08-1.75-.3-.68-.4-1.23-.41-1.65-.01-.42.16-.86.28-1.14Z"
                       fill="currentColor"
                     />
                   </svg>
@@ -451,8 +434,27 @@ export default function NewsDetailsPage({
               </div>
             </div>
           </div>
+
+          {/* FEATURE IMAGE */}
+          <div className={styles.featureImage}>
+            <Image
+              src={news.image}
+              alt={news.title}
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 65vw"
+              className={styles.featureImageElement}
+            />
+            <div className={styles.imageOverlay} />
+          </div>
+
+          {/* NEWS TITLE */}
+          <div className={styles.heroContent}>
+            <h2>{news.title}</h2>
+          </div>
         </div>
       </section>
+
 
       <section className={styles.storySection}>
         <article

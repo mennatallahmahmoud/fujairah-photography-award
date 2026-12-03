@@ -1,0 +1,941 @@
+/* =========================================================
+   GALLERY PAGE
+   ========================================================= */
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+
+  background-color: #f8f6f2;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    );
+
+  background-size: 120px 120px;
+  color: #19154f;
+}
+
+/* =========================================================
+   PAGE SIGNATURE PATTERN
+   ========================================================= */
+
+.page::before {
+  content: "";
+
+  position: absolute;
+  z-index: 0;
+
+  width: 900px;
+  height: 900px;
+
+  top: 500px;
+  right: -470px;
+
+  border: 1px solid rgba(25, 21, 79, 0.09);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 80px rgba(25, 21, 79, 0.035),
+    0 0 0 160px rgba(25, 21, 79, 0.025),
+    0 0 0 240px rgba(25, 21, 79, 0.018),
+    0 0 0 320px rgba(25, 21, 79, 0.012);
+
+  pointer-events: none;
+}
+
+.page::after {
+  content: "";
+
+  position: absolute;
+  z-index: 0;
+
+  width: 650px;
+  height: 650px;
+
+  left: -430px;
+  top: 58%;
+
+  border: 1px solid rgba(238, 108, 77, 0.1);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 70px rgba(238, 108, 77, 0.035),
+    0 0 0 140px rgba(238, 108, 77, 0.022),
+    0 0 0 210px rgba(238, 108, 77, 0.014);
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   GALLERY SECTION
+   ========================================================= */
+
+.gallerySection {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  padding: 65px 0 100px;
+}
+
+.galleryContainer {
+  width: min(1380px, calc(100% - 100px));
+  margin: 0 auto;
+}
+
+/* =========================================================
+   SECTIONS WRAPPER
+   ========================================================= */
+
+.sectionsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 75px;
+}
+
+/* =========================================================
+   CATEGORY SECTION
+   ========================================================= */
+
+.categorySection {
+  position: relative;
+  width: 100%;
+}
+
+/* =========================================================
+   CATEGORY HEADING
+   ========================================================= */
+
+.categoryHeading {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  margin-bottom: 28px;
+}
+
+.categoryHeadingContent {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  flex-shrink: 0;
+}
+
+.categoryNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid rgba(238, 108, 77, 0.4);
+  border-radius: 50%;
+
+  color: #ee6c4d;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.categoryHeading h2 {
+  margin: 0;
+
+  color: #19154f;
+
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.headingLine {
+  flex: 1;
+  height: 1px;
+
+  background: rgba(25, 21, 79, 0.13);
+}
+
+.imageCount {
+  flex-shrink: 0;
+
+  color: #8f8d96;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* =========================================================
+   IMAGE GRID
+   ========================================================= */
+
+.imageGrid {
+  display: grid;
+  width: 100%;
+  gap: 22px;
+}
+
+.categoryGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.candidatesGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* =========================================================
+   GALLERY IMAGE BUTTON
+   ========================================================= */
+
+.galleryImageButton {
+  display: block;
+  width: 100%;
+
+  padding: 0;
+  border: 0;
+
+  background: transparent;
+  text-align: inherit;
+
+  cursor: pointer;
+}
+
+.galleryImage {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  overflow: hidden;
+
+  background: #e9e6df;
+  border: 1px solid rgba(25, 21, 79, 0.1);
+  border-radius: 14px;
+
+  box-shadow:
+    0 12px 30px rgba(25, 21, 79, 0.055);
+
+  isolation: isolate;
+}
+
+.galleryImage img {
+  object-fit: cover;
+
+  transition:
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms ease;
+}
+
+.galleryImageButton:hover .galleryImage img {
+  transform: scale(1.055);
+}
+
+/* =========================================================
+   IMAGE OVERLAY
+   ========================================================= */
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 12, 0) 50%,
+    rgba(8, 8, 12, 0.55) 100%
+  );
+
+  opacity: 0.65;
+
+  transition: opacity 500ms ease;
+}
+
+.galleryImageButton:hover .imageOverlay {
+  opacity: 1;
+}
+
+/* =========================================================
+   IMAGE INDEX
+   ========================================================= */
+
+.imageIndex {
+  position: absolute;
+  z-index: 2;
+
+  bottom: 14px;
+  left: 15px;
+
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+
+  opacity: 0.8;
+
+  transition:
+    transform 500ms ease,
+    opacity 500ms ease;
+}
+
+.galleryImageButton:hover .imageIndex {
+  transform: translateY(-3px);
+  opacity: 1;
+}
+
+.imageNameBadge {
+  position: absolute;
+  bottom: 16px;
+  inset-inline-start: 16px;
+  z-index: 3;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  max-width: calc(100% - 32px);
+  padding: 9px 15px;
+
+  color: #fff;
+  background: #ee6c4d;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+
+  pointer-events: none;
+}
+
+.imageNameText {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .imageNameBadge {
+    bottom: 10px;
+    inset-inline-start: 10px;
+    max-width: calc(100% - 20px);
+    padding: 7px 12px;
+  }
+
+  .imageNameText {
+    font-size: 11px;
+  }
+}
+
+/* =========================================================
+   ZOOM ICON
+   ========================================================= */
+
+.zoomIcon {
+  position: absolute;
+  z-index: 2;
+
+  top: 14px;
+  right: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+
+  color: #ffffff;
+  background: rgba(8, 8, 12, 0.2);
+
+  backdrop-filter: blur(8px);
+
+  opacity: 0;
+  transform: translateY(5px);
+
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+}
+
+.zoomIcon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.galleryImageButton:hover .zoomIcon,
+.galleryImageButton:focus-visible .zoomIcon {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.galleryImageButton:focus-visible {
+  outline: 2px solid #ee6c4d;
+  outline-offset: 5px;
+  border-radius: 14px;
+}
+
+/* =========================================================
+   EMPTY CATEGORY
+   ========================================================= */
+
+.noPhotos {
+  margin: 0;
+  padding: 28px 24px;
+
+  border: 1px dashed rgba(25, 21, 79, 0.18);
+  border-radius: 12px;
+
+  color: #8f8d96;
+  background: rgba(255, 255, 255, 0.3);
+
+  font-size: 13px;
+  text-align: center;
+}
+
+/* =========================================================
+   EMPTY / ERROR STATE
+   ========================================================= */
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 420px;
+  padding: 50px 24px;
+
+  text-align: center;
+}
+
+.emptyEyebrow {
+  margin-bottom: 18px;
+
+  color: #ee6c4d;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.emptyState h2 {
+  margin: 0 0 12px;
+
+  color: #19154f;
+
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 600;
+}
+
+.emptyState p {
+  max-width: 460px;
+  margin: 0;
+
+  color: #8f8d96;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 48px;
+  margin-top: 28px;
+  padding: 0 25px;
+
+  border: 1px solid #19154f;
+  border-radius: 3px;
+
+  color: #ffffff;
+  background: #19154f;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+
+  transition:
+    color 300ms ease,
+    background 300ms ease,
+    border-color 300ms ease;
+}
+
+.backButton:hover {
+  color: #19154f;
+  background: transparent;
+}
+
+/* =========================================================
+   IMAGE MODAL
+   ========================================================= */
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 45px;
+
+  background: rgba(8, 8, 12, 0.91);
+  backdrop-filter: blur(10px);
+
+  animation: modalFadeIn 250ms ease both;
+}
+
+.modalContent {
+  position: relative;
+
+  width: min(1200px, 100%);
+  max-height: 90vh;
+
+  animation: modalImageReveal 450ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+.modalImageFrame {
+  position: relative;
+
+  width: 100%;
+  height: min(78vh, 850px);
+
+  overflow: hidden;
+
+  background: #08080c;
+  border-radius: 8px;
+}
+
+.modalImageFrame img {
+  object-fit: contain;
+}
+
+/* =========================================================
+   MODAL CLOSE BUTTON
+   ========================================================= */
+
+.modalClose {
+  position: absolute;
+  z-index: 5;
+
+  top: -48px;
+  right: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+
+  cursor: pointer;
+
+  transition:
+    color 300ms ease,
+    background 300ms ease,
+    border-color 300ms ease,
+    transform 300ms ease;
+}
+
+.modalClose svg {
+  width: 19px;
+  height: 19px;
+}
+
+.modalClose:hover {
+  color: #08080c;
+  background: #ffffff;
+  border-color: #ffffff;
+  transform: rotate(90deg);
+}
+
+/* =========================================================
+   SKELETON
+   ========================================================= */
+
+.skeletonTitle {
+  width: 180px;
+  height: 28px;
+
+  border-radius: 5px;
+
+  background: rgba(25, 21, 79, 0.08);
+
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+.imageSkeleton {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  border-radius: 14px;
+
+  background: rgba(25, 21, 79, 0.07);
+
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeletonPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   MODAL ANIMATIONS
+   ========================================================= */
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalImageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   RTL
+   ========================================================= */
+
+[dir="rtl"] .imageIndex {
+  left: auto;
+  right: 15px;
+}
+
+[dir="rtl"] .zoomIcon {
+  right: auto;
+  left: 14px;
+}
+
+[dir="rtl"] .modalClose {
+  right: auto;
+  left: 0;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  .galleryContainer {
+    width: calc(100% - 70px);
+  }
+
+  .gallerySection {
+    padding: 55px 0 85px;
+  }
+
+  .sectionsWrapper {
+    gap: 60px;
+  }
+
+  .imageGrid {
+    gap: 16px;
+  }
+
+  .candidatesGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .categoryHeading {
+    margin-bottom: 23px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .page {
+    background-size: 100px 100px;
+  }
+
+  .page::before {
+    width: 520px;
+    height: 520px;
+
+    top: 80px;
+    right: -300px;
+  }
+
+  .page::after {
+    width: 420px;
+    height: 420px;
+
+    left: -280px;
+    top: 55%;
+  }
+
+  .galleryContainer {
+    width: calc(100% - 40px);
+  }
+
+  .gallerySection {
+    padding: 45px 0 70px;
+  }
+
+  .sectionsWrapper {
+    gap: 48px;
+  }
+
+  .categoryHeading {
+    gap: 13px;
+    margin-bottom: 20px;
+  }
+
+  .categoryHeadingContent {
+    gap: 10px;
+  }
+
+  .categoryNumber {
+    width: 30px;
+    height: 30px;
+
+    font-size: 9px;
+  }
+
+  .categoryHeading h2 {
+    font-size: 20px;
+  }
+
+  .imageCount {
+    font-size: 9px;
+  }
+
+  .categoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .candidatesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .imageGrid {
+    gap: 13px;
+  }
+
+  .galleryImage {
+    border-radius: 10px;
+  }
+
+  .zoomIcon {
+    width: 30px;
+    height: 30px;
+
+    top: 9px;
+    right: 9px;
+
+    opacity: 1;
+    transform: none;
+  }
+
+  .zoomIcon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .imageIndex {
+    bottom: 10px;
+    left: 10px;
+
+    font-size: 9px;
+  }
+
+  .modalBackdrop {
+    padding: 20px;
+  }
+
+  .modalImageFrame {
+    height: min(72vh, 650px);
+  }
+
+  .modalClose {
+    top: -45px;
+
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .page {
+    background-size: 90px 90px;
+  }
+
+  .page::before {
+    width: 420px;
+    height: 420px;
+
+    top: 70px;
+    right: -280px;
+  }
+
+  .page::after {
+    width: 320px;
+    height: 320px;
+
+    left: -220px;
+    top: 58%;
+  }
+
+  .galleryContainer {
+    width: calc(100% - 32px);
+  }
+
+  .gallerySection {
+    padding-top: 38px;
+    padding-bottom: 60px;
+  }
+
+  .sectionsWrapper {
+    gap: 40px;
+  }
+
+  .categoryHeading {
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+
+  .categoryHeadingContent {
+    gap: 8px;
+  }
+
+  .categoryNumber {
+    width: 27px;
+    height: 27px;
+
+    font-size: 8px;
+  }
+
+  .categoryHeading h2 {
+    font-size: 17px;
+  }
+
+  .headingLine {
+    min-width: 12px;
+  }
+
+  .imageCount {
+    font-size: 8px;
+  }
+
+  .imageGrid {
+    gap: 9px;
+  }
+
+  .categoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .candidatesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .galleryImage {
+    border-radius: 8px;
+  }
+
+  .zoomIcon {
+    width: 27px;
+    height: 27px;
+
+    top: 7px;
+    right: 7px;
+  }
+
+  .zoomIcon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .imageIndex {
+    bottom: 8px;
+    left: 8px;
+
+    font-size: 8px;
+  }
+
+  .modalBackdrop {
+    padding: 12px;
+  }
+
+  .modalImageFrame {
+    height: 65vh;
+    border-radius: 5px;
+  }
+
+  .modalClose {
+    top: -43px;
+
+    width: 34px;
+    height: 34px;
+  }
+
+  .emptyState {
+    min-height: 350px;
+  }
+
+  .emptyState p {
+    font-size: 12px;
+  }
+}

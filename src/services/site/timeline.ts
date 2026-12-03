@@ -3,6 +3,7 @@ import { BASE_URL } from "../api";
 
 export type Season = {
   name: string;
+  name_en: string;
   startDate: string;
   endDate: string;
   closeDate: string;

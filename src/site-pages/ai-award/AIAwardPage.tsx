@@ -1,8 +1,10 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { BrainCircuit, Aperture, Sparkles } from "lucide-react";
+import { Aperture, Sparkles } from "lucide-react";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
@@ -14,8 +16,9 @@ import {
   type AIAward,
 } from "@/services/site/aiAward";
 
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
+
 import styles from "./AIAwardPage.module.css";
-import Image from "next/image";
 
 export default function AIAwardPage() {
   const { locale } = useLanguage();
@@ -68,44 +71,11 @@ export default function AIAwardPage() {
       dir={isArabic ? "rtl" : "ltr"}
     >
       {/* PAGE HEADER */}
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern}>
-          <div className={styles.aiVisual}>
-            <div className={styles.aiGlow} />
-            <div className={styles.aiGrid} />
-
-            <div className={styles.aiOrbit}>
-              <span className={styles.orbitDot} />
-            </div>
-
-            <div className={styles.aiOrbitInner} />
-
-            <BrainCircuit className={styles.aiBrain} />
-
-            <span className={`${styles.aiNode} ${styles.nodeOne}`} />
-            <span className={`${styles.aiNode} ${styles.nodeTwo}`} />
-            <span className={`${styles.aiNode} ${styles.nodeThree}`} />
-            <span className={`${styles.aiNode} ${styles.nodeFour}`} />
-          </div>
-        </div>
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{t.eyebrow}</span>
-            </div> */}
-
-            <h1>{award?.title || t.title}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{t.home}</Link>
-              <span>/</span>
-              <span>{award?.title || t.title}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerPageHeader
+        title={t.title}
+        homeLabel={t.home}
+        backgroundImage="/images/55.jpg"
+      />
 
       {/* AI AWARD CONTENT */}
       <section className={styles.section}>
@@ -115,7 +85,7 @@ export default function AIAwardPage() {
         >
           <div className={styles.containerPattern} />
 
-          {/* IMAGE SIDE */}
+          {/* FULL WIDTH MEDIA */}
           <div className={styles.visual}>
             <div className={styles.visualFrame}>
               <div className={styles.visualBackground}>
@@ -131,7 +101,7 @@ export default function AIAwardPage() {
                     fill
                     unoptimized
                     className={styles.awardImage}
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    sizes="(max-width: 768px) 100vw, 90vw"
                   />
                 ) : (
                   <>
@@ -143,7 +113,10 @@ export default function AIAwardPage() {
                     </div>
 
                     <div className={styles.symbol}>
-                      <Aperture size={100} strokeWidth={0.65} />
+                      <Aperture
+                        size={100}
+                        strokeWidth={0.65}
+                      />
 
                       <Sparkles
                         className={styles.sparkle}
@@ -153,15 +126,63 @@ export default function AIAwardPage() {
                     </div>
                   </>
                 )}
-
-                <span className={`${styles.corner} ${styles.cornerTop}`} />
-
-                <span className={`${styles.corner} ${styles.cornerBottom}`} />
               </div>
+
+              {/* CAMERA QUALITY */}
+              <div
+                className={styles.cameraTopBar}
+                aria-hidden="true"
+              >
+                <span className={styles.cameraQuality}>
+                  4K UHD
+                </span>
+              </div>
+
+              {/* CAMERA GRID */}
+              <div
+                className={styles.cameraGrid}
+                aria-hidden="true"
+              >
+                <span />
+                <span />
+              </div>
+            </div>
+
+            {/* FOCUS CORNERS OUTSIDE THE IMAGE */}
+            <div
+              className={styles.focusOverlay}
+              aria-hidden="true"
+            >
+              <span
+                className={`${styles.focusCorner} ${styles.focusTopLeft}`}
+              />
+
+              <span
+                className={`${styles.focusCorner} ${styles.focusTopRight}`}
+              />
+
+              <span
+                className={`${styles.focusCorner} ${styles.focusBottomLeft}`}
+              />
+
+              <span
+                className={`${styles.focusCorner} ${styles.focusBottomRight}`}
+              />
             </div>
           </div>
 
-          {/* CONTENT SIDE */}
+          {/* RECORD INDICATOR - BOTTOM LEFT OF THE CARD */}
+          <div
+            className={styles.cameraBottomBar}
+            aria-hidden="true"
+          >
+            <div className={styles.recordIndicator}>
+              <span className={styles.recordDot} />
+              <span>REC</span>
+            </div>
+          </div>
+
+          {/* CONTENT BELOW MEDIA */}
           <div className={styles.content}>
             {isLoading ? (
               <div
@@ -172,14 +193,11 @@ export default function AIAwardPage() {
                   className={`${styles.skeletonBlock} ${styles.skeletonEyebrow}`}
                 />
 
-                <span
-                  className={`${styles.skeletonBlock} ${styles.skeletonTitle}`}
-                />
-
                 <div className={styles.skeletonDescription}>
                   <span className={styles.skeletonBlock} />
                   <span className={styles.skeletonBlock} />
                   <span className={styles.skeletonBlock} />
+
                   <span
                     className={`${styles.skeletonBlock} ${styles.skeletonShort}`}
                   />
@@ -188,6 +206,7 @@ export default function AIAwardPage() {
                 <div className={styles.skeletonDescriptionSecondary}>
                   <span className={styles.skeletonBlock} />
                   <span className={styles.skeletonBlock} />
+
                   <span
                     className={`${styles.skeletonBlock} ${styles.skeletonMedium}`}
                   />
@@ -220,19 +239,24 @@ export default function AIAwardPage() {
               </>
             )}
 
-            {/* BOTTOM REGISTER BUTTON */}
+            {/* REGISTER BUTTON */}
             <div className={styles.bottomActions}>
               <Link
                 href="/ai-award/register/"
                 className={styles.mainButton}
               >
                 <span className={styles.topKey} />
-                <span className={styles.text}>{t.joinNow}</span>
+
+                <span className={styles.buttonText}>
+                  {t.joinNow}
+                </span>
+
                 <span className={styles.bottomKey1} />
                 <span className={styles.bottomKey2} />
               </Link>
             </div>
           </div>
+
         </div>
       </section>
     </main>

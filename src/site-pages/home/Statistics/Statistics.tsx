@@ -24,22 +24,18 @@ const statistics = [
   {
     key: "seasons",
     icon: Award,
-    suffix: true,
   },
   {
     key: "participants",
     icon: Globe2,
-    suffix: false,
   },
   {
     key: "countries",
     icon: MapPin,
-    suffix: false,
   },
   {
     key: "uaeParticipants",
     icon: UsersRound,
-    suffix: false,
   },
 ] as const;
 
@@ -75,76 +71,7 @@ export default function Statistics() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const numberRefs = useRef<HTMLSpanElement[]>([]);
   const hasAnimatedRef = useRef(false);
-  
 
-  // useEffect(() => {
-  //   const section = sectionRef.current;
-
-  //   if (!section) return;
-
-  //   const numberElements = numberRefs.current.filter(Boolean);
-
-  //   if (!numberElements.length) return;
-
-  //   const directions = isArabic
-  //     ? [
-  //         { x: 0, y: -180 },
-  //         { x: -180, y: 0 },
-  //         { x: 0, y: 180 },
-  //         { x: 180, y: 0 },
-  //       ]
-  //     : [
-  //         { x: 0, y: -180 },
-  //         { x: 180, y: 0 },
-  //         { x: 0, y: 180 },
-  //         { x: -180, y: 0 },
-  //       ];
-
-  //   numberElements.forEach((element, index) => {
-  //     const direction = directions[index] ?? { x: 0, y: 180 };
-
-  //     gsap.set(element, {
-  //       opacity: 0,
-  //       x: direction.x,
-  //       y: direction.y,
-  //     });
-  //   });
-
-  //   const observer = new IntersectionObserver(
-  //     ([entry]) => {
-  //       if (!entry.isIntersecting) return;
-
-  //       const timeline = gsap.timeline();
-
-  //       numberElements.forEach((element, index) => {
-  //         timeline.to(
-  //           element,
-  //           {
-  //             opacity: 1,
-  //             x: 0,
-  //             y: 0,
-  //             duration: 1,
-  //             ease: "power3.out",
-  //           },
-  //           index * 0.12
-  //         );
-  //       });
-
-  //       observer.unobserve(section);
-  //     },
-  //     {
-  //       threshold: 0.2,
-  //     }
-  //   );
-
-  //   observer.observe(section);
-
-  //   return () => {
-  //     observer.disconnect();
-  //   };
-  // }, [isArabic]);
-  
-  
   useEffect(() => {
     if (!stats || hasAnimatedRef.current) return;
 
@@ -178,7 +105,7 @@ export default function Statistics() {
 
           const counter = { value: 0 };
 
-          element.textContent = "+0";
+          element.textContent = "0";
 
           gsap.to(counter, {
             value: target,
@@ -186,12 +113,12 @@ export default function Statistics() {
             delay: index * 0.15,
             ease: "power2.out",
             onUpdate: () => {
-              element.textContent = `+${Math.floor(
+              element.textContent = Math.floor(
                 counter.value
-              ).toLocaleString()}`;
+              ).toLocaleString();
             },
             onComplete: () => {
-              element.textContent = `+${target.toLocaleString()}`;
+              element.textContent = target.toLocaleString();
             },
           });
         });
@@ -220,78 +147,58 @@ export default function Statistics() {
       <div className={styles.grid} />
       <div className={styles.glow} />
 
-      {/* <div className={styles.backgroundText}>
-        {content.backgroundText}
-      </div> */}
-
-      <div className="relative mx-auto w-full max-w-[1750px]">
+      <div className="relative mx-auto min-h-[calc(100svh-160px)] w-full max-w-[1750px]">
         {/* Heading */}
         <div className="mx-auto mb-8 flex w-full max-w-[1500px] flex-col gap-4 px-6 md:mb-10 md:flex-row md:items-end md:justify-between lg:px-10 xl:px-14">
           <div>
-            {/* <span className="mb-3 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ee6c4d] md:text-xs">
-              <span className="h-px w-7 shrink-0 bg-[#ee6c4d]" />
-              {content.eyebrow}
-            </span> */}
-
             <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-[#19154f] md:text-4xl lg:text-5xl">
               {content.title}
             </h2>
           </div>
         </div>
 
-        {/* Statistics */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 relative bg-[#19154f] rounded-[22px] px-4 shadow-xl">
-          <div className={styles.containerNoise} />
-          <div className={styles.grid} />
+        {/* Statistics Cards */}
+        <div className={`${styles.cards} absolute bottom-10 end-0 grid w-full max-w-[1050px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5 me-32`}>
           {statistics.map((stat, index) => {
             const Icon = stat.icon;
             const item = content.items[stat.key];
-            const rawValue = stats?.[
-              stat.key === "uaeParticipants"
-                ? "uae_participants"
-                : stat.key
-            ];
+
+            const rawValue =
+              stats?.[
+                stat.key === "uaeParticipants"
+                  ? "uae_participants"
+                  : stat.key
+              ];
 
             const value =
               rawValue !== null && rawValue !== undefined
-                ? `+${rawValue}`
+                ? `${rawValue}`
                 : "—";
 
             return (
               <article
                 key={stat.key}
-                className={`group relative flex min-h-[150px] flex-col px-0 py-10 sm:px-8 lg:min-h-[200px] lg:px-8 lg:py-12
-                  ${
-                    index !== 0
-                      ? `border-t border-white/10 sm:border-t-0 ${
-                          isArabic ? "sm:border-r" : "sm:border-l"
-                        }`
-                      : ""
-                  }
-                  ${
-                    index === 2
-                      ? "sm:border-t sm:border-white/10 lg:border-t-0"
-                      : ""
-                  }
-                `}
+                className={`group relative isolate flex aspect-square min-w-0 flex-col justify-between overflow-hidden rounded-[22px] p-5 shadow-xl sm:p-6 lg:p-5 xl:p-6 ${styles.statCard}`}
               >
+                <div className={styles.containerNoise} />
+                <div className={styles.cardGrid} />
+
                 {/* Top Row */}
-                <div className="flex items-start justify-between">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/10 text-white transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:border-[#ee6c4d]">
+                <div className="relative z-10 flex items-start justify-between">
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full sm:h-14 sm:w-14 ${styles.iconWrapper}`}>
                     <Icon
-                      size={29}
+                      size={24}
                       strokeWidth={1.5}
-                      className="text-white transition-colors duration-300 group-hover:text-[#ee6c4d]"
+                      className={`transition-colors duration-300 ${styles.cardIcon}`}
                     />
                   </div>
+                </div>
 
-                  </div>
-
-                {/* Number */}
-                <div>
+                {/* Number & Text */}
+                <div className="relative z-10 min-w-0">
                   <div
                     dir="ltr"
-                    className={`flex items-end gap-3 ${
+                    className={`flex min-w-0 items-end gap-2 ${
                       isArabic ? "justify-end" : ""
                     }`}
                   >
@@ -301,25 +208,23 @@ export default function Statistics() {
                           numberRefs.current[index] = element;
                         }
                       }}
-                      className="block text-[60px] font-medium leading-none tracking-[-0.075em] sm:text-[92px] lg:text-[95px]"
+                      className={`block max-w-full whitespace-nowrap text-[clamp(2rem,3.5vw,3.5rem)] font-medium leading-none tracking-[-0.075em] ${styles.cardNumber}`}
                     >
                       {value}
                     </span>
-
                   </div>
 
                   {/* Text */}
-                  <div className="mt-7 max-w-[300px]">
-                    <h3 className="text-lg font-bold leading-tight tracking-[-0.015em]">
+                  <div className="mt-4 max-w-full">
+                    <h3 className={`break-words text-base font-bold leading-tight tracking-[-0.015em] sm:text-lg ${styles.cardLabel}`}>
                       {item.label}
 
-                      <span className="block text-[#ee6c4d]">
+                      <span className="mt-1 block break-words text-[#ee6c4d]">
                         {item.highlight}
                       </span>
                     </h3>
                   </div>
                 </div>
-
               </article>
             );
           })}

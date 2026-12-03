@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -8,13 +9,13 @@ import gsap from "gsap";
 import styles from "./News.module.css";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
-import { getNews, type NewsItem } from "@/services/site/news";
+import { type NewsItem } from "@/services/site/news";
 import { BASE_URL } from "@/services/api";
 
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 type Messages = {
   backgroundText: string;
@@ -34,44 +35,57 @@ function getMessages(locale: "en" | "ar"): Messages {
   return messages.homeNews as Messages;
 }
 
+
 function NewsSkeleton() {
   return (
-    <div className={styles.newsGrid} aria-busy="true">
-      {[1, 2, 3].map((item) => (
-        <div className={styles.skeletonCard} key={item}>
-          <div className={styles.skeletonImage} />
+    <>
+      <div className={styles.topRow} aria-busy="true">
+        <div className={styles.headingSkeleton}>
+          <span className={styles.skeletonLine} />
+          <span className={styles.skeletonTitle} />
+          <span className={styles.skeletonTitleShort} />
+        </div>
 
+        <div className={styles.skeletonCard}>
+          <div className={styles.skeletonImage} />
           <div className={styles.skeletonContent}>
             <span className={styles.skeletonLine} />
             <span className={styles.skeletonTitle} />
           </div>
         </div>
-      ))}
-    </div>
+      </div>
+
+      <div className={styles.newsGrid} aria-hidden="true">
+        {[1, 2, 3].map((item) => (
+          <div className={styles.skeletonCard} key={item}>
+            <div className={styles.skeletonImage} />
+            <div className={styles.skeletonContent}>
+              <span className={styles.skeletonLine} />
+              <span className={styles.skeletonTitle} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
+
 
 function NewsCard({
   item,
   index,
   messages,
-  dir,
   cardRef,
 }: {
   item: NewsItem;
   index: number;
   messages: Messages;
-  dir: "ltr" | "rtl";
   cardRef: (element: HTMLElement | null) => void;
 }) {
   const detailsHref = `/media/news/details/?id=${item.id}`;
 
   return (
-    <article
-      ref={cardRef}
-      className={styles.newsCard}
-      dir={dir}
-    >
+    <article ref={cardRef} className={styles.newsCard}>
       <Link
         href={detailsHref}
         className={styles.cardLink}
@@ -95,24 +109,16 @@ function NewsCard({
           <span className={styles.imageIndex}>
             {String(index + 1).padStart(2, "0")}
           </span>
-
         </div>
 
         <div className={styles.cardContent}>
-          <div className={styles.cardMeta}>
-            {item.date && (
-              <time className={styles.date} dateTime={item.date}>
-                {item.date}
-              </time>
-            )}
+          {item.date && (
+            <time className={styles.date} dateTime={item.date}>
+              {item.date}
+            </time>
+          )}
 
-            <span className={styles.metaLine} />
-          </div>
-
-          <div className={styles.titleRow}>
-            <h3 className={styles.cardTitle}>{item.title}</h3>
-
-          </div>
+          <h3 className={styles.cardTitle}>{item.title}</h3>
         </div>
       </Link>
     </article>
@@ -136,7 +142,6 @@ export default function NewsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const cardRefs = useRef<HTMLElement[]>([]);
 
-  // Fetch homepage news.
   useEffect(() => {
     let cancelled = false;
 
@@ -145,24 +150,24 @@ export default function NewsSection() {
       setError(false);
 
       try {
-        
         const response = await fetch(
-          `${BASE_URL}/api/v1/news?page=1&home=1${currentLocale === "en" ? "&lang=en" : ""}`,
+          `${BASE_URL}/api/v1/news?page=1${currentLocale === "en" ? "&lang=en" : ""}`,
           {
             cache: "no-store",
           },
         );
 
         if (!response.ok) {
-          throw new Error(`Failed to fetch homepage news: ${response.status}`);
+          throw new Error(
+            `Failed to fetch homepage news: ${response.status}`,
+          );
         }
 
         const result = await response.json();
 
-
         if (!cancelled) {
           setNews(
-            Array.isArray(result.data) ? result.data.slice(0, 3) : [],
+            Array.isArray(result.data) ? result.data.slice(0, 4) : [],
           );
         }
       } catch (err) {
@@ -185,7 +190,7 @@ export default function NewsSection() {
     };
   }, [currentLocale, retryKey]);
 
-  // Animate the three news cards upward when the section enters view.
+  // Animate the featured news and the three cards.
   useEffect(() => {
     if (loading || error || news.length === 0) {
       return;
@@ -200,7 +205,7 @@ export default function NewsSection() {
 
     gsap.set(cards, {
       opacity: 0,
-      y: 100,
+      y: 40,
     });
 
     let timeline: gsap.core.Timeline | null = null;
@@ -219,17 +224,17 @@ export default function NewsSection() {
             {
               opacity: 1,
               y: 0,
-              duration: 0.9,
+              duration: 0.75,
               ease: "power3.out",
             },
-            index * 0.2,
+            index * 0.12,
           );
         });
 
         observer.unobserve(section);
       },
       {
-        threshold: 0.15,
+        threshold: 0.12,
       },
     );
 
@@ -245,6 +250,10 @@ export default function NewsSection() {
     };
   }, [news, loading, error]);
 
+  const featuredNews = news[0];
+  const remainingNews = news.slice(1, 4);
+
+
   return (
     <section
       ref={sectionRef}
@@ -254,37 +263,7 @@ export default function NewsSection() {
       <div className={styles.backgroundGrid} aria-hidden="true" />
       <div className={styles.backgroundGlow} aria-hidden="true" />
 
-      {/* <div className={styles.backgroundText} aria-hidden="true">
-        {messages.backgroundText}
-      </div> */}
-
       <div className={styles.content}>
-        <header className={styles.header}>
-          <div className={styles.headingGroup}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{messages.eyebrow}</span>
-            </div> */}
-
-            <h2 className={styles.title}>{messages.title}</h2>
-          </div>
-
-          <Link href="/media/news/" className={styles.viewAll}>
-            <span>{messages.viewAll}</span>
-
-            <span className={styles.viewAllArrow} aria-hidden="true">
-              {dir === "rtl" ? (
-                <ArrowRight
-                  className={styles.rtlArrow}
-                  size={17}
-                />
-              ) : (
-                <ArrowRight size={17} />
-              )}
-            </span>
-          </Link>
-        </header>
-
         <div className={styles.newsContent}>
           {loading ? (
             <NewsSkeleton />
@@ -307,25 +286,63 @@ export default function NewsSection() {
               <p>{messages.emptyDescription}</p>
             </div>
           ) : (
-            <div className={styles.newsGrid}>
-              {news.map((item, index) => (
-                <NewsCard
-                  key={item.id}
-                  item={item}
-                  index={index}
-                  messages={messages}
-                  dir={dir}
-                  cardRef={(element) => {
-                    if (element) {
-                      cardRefs.current[index] = element;
-                    }
-                  }}
-                />
-              ))}
-            </div>
+            <>
+              <div className={styles.topRow}>
+                <header className={styles.header}>
+                  <div className={styles.headingGroup}>
+                    <h2 className={styles.title}>
+                      {messages.title}
+                    </h2>
+                  </div>
+
+                  <Link href="/media/news/" className={styles.viewAll}>
+                    <span>{messages.viewAll}</span>
+
+                    <span
+                      className={styles.viewAllArrow}
+                      aria-hidden="true"
+                    >
+                      <ArrowRight
+                        size={17}
+                        className={dir === "rtl" ? styles.rtlArrow : ""}
+                      />
+                    </span>
+                  </Link>
+                </header>
+
+                {featuredNews && (
+                  <NewsCard
+                    item={featuredNews}
+                    index={0}
+                    messages={messages}
+                    cardRef={(element) => {
+                      if (element) cardRefs.current[0] = element;
+                    }}
+                  />
+                )}
+              </div>
+              {remainingNews.length > 0 && (
+                <div className={styles.newsGrid}>
+                  {remainingNews.map((item, index) => (
+                    <NewsCard
+                      key={item.id}
+                      item={item}
+                      index={index + 1}
+                      messages={messages}
+                      cardRef={(element) => {
+                        if (element) {
+                          cardRefs.current[index + 1] = element;
+                        }
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
     </section>
   );
+
 }

@@ -10,7 +10,7 @@ import {
 } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
-import { Check, ChevronDown, Eye, Search, Download, FileText } from "lucide-react";
+import { Check, ChevronDown, Eye, Search, Download, FileText, X } from "lucide-react";
 
 import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
@@ -122,6 +122,7 @@ function CustomSelect({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
 
   const currentLocale = useLocale();
   const isArabic = currentLocale === "ar";
@@ -174,6 +175,8 @@ function CustomSelect({
       document.removeEventListener("keydown", handleEscape);
     };
   }, [isOpen]);
+
+  
 
   return (
     <div
@@ -360,10 +363,22 @@ export default function ParticipationPage() {
             : "/dashboard/participation-status/"
         );
       }
-    }, 3000);
+    }, 10000);
+
+    function handleOutsideClick(event: PointerEvent) {
+      const toast = document.querySelector(`.${styles.toast}`);
+
+      if (toast && !toast.contains(event.target as Node)) {
+        setPageError("");
+        setSuccessMessage("");
+      }
+    }
+
+    document.addEventListener("pointerdown", handleOutsideClick);
 
     return () => {
       window.clearTimeout(timeoutId);
+      document.removeEventListener("pointerdown", handleOutsideClick);
     };
   }, [pageError, successMessage, isEditMode, router]);
 
@@ -716,7 +731,6 @@ export default function ParticipationPage() {
       setErrors({});
       setPageError("");
 
-      // Reset the form only when creating a new participation.
       if (!isEditMode) {
         setValues({ ...initialValues });
         setUploads({ ...initialUploads });
@@ -856,6 +870,18 @@ export default function ParticipationPage() {
             </span>
 
             <p>{pageError || successMessage}</p>
+
+            <button
+              type="button"
+              className={styles.toastClose}
+              onClick={() => {
+                setPageError("");
+                setSuccessMessage("");
+              }}
+              aria-label={locale === "ar" ? "إغلاق" : "Close"}
+            >
+              <X size={18} />
+            </button>
           </div>
         )}
 

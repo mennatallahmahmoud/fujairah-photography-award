@@ -88,7 +88,7 @@ function MemberData({
     .split(/\s+/)
     .filter(Boolean);
 
-  const maxWords = 15;
+  const maxWords = 38;
   const hasMore = descriptionWords.length > maxWords;
 
   const description = descriptionWords
@@ -102,9 +102,9 @@ function MemberData({
           {isChairman ? messages.chairman : member.title}
         </span>
 
-        <span className={styles.season}>
+        {/* <span className={styles.season}>
           {messages.season} {member.seasonNumber}
-        </span>
+        </span> */}
       </div>
 
       <div className={styles.dataBody}>
@@ -130,12 +130,12 @@ function MemberData({
           </div>
         )}
 
-        {description && (
+        {/* {description && (
           <p>
             {description}
             {hasMore && "..."}
           </p>
-        )}
+        )} */}
       </div>
 
       <div className={styles.dataAccent} />
@@ -360,6 +360,7 @@ export default function Jury() {
 
         if (!cancelled) {
           setMembers(Array.isArray(data) ? data : []);
+              console.log(data);
         }
       } catch (err) {
         if (!cancelled) {
@@ -375,6 +376,8 @@ export default function Jury() {
     }
 
     fetchMembers();
+
+    
 
     return () => {
       cancelled = true;
@@ -484,6 +487,12 @@ export default function Jury() {
             <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-white md:text-4xl lg:text-5xl">
               {messages.title}
             </h2>
+
+            {members[0]?.seasonNumber && (
+              <span className="block mt-1 text-xl font-semibold text-[#ee6c4d] md:text-2xl">
+                {members[0].seasonNumber}
+              </span>
+            )}
 
             <Link href="/jury/" className={styles.viewAll}>
               <span>{messages.viewAll}</span>

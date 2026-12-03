@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { Mail, MapPin, Phone, LoaderCircle } from "lucide-react";
+import { Mail, MapPin, Phone, LoaderCircle, MessageCircle } from "lucide-react";
 
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import enMessages from "@/messages/en.json";
@@ -15,6 +15,7 @@ import {
 } from "@/services/site/contact";
 
 import styles from "./ContactPage.module.css";
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
 
 type FormData = {
   name: string;
@@ -315,41 +316,28 @@ export default function ContactPage() {
   );
 
   const contactPhone = getRealText(settings?.phone);
+  const contactWhatsApp = getRealText(settings?.whats_no);
   const contactEmail = getRealText(settings?.email);
 
   return (
     <main className={styles.page} dir={isArabic ? "rtl" : "ltr"}>
+
       {/* PAGE HEADER */}
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern} />
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{t.eyebrow}</span>
-            </div> */}
-
-            <h1>{t.title}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{t.home}</Link>
-              <span>/</span>
-              <span>{t.title}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerPageHeader
+        title={t.title}
+        homeLabel={t.home}
+        backgroundImage="/images/3.jpeg"
+      />
 
       {/* CONTACT */}
       <section className={styles.contactSection}>
         <div className={styles.contactInner}>
           <div className={styles.contactDetails}>
-            <div className={styles.sectionHeader}>
+            {/* <div className={styles.sectionHeader}>
               <span>01</span>
               <i />
               <span>{t.getInTouch}</span>
-            </div>
+            </div> */}
 
             <div className={styles.detailsList}>
               <div className={styles.detailItem}>
@@ -385,6 +373,32 @@ export default function ContactPage() {
                   ) : contactPhone ? (
                     <a href={`tel:${contactPhone.replace(/[^\d+]/g, "")}`} dir="ltr">
                       {contactPhone}
+                    </a>
+                  ) : (
+                    <p>{t.notAvailable}</p>
+                  )}
+                </div>
+              </div>
+
+              {/* WhatsApp */}
+              <div className={styles.detailItem}>
+                <div className={styles.detailIcon}>
+                  <MessageCircle size={18} strokeWidth={1.3} />
+                </div>
+
+                <div className={styles.detailText}>
+                  <span>{t.whatsappLabel}</span>
+
+                  {settingsLoading ? (
+                    <span className={styles.detailSkeleton} />
+                  ) : contactWhatsApp ? (
+                    <a
+                      href={`https://wa.me/${contactWhatsApp.replace(/\D/g, "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      dir="ltr"
+                    >
+                      {contactWhatsApp}
                     </a>
                   ) : (
                     <p>{t.notAvailable}</p>
@@ -599,7 +613,7 @@ export default function ContactPage() {
               )}
 
               <div className={styles.formFooter}>
-                <span>{t.formNote}</span>
+                {/* <span>{t.formNote}</span> */}
 
                 <button
                   type="submit"

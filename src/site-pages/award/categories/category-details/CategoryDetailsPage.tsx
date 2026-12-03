@@ -16,6 +16,7 @@ import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 
 import styles from "./CategoryDetailsPage.module.css";
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
 
 type Props = {
   categoryId: string;
@@ -110,30 +111,17 @@ export default function CategoryDetailsPage({ categoryId }: Props) {
   return (
     <main className={styles.page} dir={isArabic ? "rtl" : "ltr"}>
       {/* PAGE HEADER */}
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern} />
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{t.eyebrow}</span>
-            </div> */}
-
-            <h1>{t.pageTitle}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{t.home}</Link>
-              <span>/</span>
-              <Link href="/award/categories/">
-                {t.categories}
-              </Link>
-              <span>/</span>
-              <span>{t.pageTitle}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerPageHeader
+        title={t.pageTitle}
+        homeLabel={t.home}
+        variant="compact"
+        breadcrumbs={[
+          { label: t.home, href: "/" },
+          { label: t.categories, href: "/award/categories/" },
+          { label: t.pageTitle },
+        ]}
+        backgroundImage="/images/2.jpg"
+      />
 
       {/* LOADING */}
       {isLoading ? (
@@ -261,7 +249,7 @@ export default function CategoryDetailsPage({ categoryId }: Props) {
                         </span>
 
                         <span className={styles.prizeAmount}>
-                          {prize.amount}
+                          {Number(prize.amount).toLocaleString("en-US")}
                           <span className={styles.prizeCurrency}>
                             {categoryIndex === 2 ? t.currencies.usd : t.currencies.aed}
                           </span>

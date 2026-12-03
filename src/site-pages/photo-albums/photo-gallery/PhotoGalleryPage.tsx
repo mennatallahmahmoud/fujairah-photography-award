@@ -11,6 +11,7 @@ import {
   type GalleryAlbum,
 } from "@/services/site/photoGallery";
 import styles from "./PhotoGalleryPage.module.css";
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
 
 type PhotoGalleryPageProps = {
   albumId: string;
@@ -208,55 +209,22 @@ export default function PhotoGalleryPage({
           PAGE HEADER
           ===================================================== */}
 
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern} />
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {isLoading ? (
-              <>
-                <div className={styles.skeletonHeaderEyebrow} />
-
-                <div className={styles.skeletonHeaderTitle} />
-
-                <div className={styles.skeletonBreadcrumb} />
-              </>
-            ) : (
-              <>
-                {/* <div className={styles.eyebrow}>
-                  <span
-                    className={styles.eyebrowLine}
-                  />
-
-                  <span>{t.eyebrow}</span>
-                </div> */}
-
-                {/* Album title comes from the API */}
-                <h1>
-                  {album?.title ?? "Photo Gallery"}
-                </h1>
-
-                <div className={styles.breadcrumb}>
-                  <Link href="/">{t.home}</Link>
-
-                  <span>/</span>
-
-                  <Link href="/media/photo-gallery">
-                    {t.albums}
-                  </Link>
-
-                  <span>/</span>
-
-                  {/* Album title comes from the API */}
-                  <span>
-                    {album?.title ?? "Photo Gallery"}
-                  </span>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-      </section>
+        <InnerPageHeader
+          title={album?.title ?? ""}
+          homeLabel={t.home}
+          variant="compact"
+          breadcrumbs={[
+            { label: t.home, href: "/" },
+            {
+              label: t.albums,
+              href: "/media/photo-gallery",
+            },
+            {
+              label: album?.title ?? "",
+            },
+          ]}
+          backgroundImage="/images/4.jpg"
+        />
 
       {/* =====================================================
           ERROR
@@ -649,3 +617,5 @@ export default function PhotoGalleryPage({
     </main>
   );
 }
+
+

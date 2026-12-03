@@ -48,7 +48,7 @@ const navItems: NavItem[] = [
     dropdown: [
       {
         label: "About Us",
-        href: "/about",
+        href: "/about2",
       },
       {
         label: "Leadership Message",
@@ -56,18 +56,22 @@ const navItems: NavItem[] = [
       },
     ],
   },
+  // {
+  //   label: "The Award",
+  //   dropdown: [
+  //     {
+  //       label: "Award Timeline",
+  //       href: "/award/timeline",
+  //     },
+  //     {
+  //       label: "Award Categories",
+  //       href: "/award/categories",
+  //     },
+  //   ],
+  // },
   {
-    label: "The Award",
-    dropdown: [
-      {
-        label: "Award Timeline",
-        href: "/award/timeline",
-      },
-      {
-        label: "Award Categories",
-        href: "/award/categories",
-      },
-    ],
+    label: "Award Categories",
+    href: "/award/categories",
   },
   {
     label: "AI Award",
@@ -154,8 +158,25 @@ function getNavTranslationKey(label: string): NavbarTranslationKey {
 const lightNavbarPaths = [
   "/about",
   "/about/leadership",
+  "/about/ceo-vision",
+  "/about/chairman-vision",
   "/certificate",
-  "/rating"
+  "/rating",
+  "/about2",
+
+
+  "/award/categories",
+  "/award/categories/details",
+  "/ai-award",
+  "/ai-award/register",
+  "/media/news",
+  "/media/news/details",
+  "/media/photo-gallery",
+  "/media/photo-gallery/details",
+  "/media/video-gallery",
+  "/jury", 
+  "/contact", 
+  "/events/workshops",
 ];
 
 /* =========================================================
@@ -189,7 +210,7 @@ function DropdownIcon({ light = false }: { light?: boolean }) {
   return (
     <span className="relative flex h-3 w-3 shrink-0 items-center justify-center">
       <span
-        className={`absolute left-0 top-0 h-[5px] w-[5px] border-l border-t transition-all duration-300 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px] group-hover:border-[#ee6c4d] ${
+        className={`absolute left-0 top-0  h-[5px] w-[5px] border-l border-t transition-all duration-300 group-hover:-translate-x-[1px] group-hover:-translate-y-[1px] group-hover:border-[#ee6c4d] ${
           light
             ? "border-[#19154f]/25"
             : "border-white/30"
@@ -255,19 +276,22 @@ export function LanguageSwitch({
   };
 
   return (
+    // <div dir="ltr"
+    //   className={`group relative flex h-[34px] items-center rounded-full border p-[3px] transition-all duration-500 ${
+    //     mobile
+    //       ? isLight
+    //         ? "border-[#19154f]/10 bg-[#19154f]/[0.035]"
+    //         : "border-white/[0.14] bg-white/[0.055]"
+    //       : isLight
+    //         ? "border-white/[0.14] bg-white/[0.045]"
+    //         : "border-[#19154f]/15 bg-[#19154f]/[0.035]"
+    //   }`}
+    // >
     <div dir="ltr"
-      className={`group relative flex h-[34px] items-center rounded-full border p-[3px] transition-all duration-500 ${
-        mobile
-          ? isLight
-            ? "border-[#19154f]/10 bg-[#19154f]/[0.035]"
-            : "border-white/[0.14] bg-white/[0.055]"
-          : isLight
-            ? "border-white/[0.14] bg-white/[0.045]"
-            : "border-[#19154f]/15 bg-[#19154f]/[0.035]"
-      }`}
+      className={`group relative flex h-[34px] items-center rounded-full p-[3px] transition-all duration-500 bg-[#fdfdfd]`}
     >
       {/* Active background */}
-      <span
+      {/* <span
         className={`absolute bottom-[3px] top-[3px] w-[34px] rounded-full transition-all duration-500 ${
           isArabic
             ? "right-[3px]"
@@ -279,6 +303,13 @@ export function LanguageSwitch({
               ? "bg-[#ee6c4d] shadow-[0_4px_16px_rgba(238,108,77,0.28)]"
               : "bg-[#19154f] shadow-[0_4px_14px_rgba(25,21,79,0.18)]"
         }`}
+      /> */}
+      <span
+        className={`absolute bottom-[3px] top-[3px] w-[34px] rounded-full transition-all duration-500 bg-[#ee6c4d] shadow-[0_4px_16px_rgba(238,108,77,0.28)] ${
+          isArabic
+            ? "right-[3px]"
+            : "left-[3px]"
+        }`}
       />
 
       {/* English */}
@@ -286,17 +317,7 @@ export function LanguageSwitch({
         type="button"
         onClick={() => handleLanguageChange("en")}
         aria-label="English"
-        className={`relative z-10 flex h-full w-[34px] items-center justify-center rounded-full text-[8px] font-semibold tracking-[0.16em] transition-all duration-300 ${
-          isArabic
-            ? mobile
-              ? isLight
-                ? "text-[#19154f]/45 hover:text-[#19154f]"
-                : "text-white/45 hover:text-white"
-              : isLight
-                ? "text-white/45 hover:text-white"
-                : "text-[#19154f]/45 hover:text-[#19154f]"
-            : "text-white"
-        }`}
+        className={`relative z-10 flex h-full w-[34px] items-center justify-center rounded-full text-[8px] font-semibold tracking-[0.16em] transition-all duration-300 `}
       >
         EN
       </button>
@@ -319,17 +340,7 @@ export function LanguageSwitch({
         type="button"
         onClick={() => handleLanguageChange("ar")}
         aria-label="Arabic"
-        className={`relative z-10 flex h-full min-w-[38px] items-center justify-center rounded-full px-2 text-[9px] font-medium tracking-[0.08em] transition-all duration-300 ${
-          isArabic
-            ? "text-white"
-            : mobile
-              ? isLight
-                ? "text-[#19154f]/45 hover:text-[#19154f]"
-                : "text-white/45 hover:text-white"
-              : isLight
-                ? "text-white/45 hover:text-white"
-                : "text-[#19154f]/45 hover:text-[#19154f]"
-        }`}
+        className={`relative z-10 flex h-full min-w-[38px] items-center justify-center rounded-full px-2 text-[9px] font-medium tracking-[0.08em] transition-all duration-300`}
       >
         AR
       </button>
@@ -394,11 +405,8 @@ export function SocialLinks({ isLight }: { isLight: boolean }) {
     }
   };
 
-  const iconClass = `group relative flex h-[30px] w-[30px] items-center justify-center overflow-hidden rounded-full border transition-all duration-500 ${
-    isLight
-      ? "border-white/[0.12] bg-white/[0.035] text-white/45 hover:border-[#ee6c4d]/60 hover:bg-[#ee6c4d] hover:text-white hover:shadow-[0_6px_20px_rgba(238,108,77,0.25)]"
-      : "border-[#19154f]/10 bg-white/40 text-[#19154f]/45 hover:border-[#ee6c4d]/50 hover:bg-[#ee6c4d] hover:text-white hover:shadow-[0_6px_20px_rgba(238,108,77,0.22)]"
-  }`;
+  const iconClass = `group relative flex h-[30px] w-[30px] items-center justify-center overflow-hidden rounded-full border transition-all duration-500 border-[#19154f]/10 
+                      bg-[#fdfdfd] text-[#19154f] hover:border-[#ee6c4d]/50 hover:bg-[#ee6c4d] hover:text-white hover:shadow-[0_6px_20px_rgba(238,108,77,0.22)]`;
 
   if (!social) {
     return (
@@ -503,29 +511,6 @@ export function SocialLinks({ isLight }: { isLight: boolean }) {
         </Link>
       )}
 
-      {/* YouTube */}
-      {isValidUrl(social.youtube) && (
-        <Link
-          href={social.youtube!}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="YouTube"
-          className={iconClass}
-        >
-          <span className="absolute inset-0 -translate-y-full rounded-full bg-white/20 transition-transform duration-500 group-hover:translate-y-0" />
-
-          <svg
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            xmlns="http://www.w3.org/2000/svg"
-            className="relative z-10 transition-transform duration-500 group-hover:scale-110"
-          >
-            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
-          </svg>
-        </Link>
-      )}
 
       {/* LinkedIn */}
       {isValidUrl(social.linkedin) && (
@@ -898,11 +883,23 @@ const handleLogout = async () => {
     CHOOSE LOGO
      ======================================================= */
 
+  // const logoSrc = isLightNavbar
+  // ? isArabic
+  //   ? "/images/Fujairah Photography Award-02-ar.png"
+  //   : "/images/Fujairah Photography Award-02.png"
+  // : isArabic
+  //   ? "/images/fujphotoaward-logo-white-ar.svg"
+  //   : "/images/fujphotoaward-logo-white.svg";
+
   const logoSrc = isLightNavbar
   ? isArabic
     ? "/images/Fujairah Photography Award-02-ar.png"
     : "/images/Fujairah Photography Award-02.png"
   : isArabic
+    ? "/images/fujphotoaward-logo-white-ar.svg"
+    : "/images/fujphotoaward-logo-white.svg";
+
+  const mobileLogoSrc = isArabic
     ? "/images/fujphotoaward-logo-white-ar.svg"
     : "/images/fujphotoaward-logo-white.svg";
 
@@ -979,12 +976,15 @@ const handleLogout = async () => {
           TOP UTILITY BAR
           =================================================== */}
 
-      <div
+      {/* <div
         className={`hidden border-b transition-all duration-500 sm:block ${
           isLightNavbar
             ? "border-white/[0.07] bg-[#100d2f]"
             : "border-[#19154f]/[0.08] bg-[#f6f6f6] shadow-lg"
         }`}
+      > */}
+      <div
+        className={`hidden transition-all duration-500 sm:block bg-[#ee6c4d]`}
       >
         <div className="mx-auto flex h-[40px] items-center justify-between px-6 sm:px-8 lg:px-10">
           <SocialLinks isLight={isLightNavbar} />
@@ -1006,7 +1006,7 @@ const handleLogout = async () => {
               ? "bg-[#f8f6f2]/95 backdrop-blur-xl"
               : "bg-white/[0.88] backdrop-blur-xl"
             : "bg-transparent"
-        }`}
+        } max-md:!bg-[#ee6c4d] max-md:!backdrop-blur-none`}
       >
         <nav
           ref={navRef}
@@ -1026,14 +1026,31 @@ const handleLogout = async () => {
             }}
             className="group relative z-[60] flex h-[58px] w-[225px] shrink-0 items-center"
           >
-            <Image
+            {/* <Image
               src={logoSrc}
               alt="Fujairah Photography Award"
               width={180}
               height={180}
               priority
               className="absolute left-0 top-1/2 w-[225px] -translate-y-1/2"
-            />
+            /> */}
+            <Image
+            src={logoSrc}
+            alt="Fujairah Photography Award"
+            width={180}
+            height={180}
+            priority
+            className="absolute left-0 top-1/2 hidden w-[225px] -translate-y-1/2 lg:block"
+          />
+
+          <Image
+            src={mobileLogoSrc}
+            alt="Fujairah Photography Award"
+            width={180}
+            height={180}
+            priority
+            className="absolute left-0 top-1/2 block w-[225px] -translate-y-1/2 lg:hidden"
+          />
           </Link>
 
           {/* =================================================
@@ -1127,7 +1144,9 @@ const handleLogout = async () => {
 
                     {hasDropdown && (
                       <div
-                        className={`absolute left-0 top-full w-[210px] pt-4 transition-all duration-300 ${
+                        className={`absolute ${
+                          isArabic ? "right-0" : "left-0"
+                        } top-full w-[210px] pt-4 transition-all duration-300 ${
                           isOpen
                             ? "visible translate-y-0 opacity-100"
                             : "pointer-events-none invisible -translate-y-2 opacity-0"
@@ -1438,15 +1457,20 @@ const handleLogout = async () => {
           =================================================== */}
 
       <div
+        // className={`fixed inset-0 z-[50] transition-all duration-500 lg:hidden ${
+        //   isMenuOpen
+        //     ? "visible opacity-100"
+        //     : "pointer-events-none invisible opacity-0"
+        // } ${
+        //   isLightNavbar
+        //     ? "bg-[#f8f6f2]"
+        //     : "bg-[#19154f]"
+        // }`}
         className={`fixed inset-0 z-[50] transition-all duration-500 lg:hidden ${
           isMenuOpen
             ? "visible opacity-100"
             : "pointer-events-none invisible opacity-0"
-        } ${
-          isLightNavbar
-            ? "bg-[#f8f6f2]"
-            : "bg-[#19154f]"
-        }`}
+        } !bg-[#ee6c4d]`}
       >
         <div className="flex h-full flex-col overflow-y-auto px-6 pb-10 pt-[145px] sm:px-10">
           {/* =============================================
@@ -1470,8 +1494,8 @@ const handleLogout = async () => {
                     className={`group flex items-center justify-between border-b py-4 text-[22px] font-medium tracking-tight transition-colors duration-300 ${
                       isLightNavbar
                         ? isActive
-                          ? "border-[#19154f]/10 text-[#ee6c4d]"
-                          : "border-[#19154f]/10 text-[#19154f] hover:text-[#ee6c4d]"
+                          ? "border-[#19154f]/10 text-[#19154f]"
+                          : "border-[#19154f]/10 text-white "
                         : isActive
                           ? "border-white/10 text-[#ee6c4d]"
                           : "border-white/10 text-white hover:text-[#ee6c4d]"
@@ -1518,7 +1542,7 @@ const handleLogout = async () => {
                           ? "text-[#ee6c4d]"
                           : "text-[#19154f] hover:text-[#ee6c4d]"
                         : isActive
-                          ? "text-[#ee6c4d]"
+                          ? "text-[#19154f]"
                           : "text-white hover:text-[#ee6c4d]"
                     }`}
                   >

@@ -4,7 +4,7 @@
   height: 100%;
   min-height: 100vh;
   overflow: hidden;
-  background: linear-gradient(to top, #33356c 0%, #3d3f73 24%, #23265bd4 50%, #19154fc2 76%, #19164c 100%);
+  background: #19164c;
   color: #f4f1ec;
   padding: 120px 40px 64px;
 }
@@ -42,15 +42,15 @@
   top: 50%;
   left: 50%;
   z-index: 0;
-  width: 72vw;
-  height: 72vw;
+  width: 90vw;
+  height: 90vw;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(
     circle,
-    rgba(25, 21, 79, 0.48) 0%,
-    rgba(25, 21, 79, 0.15) 42%,
+    rgba(238, 108, 77, 0.22) 0%,
+    rgba(238, 108, 77, 0.09) 42%,
     transparent 72%
   );
 }
@@ -264,7 +264,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   width: 240px;
   height: 240px;
   flex-shrink: 0;
@@ -289,7 +289,7 @@
 
 .role {
   color: #ee6c4d;
-  font-size: 7px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0.12em;
@@ -305,9 +305,6 @@
 }
 
 .dataBody {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
   padding-top: 15px;
 }
 
@@ -326,7 +323,7 @@
   gap: 7px;
   margin-top: 8px;
   color: rgba(255, 255, 255, 0.46);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.2;
   letter-spacing: 0.04em;
 }
@@ -562,7 +559,7 @@
 
   .dataBody p {
     margin-top: 7px;
-    font-size: 9px;
+    font-size: 5.8px;
     line-height: 1.4;
   }
 

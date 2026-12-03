@@ -12,6 +12,8 @@ import {
 } from "@/services/site/videoGallery";
 import styles from "./VideoGalleryPage.module.css";
 
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
+
 function getYouTubeVideoId(
   url: string | null | undefined,
 ): string | null {
@@ -150,29 +152,11 @@ export default function VideoGalleryPage() {
           PAGE HEADER
           ===================================================== */}
 
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern} />
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-
-              <span>{t.eyebrow}</span>
-            </div> */}
-
-            <h1>{t.title}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{t.home}</Link>
-
-              <span>/</span>
-
-              <span>{t.title}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerPageHeader
+        title={t.title}
+        homeLabel={t.home}
+        backgroundImage="/images/4.jpg"
+      />
 
       {/* =====================================================
           VIDEO GALLERY

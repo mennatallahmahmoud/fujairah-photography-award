@@ -10,6 +10,8 @@ import enMessages from "@/messages/en.json";
 import arMessages from "@/messages/ar.json";
 import styles from "./AwardCategoriesPage.module.css";
 
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
+
 export default function AwardCategoriesPage() {
   const { locale } = useLanguage();
 
@@ -62,27 +64,12 @@ export default function AwardCategoriesPage() {
 
   return (
     <main className={styles.page} dir={isArabic ? "rtl" : "ltr"}>
-      {/* PAGE HEADER */}
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern} />
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{t.eyebrow}</span>
-            </div> */}
-
-            <h1>{t.title}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{t.home}</Link>
-              <span>/</span>
-              <span>{t.title}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+    {/* PAGE HEADER */}
+    <InnerPageHeader
+      title={t.title}
+      homeLabel={t.home}
+      backgroundImage="/images/22.jpg"
+    />
 
       {/* INTRO */}
       {/* <section className={styles.intro}>
@@ -299,7 +286,7 @@ export default function AwardCategoriesPage() {
                             </span>
 
                             <span className={styles.prizeAmount}>
-                              {prize.amount}
+                              {Number(prize.amount).toLocaleString("en-US")}
                               <span className={styles.prizeCurrency}>
                                 {index === 2 ? t.currencies.usd : t.currencies.aed}
                               </span>

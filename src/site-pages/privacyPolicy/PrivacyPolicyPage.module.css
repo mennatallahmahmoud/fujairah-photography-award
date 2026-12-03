@@ -1,0 +1,348 @@
+
+/* =========================================================
+   PRIVACY POLICY PAGE
+   ========================================================= */
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #f8f6f2;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.8%,
+      rgba(25, 21, 79, 0.018) 50%,
+      transparent 50.2%
+    );
+  background-size: 120px 120px;
+  color: #19154f;
+}
+
+/* =========================================================
+   PAGE SIGNATURE PATTERN
+   ========================================================= */
+
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 900px;
+  height: 900px;
+  top: 400px;
+  right: -470px;
+  border: 1px solid rgba(25, 21, 79, 0.09);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 80px rgba(25, 21, 79, 0.035),
+    0 0 0 160px rgba(25, 21, 79, 0.025),
+    0 0 0 240px rgba(25, 21, 79, 0.018),
+    0 0 0 320px rgba(25, 21, 79, 0.012);
+  pointer-events: none;
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 650px;
+  height: 650px;
+  left: -430px;
+  top: 50%;
+  border: 1px solid rgba(238, 108, 77, 0.1);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 70px rgba(238, 108, 77, 0.035),
+    0 0 0 140px rgba(238, 108, 77, 0.022),
+    0 0 0 210px rgba(238, 108, 77, 0.014);
+  pointer-events: none;
+}
+
+/* =========================================================
+   PRIVACY POLICY CONTENT
+   ========================================================= */
+
+.contentSection {
+  position: relative;
+  z-index: 1;
+  padding: 85px 0 110px;
+}
+
+.contentContainer {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 100px);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.policyArticle {
+  position: relative;
+  padding: 0;
+}
+
+.articleTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.articleEyebrow {
+  color: #ee6c4d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.articleAccent {
+  width: 38px;
+  height: 1px;
+  background: #ee6c4d;
+}
+
+.policyContent {
+  color: #65636c;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.policyContent :global(p) {
+  margin: 0 0 22px;
+}
+
+.policyContent :global(h1),
+.policyContent :global(h2),
+.policyContent :global(h3),
+.policyContent :global(h4) {
+  margin: 35px 0 18px;
+  color: #19154f;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.policyContent :global(h1) {
+  font-size: 38px;
+}
+
+.policyContent :global(h2) {
+  font-size: 30px;
+}
+
+.policyContent :global(h3) {
+  font-size: 23px;
+}
+
+.policyContent :global(ul),
+.policyContent :global(ol) {
+  margin: 15px 0 25px;
+  padding-inline-start: 25px;
+}
+
+.policyContent :global(li) {
+  margin-bottom: 10px;
+}
+
+.policyContent :global(strong),
+.policyContent :global(b) {
+  color: #19154f;
+  font-weight: 600;
+}
+
+.policyContent :global(a) {
+  color: #ee6c4d;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* =========================================================
+   LOADING / ERROR / EMPTY
+   ========================================================= */
+
+.stateContainer {
+  position: relative;
+  z-index: 1;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  color: #19154f;
+}
+
+.stateContainer h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.stateContainer p {
+  margin: 0;
+  color: #777481;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.loader {
+  width: 38px;
+  height: 38px;
+  border: 2px solid rgba(25, 21, 79, 0.12);
+  border-top-color: #ee6c4d;
+  border-radius: 50%;
+  animation: privacySpinner 0.8s linear infinite;
+}
+
+@keyframes privacySpinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stateIcon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(238, 108, 77, 0.35);
+  border-radius: 50%;
+  color: #ee6c4d;
+  font-size: 22px;
+}
+
+.retryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 24px;
+  border: 1px solid #19154f;
+  background: #19154f;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.retryButton:hover {
+  background: transparent;
+  color: #19154f;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+
+@media (max-width: 768px) {
+
+  .contentSection {
+    padding: 60px 0 75px;
+  }
+
+  .contentContainer {
+    width: calc(100% - 36px);
+  }
+
+  .policyContent {
+    font-size: 14px;
+  }
+
+  .policyContent :global(h1) {
+    font-size: 30px;
+  }
+
+  .policyContent :global(h2) {
+    font-size: 25px;
+  }
+
+  .policyContent :global(h3) {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .contentContainer {
+    width: calc(100% - 36px);
+  }
+}
+
+/* =========================================================
+   RTL DIRECTION FIXES
+   ========================================================= */
+
+[dir="rtl"] .page::before {
+  right: auto;
+  left: -470px;
+}
+
+[dir="rtl"] .page::after {
+  left: auto;
+  right: -430px;
+}
+
+[dir="rtl"] .headerPattern::before {
+  right: auto;
+  left: -310px;
+}
+
+[dir="rtl"] .headerPattern::after {
+  left: auto;
+  right: 8%;
+}
+
+[dir="rtl"] .headerContent h1 {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+[dir="rtl"] .breadcrumb {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .articleEyebrow {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .policyContent {
+  text-align: right;
+}
+
+[dir="ltr"] .policyContent {
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  [dir="rtl"] .headerPattern::before {
+    right: auto;
+    left: -260px;
+  }
+
+  [dir="rtl"] .headerPattern::after {
+    left: auto;
+    right: -90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation: none;
+  }
+}

@@ -5,7 +5,7 @@
   min-height: 100vh;
   padding: 120px 0 80px;
   overflow: hidden;
-  background: #0b0b10;
+  background: #8ecae6;
   color: #f4f1ec;
   isolation: isolate;
 }
@@ -45,17 +45,12 @@
   top: 20%;
   left: 50%;
   z-index: 0;
-  width: 72vw;
+  width: 100vw;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(
-    circle,
-    rgba(25, 21, 79, 0.42) 0%,
-    rgba(25, 21, 79, 0.13) 42%,
-    transparent 72%
-  );
+  background: radial-gradient(circle, #19164c85 0%, #19164c4a 42%, #0000 72%);
 }
 
 /* =========================
@@ -140,6 +135,20 @@
   backdrop-filter: blur(8px);
 }
 
+.axisBadge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
 /* =========================
    Information Cards
 ========================= */
@@ -169,6 +178,12 @@
   border: 1px solid rgba(25, 21, 79, 0.1);
   background: #f7f5f3;
   color: #19154f;
+}
+
+.defaultCard .axisBadge {
+  border: 1px solid #19154f1c;
+  border-radius: 30px;
+  background: #19154f11;
 }
 
 .categoryHeader {

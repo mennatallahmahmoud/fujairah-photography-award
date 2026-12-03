@@ -12,6 +12,8 @@ import { getSponsors, type Sponsor } from "@/services/site/sponsors";
 
 import styles from "./SponsorsPage.module.css";
 
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
+
 const SKELETON_COUNT = 3;
 
 export default function SponsorsPage() {
@@ -105,26 +107,10 @@ export default function SponsorsPage() {
   return (
     <main className={styles.page} dir={locale === "ar" ? "rtl" : "ltr"}>
       {/* PAGE HEADER */}
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern} />
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{t.eyebrow}</span>
-            </div>
-
-            <h1>{t.title}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{t.home}</Link>
-              <span>/</span>
-              <span>{t.title}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerPageHeader
+        title={t.title}
+        homeLabel={t.home}
+      />
 
       {/* SPONSORS SECTION */}
       <section className={styles.sponsorsSection}>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -24,39 +25,6 @@ type LeaderState = {
   error: boolean;
 };
 
-const MESSAGE_LENGTH = 200;
-
-function stripHtml(value: string): string {
-  return value
-    .replace(/<br\s*\/?>/gi, " ")
-    .replace(/<\/(p|div|li|h[1-6])>/gi, " ")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function getMessageExcerpt(details: string | null | undefined): string {
-  if (!details?.trim()) return "";
-
-  const text = stripHtml(details);
-
-  if (text.length <= MESSAGE_LENGTH) return text;
-
-  const excerpt = text.slice(0, MESSAGE_LENGTH);
-  const lastSpace = excerpt.lastIndexOf(" ");
-  const safeEnd =
-    lastSpace > MESSAGE_LENGTH * 0.7 ? lastSpace : MESSAGE_LENGTH;
-
-  return `${excerpt.slice(0, safeEnd).trim()}…`;
-}
-
-
 function getIdentityLines(value: string | null | undefined): string[] {
   return (value ?? "")
     .split(/\r?\n/)
@@ -72,38 +40,43 @@ function LeaderSkeleton({ reverse }: { reverse: boolean }) {
       } ${styles.skeletonLeader}`}
       aria-hidden="true"
     >
-      <div className={styles.photoArea}>
-        <div className={styles.photo}>
-          <div className={styles.skeleton} />
-        </div>
-
-        <div className={`${styles.corner} ${styles.topLeft}`} />
-        <div className={`${styles.corner} ${styles.topRight}`} />
-        <div className={`${styles.corner} ${styles.bottomLeft}`} />
-        <div className={`${styles.corner} ${styles.bottomRight}`} />
-      </div>
-
-      <div className={styles.quote}>
-        <div className={styles.quoteContent}>
-          <div className={`${styles.skeleton} ${styles.skeletonRole}`} />
-          <div className={`${styles.skeleton} ${styles.skeletonLine}`} />
-          <div className={`${styles.skeleton} ${styles.skeletonLine}`} />
-          <div
-            className={`${styles.skeleton} ${styles.skeletonLine} ${styles.shortLine}`}
-          />
-          <div className={styles.skeletonFooter}>
-            <div className={`${styles.skeleton} ${styles.skeletonName}`} />
+      <div className={styles.cardContainer}>
+        <div className={styles.photoArea}>
+          <div className={styles.photo}>
+            <div className={styles.skeleton} />
           </div>
-        </div>
-      </div>
 
-      <div className={styles.identity}>
-        <span className={styles.identityAccent} />
-        <div>
-          <div className={`${styles.skeleton} ${styles.skeletonIdentity}`} />
-          <div
-            className={`${styles.skeleton} ${styles.skeletonIdentityRole}`}
-          />
+          <div className={`${styles.corner} ${styles.topLeft}`} />
+          <div className={`${styles.corner} ${styles.topRight}`} />
+          <div className={`${styles.corner} ${styles.bottomLeft}`} />
+          <div className={`${styles.corner} ${styles.bottomRight}`} />
+        </div>
+
+        <div className={styles.quote}>
+          <div className={styles.quoteContent}>
+            <div className={styles.quoteHeader}>
+              <div className={`${styles.skeleton} ${styles.skeletonRole}`} />
+            </div>
+
+            <div className={styles.identity}>
+              {!reverse && <span className={styles.identityAccent} />}
+
+              <div className={styles.identityText}>
+                <div
+                  className={`${styles.skeleton} ${styles.skeletonIdentity}`}
+                />
+                <div
+                  className={`${styles.skeleton} ${styles.skeletonIdentityRole}`}
+                />
+              </div>
+
+              {reverse && <span className={styles.identityAccent} />}
+            </div>
+
+            <div className={styles.quoteFooter}>
+              <div className={`${styles.skeleton} ${styles.skeletonName}`} />
+            </div>
+          </div>
         </div>
       </div>
     </article>
@@ -124,14 +97,14 @@ export default function LeadershipMessages() {
     {
       id: "chairman",
       data: null,
-      href: "/about/chairman",
+      href: "/about/chairman-vision",
       loading: true,
       error: false,
     },
     {
       id: "director",
       data: null,
-      href: "/about/executive-director",
+      href: "/about/ceo-vision",
       loading: true,
       error: false,
     },
@@ -159,7 +132,7 @@ export default function LeadershipMessages() {
             chairmanResult.value?.title
               ? chairmanResult.value
               : null,
-          href: "/about/chairman-message",
+          href: "/about/chairman-vision",
           loading: false,
           error:
             chairmanResult.status === "rejected" ||
@@ -172,7 +145,7 @@ export default function LeadershipMessages() {
             directorResult.value?.title
               ? directorResult.value
               : null,
-          href: "/about/executive-director-message",
+          href: "/about/ceo-vision",
           loading: false,
           error:
             directorResult.status === "rejected" ||
@@ -264,6 +237,11 @@ export default function LeadershipMessages() {
 
     const data = leader.data;
 
+    const messageHeading =
+      leader.id === "chairman"
+        ? t("chairmanHeading")
+        : t("ceoHeading");
+
     if (leader.error || !data) {
       return (
         <article
@@ -277,12 +255,11 @@ export default function LeadershipMessages() {
       );
     }
 
-    const excerpt = getMessageExcerpt(data.details);
     const identityLines = getIdentityLines(data.short);
     const imageUrl = data.image?.trim() ?? "";
 
     const identityName = identityLines[0];
-    const identityRoles = identityLines.slice(1, 2);
+    const identityRoles = identityLines.slice(1);
 
     return (
       <article
@@ -291,94 +268,85 @@ export default function LeadershipMessages() {
           reverse ? styles.director : styles.chairman
         }`}
       >
-        {imageUrl ? (
-          <Link
-            href={leader.href}
-            className={styles.photoArea}
-            aria-label={`${t("readMore")}: ${data.title}`}
-          >
-            <div className={styles.photo}>
-              <Image
-                src={imageUrl}
-                alt={data.title}
-                fill
-                unoptimized
-                priority={!reverse}
-                sizes="(max-width: 768px) 80vw, 25vw"
-              />
-              <div className={styles.photoShade} />
+        <div className={styles.cardContainer}>
+          {imageUrl ? (
+            <Link
+              href={leader.href}
+              className={styles.photoArea}
+              aria-label={`${t("readMore")}: ${data.title}`}
+            >
+              <div className={styles.photo}>
+                <Image
+                  src={imageUrl}
+                  alt={data.title}
+                  fill
+                  unoptimized
+                  priority={!reverse}
+                  sizes="(max-width: 768px) 80vw, 25vw"
+                />
+                <div className={styles.photoShade} />
+              </div>
+
+              <div className={`${styles.corner} ${styles.topLeft}`} />
+              <div className={`${styles.corner} ${styles.topRight}`} />
+              <div className={`${styles.corner} ${styles.bottomLeft}`} />
+              <div className={`${styles.corner} ${styles.bottomRight}`} />
+            </Link>
+          ) : (
+            <div className={`${styles.photoArea} ${styles.photoUnavailable}`}>
+              <span>{t("imageUnavailable")}</span>
+              <div className={`${styles.corner} ${styles.topLeft}`} />
+              <div className={`${styles.corner} ${styles.topRight}`} />
+              <div className={`${styles.corner} ${styles.bottomLeft}`} />
+              <div className={`${styles.corner} ${styles.bottomRight}`} />
             </div>
+          )}
 
-            <div className={`${styles.corner} ${styles.topLeft}`} />
-            <div className={`${styles.corner} ${styles.topRight}`} />
-            <div className={`${styles.corner} ${styles.bottomLeft}`} />
-            <div className={`${styles.corner} ${styles.bottomRight}`} />
-          </Link>
-        ) : (
-          <div className={`${styles.photoArea} ${styles.photoUnavailable}`}>
-            <span>{t("imageUnavailable")}</span>
-            <div className={`${styles.corner} ${styles.topLeft}`} />
-            <div className={`${styles.corner} ${styles.topRight}`} />
-            <div className={`${styles.corner} ${styles.bottomLeft}`} />
-            <div className={`${styles.corner} ${styles.bottomRight}`} />
-          </div>
-        )}
+          <div className={styles.quote}>
+            <div className={styles.quoteContent}>
+              <div className={styles.quoteHeader}>
+                <span>{messageHeading}</span>
+              </div>
 
-        <div className={styles.quote}>
-          <div className={styles.quoteContent}>
-            <div className={styles.quoteHeader}>
-              <span>{data.title}</span>
-            </div>
+              {identityName ? (
+                <div className={styles.identity}>
+                  {!reverse && <span className={styles.identityAccent} />}
 
-            {excerpt ? (
-              <p className={styles.message}>
-                <span className={styles.openingQuote} aria-hidden="true">
-                  “
-                </span>
-                {excerpt}
-                <span className={styles.closingQuote} aria-hidden="true">
-                  ”
-                </span>
-              </p>
-            ) : (
-              <p className={styles.missingMessage}>
-                {t("messageUnavailable")}
-              </p>
-            )}
+                  <div className={styles.identityText}>
+                    <strong className={styles.identityName}>
+                      {identityName}
+                    </strong>
 
-            <div className={styles.quoteFooter}>
-              <Link href={leader.href} className={styles.readMore}>
-                {t("readMore")}
-                <span className={styles.readMoreArrow} aria-hidden="true">
-                  ↗
-                </span>
-              </Link>
+                    {identityRoles.map((role, index) => (
+                      <span
+                        className={styles.identityRole}
+                        key={`${role}-${index}`}
+                      >
+                        {role}
+                      </span>
+                    ))}
+                  </div>
+
+                  {reverse && <span className={styles.identityAccent} />}
+                </div>
+              ) : (
+                <p className={styles.missingMessage}>
+                  {t("messageUnavailable")}
+                </p>
+              )}
+
+              {/* Read More button - kept as it was */}
+              <div className={styles.quoteFooter}>
+                <Link href={leader.href} className={styles.readMore}>
+                  {t("readMore")}
+                  <span className={styles.readMoreArrow} aria-hidden="true">
+                    ↗
+                  </span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
-
-        {identityName && (
-          <div className={styles.identity}>
-            {!reverse && <span className={styles.identityAccent} />}
-
-            <div className={styles.identityText}>
-              <strong className={styles.identityName}>
-                {identityName}
-              </strong>
-
-              {identityRoles.map((role, index) => (
-                <span
-                  className={styles.identityRole}
-                  key={`${role}-${index}`}
-                >
-                  {role}
-                </span>
-              ))}
-            </div>
-
-            {reverse && <span className={styles.identityAccent} />}
-          </div>
-        )}
       </article>
     );
   }
@@ -407,7 +375,6 @@ export default function LeadershipMessages() {
           </div> */}
 
           <h2 className={styles.heading}>{t("heading")}</h2>
-
         </header>
 
         <div className={styles.editorial}>

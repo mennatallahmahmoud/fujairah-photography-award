@@ -25,6 +25,8 @@ import {
 import { BASE_URL } from "@/services/api";
 import styles from "./EventDetailsPage.module.css";
 
+import InnerPageHeader from "@/components/shared/InnerPageHeader/InnerPageHeader";
+
 interface EventDetailsPageProps {
   eventId: string;
   type: EventType;
@@ -312,26 +314,19 @@ export default function EventDetailsPage({
         dir={isArabic ? "rtl" : "ltr"}
         aria-busy="true"
       >
-        <section className={styles.pageHeader}>
-          <div className={styles.headerPattern} />
-
-          <div className={styles.headerInner}>
-            <div className={styles.headerContent}>
-              {/* <div className={styles.eyebrow}>
-                <span className={styles.eyebrowLine} />
-                <span className={styles.skeletonText} />
-              </div> */}
-
-              <div
-                className={`${styles.skeleton} ${styles.skeletonHeader}`}
-              />
-
-              <div
-                className={`${styles.skeleton} ${styles.skeletonBreadcrumb}`}
-              />
-            </div>
-          </div>
-        </section>
+        <InnerPageHeader
+          title={t("pageTitle")}
+          homeLabel={t("home")}
+          variant="compact"
+          breadcrumbs={[
+            { label: t("home"), href: "/" },
+            {
+              label: type === "workshop" ? t("workshops") : t("rounds"),
+              href: backUrl,
+            },
+            { label: t("pageTitle") },
+          ]}
+        />
 
         <section className={styles.eventHero}>
           <div className={styles.heroInner}>
@@ -435,34 +430,19 @@ export default function EventDetailsPage({
     >
       {/* PAGE HEADER */}
 
-      <section className={styles.pageHeader}>
-        <div className={styles.headerPattern} />
-
-        <div className={styles.headerInner}>
-          <div className={styles.headerContent}>
-            {/* <div className={styles.eyebrow}>
-              <span className={styles.eyebrowLine} />
-              <span>{t("eyebrow")}</span>
-            </div> */}
-
-            <h1>{t("pageTitle")}</h1>
-
-            <div className={styles.breadcrumb}>
-              <Link href="/">{t("home")}</Link>
-              <span>/</span>
-
-              <Link href={backUrl}>
-                {type === "workshop"
-                  ? t("workshops")
-                  : t("rounds")}
-              </Link>
-
-              <span>/</span>
-              <span>{event.title}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerPageHeader
+        title={t("pageTitle")}
+        homeLabel={t("home")}
+        variant="compact"
+        breadcrumbs={[
+          { label: t("home"), href: "/" },
+          {
+            label: type === "workshop" ? t("workshops") : t("rounds"),
+            href: backUrl,
+          },
+          { label: event.title },
+        ]}
+      />
 
       {/* EVENT HERO */}
 
