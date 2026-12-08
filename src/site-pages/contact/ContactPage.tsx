@@ -326,7 +326,7 @@ export default function ContactPage() {
       <InnerPageHeader
         title={t.title}
         homeLabel={t.home}
-        backgroundImage="/images/3.jpeg"
+        backgroundImage="/images/contact.jpg"
       />
 
       {/* CONTACT */}

@@ -87,7 +87,7 @@ export default function JuryPage() {
       <InnerPageHeader
         title={t.title}
         homeLabel={t.home}
-        backgroundImage="/images/3.jpeg"
+        backgroundImage="/images/jury.jpg"
       />
 
       {/* INTRO */}

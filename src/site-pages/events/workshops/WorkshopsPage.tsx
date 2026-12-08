@@ -188,7 +188,7 @@ export default function WorkshopsPage() {
       <InnerPageHeader
         title={t("title")}
         homeLabel={t("home")}
-        backgroundImage="/images/4.jpg"
+        backgroundImage="/images/events.webp"
       />
 
       {/* <section className={styles.eventsSection}>

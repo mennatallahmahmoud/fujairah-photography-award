@@ -179,7 +179,7 @@ export default function PhotoGalleryPage({
             label: seasonTitle,
           },
         ]}
-        backgroundImage="/images/4.jpg"
+        backgroundImage="/images/gallery.webp"
       />
       
 

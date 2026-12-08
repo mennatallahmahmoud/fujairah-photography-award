@@ -223,7 +223,7 @@ export default function PhotoGalleryPage({
               label: album?.title ?? "",
             },
           ]}
-          backgroundImage="/images/4.jpg"
+          backgroundImage="/images/gallery.webp"
         />
 
       {/* =====================================================

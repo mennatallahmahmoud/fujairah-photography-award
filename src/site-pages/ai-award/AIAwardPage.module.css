@@ -75,12 +75,12 @@
   display: flex;
   flex-direction: column;
   gap: 38px;
-  width: min(1380px, calc(100% - 100px));
+  width: min(1150px, calc(100% - 100px));
   margin: 0 auto;
   padding: 45px;
   overflow: hidden;
   border-radius: 18px;
-  background-color: #c8cacb;
+  background-color: #c8cacb82;
   color: #fff;
 }
 
@@ -133,8 +133,9 @@
 
 .visual {
   position: relative;
+  margin: auto;
   z-index: 1;
-  width: 100%;
+  width: 90%;
   padding: 12px;
   box-sizing: border-box;
   animation: fadeIn 0.8s ease both;
@@ -326,7 +327,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  width: 100%;
+  width: 95%;
   direction: ltr;
   margin-top: -12px;
 }

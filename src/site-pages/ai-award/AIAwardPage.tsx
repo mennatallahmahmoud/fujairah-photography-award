@@ -95,14 +95,20 @@ export default function AIAwardPage() {
                     aria-hidden="true"
                   />
                 ) : award?.image ? (
-                  <Image
-                    src={award.image}
-                    alt={award.title}
-                    fill
-                    unoptimized
-                    className={styles.awardImage}
-                    sizes="(max-width: 768px) 100vw, 90vw"
+                <video
+                  className={styles.awardVideo}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-hidden="true"
+                >
+                  <source
+                    src="/videos/Ai.mp4"
+                    type="video/mp4"
                   />
+                </video>
                 ) : (
                   <>
                     <div className={styles.rings}>

@@ -155,7 +155,7 @@ export default function VideoGalleryPage() {
       <InnerPageHeader
         title={t.title}
         homeLabel={t.home}
-        backgroundImage="/images/4.jpg"
+        backgroundImage="/images/gallery.webp"
       />
 
       {/* =====================================================
